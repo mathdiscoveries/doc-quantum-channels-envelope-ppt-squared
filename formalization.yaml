@@ -36,12 +36,12 @@ sources:
   - title: "Envelope Comparison Matrices and PPT-Squared Separability Criteria for Diagonal-Orthogonal Covariant Quantum Channels"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/doc-quantum-channels-envelope-ppt-squared"
+    id: "https://doi.org/10.5281/zenodo.24790874"
     type: paper
-    location: "https://mathdiscoveries.org/results/doc-quantum-channels-envelope-ppt-squared"
+    location: "https://doi.org/10.5281/zenodo.24790874"
     relationship: formalizes
     author_endorsement: participated
-    note: "Intended companion write-up destination (publication pending; no standalone manuscript PDF is currently published). The Lean package formalizes all 7 of 7 analytical theorems (42 of 42 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Intended companion write-up destination (publication pending; no standalone manuscript PDF is currently published). The Lean package formalizes all 7 of 7 analytical theorems (42 of 42 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/doc-quantum-channels-envelope-ppt-squared."
   - title: "Entanglement Breaking Channels"
     authors:
       - "Michael Horodecki"
