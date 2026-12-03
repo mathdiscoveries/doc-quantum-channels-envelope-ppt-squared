@@ -22,9 +22,9 @@
       "path": "DOCQuantumChannels/receipt.json",
       "source_sha256": "2e40b9a74380fd7b50ea802cae7c7bc13058e862ea478a2b302483b138fac9b4",
       "source_lines": 2470,
-      "reader_sha256": "144e86a012990f79da92026b4df6dcbc521a1aa9551142107c703f7987df935c",
-      "reader_lines": 2448,
-      "summary": "11 internal workflow fields removed"
+      "reader_sha256": "fc3e6dd4ff3d37b1cc0bd5e8094e7805968731ad2294d473083987d3609d501e",
+      "reader_lines": 2447,
+      "summary": "12 internal workflow fields removed"
     },
     {
       "path": "README.md",

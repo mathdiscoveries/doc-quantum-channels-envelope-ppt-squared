@@ -2442,7 +2442,6 @@
         "name": "DOCQuantumChannels.Sanity.docComposeH_neg",
         "statement": "DOCQuantumChannels.docComposeH 1 1 1 1 1 1 ≠ 0"
       }
-    ],
-    "bridges": []
+    ]
   }
 }
