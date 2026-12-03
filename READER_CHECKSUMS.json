@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "DOCQuantumChannels/fidelity-packet.json",
+      "source_sha256": "b63af66661c536b511968c2376802969ab449c344d9edff6402af4f8692dda12",
+      "source_lines": 446,
+      "reader_sha256": "e8c23e5c096832feff56db7b0e2ec57c1445b7b940054775723e1a2322d0022f",
+      "reader_lines": 446,
+      "summary": "1 internal workflow field removed"
+    },
+    {
+      "path": "DOCQuantumChannels/fidelity.json",
+      "source_sha256": "482b8e3b45028a07594b8634eaec6110bee38f2861896e7f06be26d83b9c4605",
+      "source_lines": 592,
+      "reader_sha256": "8204c1404cbba66e983902c29ebbee6e03d36a1bff36440471576921a1dec882",
+      "reader_lines": 578,
+      "summary": "12 internal workflow fields removed"
+    },
+    {
+      "path": "DOCQuantumChannels/receipt.json",
+      "source_sha256": "2e40b9a74380fd7b50ea802cae7c7bc13058e862ea478a2b302483b138fac9b4",
+      "source_lines": 2470,
+      "reader_sha256": "d616eb7f9b87991cab92f0906ae8b9d01bb034bfbbf0dd94c16bd50f6714a0d8",
+      "reader_lines": 2449,
+      "summary": "10 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "6cd9882733376bf0526cda4c75ae0c3c7e6fbee6bc476c3ed777589b2dcabb23",
+      "source_lines": 29,
+      "reader_sha256": "b8a31c8003ee598ab1e99c10c3f0dca75fba1c68f44eda5b0c477a80c6b887ef",
+      "reader_lines": 31,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "0847d46a3e2bca2d25cdc93b572b67474be1f62fde98ab022dad3bd0a99c3b35",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}

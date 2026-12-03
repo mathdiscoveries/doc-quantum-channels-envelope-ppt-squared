@@ -1,0 +1,391 @@
+DOCQuantumChannels.ChoiMatrix : ℕ → Type
+'DOCQuantumChannels.ChoiMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.partialTranspose : {d : ℕ} → DOCQuantumChannels.ChoiMatrix d → DOCQuantumChannels.ChoiMatrix d
+'DOCQuantumChannels.partialTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.IsTracePreserving : {d : ℕ} → DOCQuantumChannels.ChoiMatrix d → Prop
+'DOCQuantumChannels.IsTracePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.IsChoiChannel : {d : ℕ} → DOCQuantumChannels.ChoiMatrix d → Prop
+'DOCQuantumChannels.IsChoiChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.IsPPTChannel : {d : ℕ} → DOCQuantumChannels.ChoiMatrix d → Prop
+'DOCQuantumChannels.IsPPTChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.choiCompose : {d : ℕ} →
+  DOCQuantumChannels.ChoiMatrix d → DOCQuantumChannels.ChoiMatrix d → DOCQuantumChannels.ChoiMatrix d
+'DOCQuantumChannels.choiCompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.choiId : (d : ℕ) → DOCQuantumChannels.ChoiMatrix d
+'DOCQuantumChannels.choiId' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.IsEntanglementBreaking : {d : ℕ} → DOCQuantumChannels.ChoiMatrix d → Prop
+'DOCQuantumChannels.IsEntanglementBreaking' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.HasCommonDiag : {d : ℕ} →
+  Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Prop
+'DOCQuantumChannels.HasCommonDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.docChoi : {d : ℕ} →
+  Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → DOCQuantumChannels.ChoiMatrix d
+'DOCQuantumChannels.docChoi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.docComposeH : {d : ℕ} →
+  Matrix (Fin d) (Fin d) ℂ →
+    Matrix (Fin d) (Fin d) ℂ →
+      Matrix (Fin d) (Fin d) ℂ →
+        Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ
+'DOCQuantumChannels.docComposeH' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.docComposeK : {d : ℕ} →
+  Matrix (Fin d) (Fin d) ℂ →
+    Matrix (Fin d) (Fin d) ℂ →
+      Matrix (Fin d) (Fin d) ℂ →
+        Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ
+'DOCQuantumChannels.docComposeK' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.envelopeMatrix : {d : ℕ} →
+  Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℝ
+'DOCQuantumChannels.envelopeMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.IsTCP2 : {d : ℕ} →
+  Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Prop
+'DOCQuantumChannels.IsTCP2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.coherenceRowSum : {d : ℕ} → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Fin d → ℝ
+'DOCQuantumChannels.coherenceRowSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.A_5 : Matrix (Fin 5) (Fin 5) ℂ
+'DOCQuantumChannels.A_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.C_Horn5 : DOCQuantumChannels.ChoiMatrix 5
+'DOCQuantumChannels.C_Horn5' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.hornWitnessFunctional : DOCQuantumChannels.ChoiMatrix 5 → ℂ
+'DOCQuantumChannels.hornWitnessFunctional' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.A_4 : Matrix (Fin 4) (Fin 4) ℂ
+'DOCQuantumChannels.A_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.B_4 : Matrix (Fin 4) (Fin 4) ℂ
+'DOCQuantumChannels.B_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.C_4 : DOCQuantumChannels.ChoiMatrix 4
+'DOCQuantumChannels.C_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.partialTranspose_involutive : ∀ {d : ℕ} (C : DOCQuantumChannels.ChoiMatrix d),
+  DOCQuantumChannels.partialTranspose (DOCQuantumChannels.partialTranspose C) = C
+'DOCQuantumChannels.partialTranspose_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.choiId_isTracePreserving : ∀ (d : ℕ),
+  DOCQuantumChannels.IsTracePreserving (DOCQuantumChannels.choiId d)
+'DOCQuantumChannels.choiId_isTracePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.choiId_posSemidef : ∀ (d : ℕ), Matrix.PosSemidef (DOCQuantumChannels.choiId d)
+'DOCQuantumChannels.choiId_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.choiId_isChoiChannel : ∀ (d : ℕ), DOCQuantumChannels.IsChoiChannel (DOCQuantumChannels.choiId d)
+'DOCQuantumChannels.choiId_isChoiChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.choiCompose_id_left_and_right : ∀ {d : ℕ} (C : DOCQuantumChannels.ChoiMatrix d),
+  DOCQuantumChannels.choiCompose (DOCQuantumChannels.choiId d) C = C ∧
+    DOCQuantumChannels.choiCompose C (DOCQuantumChannels.choiId d) = C
+'DOCQuantumChannels.choiCompose_id_left_and_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.choiCompose_isTracePreserving : ∀ {d : ℕ} {C_psi C_phi : DOCQuantumChannels.ChoiMatrix d},
+  DOCQuantumChannels.IsTracePreserving C_psi →
+    DOCQuantumChannels.IsTracePreserving C_phi →
+      DOCQuantumChannels.IsTracePreserving (DOCQuantumChannels.choiCompose C_psi C_phi)
+'DOCQuantumChannels.choiCompose_isTracePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.choiCompose_posSemidef : ∀ {d : ℕ} {C_psi C_phi : DOCQuantumChannels.ChoiMatrix d},
+  Matrix.PosSemidef C_psi → Matrix.PosSemidef C_phi → Matrix.PosSemidef (DOCQuantumChannels.choiCompose C_psi C_phi)
+'DOCQuantumChannels.choiCompose_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.choiCompose_isChoiChannel : ∀ {d : ℕ} {C_psi C_phi : DOCQuantumChannels.ChoiMatrix d},
+  DOCQuantumChannels.IsChoiChannel C_psi →
+    DOCQuantumChannels.IsChoiChannel C_phi →
+      DOCQuantumChannels.IsChoiChannel (DOCQuantumChannels.choiCompose C_psi C_phi)
+'DOCQuantumChannels.choiCompose_isChoiChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.choiCompose_partialTranspose : ∀ {d : ℕ} (C_psi C_phi : DOCQuantumChannels.ChoiMatrix d),
+  DOCQuantumChannels.partialTranspose (DOCQuantumChannels.choiCompose C_psi C_phi) =
+    DOCQuantumChannels.choiCompose (DOCQuantumChannels.partialTranspose C_psi) C_phi
+'DOCQuantumChannels.choiCompose_partialTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.choiCompose_isPPTChannel : ∀ {d : ℕ} {C_psi C_phi : DOCQuantumChannels.ChoiMatrix d},
+  DOCQuantumChannels.IsPPTChannel C_psi →
+    DOCQuantumChannels.IsPPTChannel C_phi → DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.choiCompose C_psi C_phi)
+'DOCQuantumChannels.choiCompose_isPPTChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.choiCompose_eb_of_right : ∀ {d : ℕ} {C_psi C_phi : DOCQuantumChannels.ChoiMatrix d},
+  DOCQuantumChannels.IsChoiChannel C_psi →
+    DOCQuantumChannels.IsEntanglementBreaking C_phi →
+      DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose C_psi C_phi)
+'DOCQuantumChannels.choiCompose_eb_of_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.choiCompose_eb_of_left : ∀ {d : ℕ} {C_psi C_phi : DOCQuantumChannels.ChoiMatrix d},
+  DOCQuantumChannels.IsEntanglementBreaking C_psi →
+    DOCQuantumChannels.IsChoiChannel C_phi →
+      DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose C_psi C_phi)
+'DOCQuantumChannels.choiCompose_eb_of_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.docChoi_add : ∀ {d : ℕ} (A1 B1 C1 A2 B2 C2 : Matrix (Fin d) (Fin d) ℂ),
+  DOCQuantumChannels.docChoi (A1 + A2) (B1 + B2) (C1 + C2) =
+    DOCQuantumChannels.docChoi A1 B1 C1 + DOCQuantumChannels.docChoi A2 B2 C2
+'DOCQuantumChannels.docChoi_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.docCompose_hasCommonDiag : ∀ {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ),
+  DOCQuantumChannels.HasCommonDiag (A * D) (DOCQuantumChannels.docComposeH A B C D E F)
+    (DOCQuantumChannels.docComposeK A B C D E F)
+'DOCQuantumChannels.docCompose_hasCommonDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.docChoi_partialTranspose : ∀ {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ),
+  DOCQuantumChannels.partialTranspose (DOCQuantumChannels.docChoi A B C) = DOCQuantumChannels.docChoi A C B
+'DOCQuantumChannels.docChoi_partialTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.docChoi_compose : ∀ {d : ℕ} {A B C D E F : Matrix (Fin d) (Fin d) ℂ},
+  DOCQuantumChannels.HasCommonDiag A B C →
+    DOCQuantumChannels.HasCommonDiag D E F →
+      DOCQuantumChannels.choiCompose (DOCQuantumChannels.docChoi A B C) (DOCQuantumChannels.docChoi D E F) =
+        DOCQuantumChannels.docChoi (A * D) (DOCQuantumChannels.docComposeH A B C D E F)
+          (DOCQuantumChannels.docComposeK A B C D E F)
+'DOCQuantumChannels.docChoi_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.docChoi_isTracePreserving_iff : ∀ {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ),
+  DOCQuantumChannels.IsTracePreserving (DOCQuantumChannels.docChoi A B C) ↔ ∀ (i : Fin d), ∑ j, A j i = 1
+'DOCQuantumChannels.docChoi_isTracePreserving_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.docChoi_posSemidef_iff : ∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ},
+  DOCQuantumChannels.HasCommonDiag A B C →
+    (Matrix.PosSemidef (DOCQuantumChannels.docChoi A B C) ↔
+      (∀ (i j : Fin d), 0 ≤ A j i) ∧
+        B.PosSemidef ∧ C.IsHermitian ∧ ∀ (i k : Fin d), i ≠ k → ‖C i k‖ ^ 2 ≤ (A i k).re * (A k i).re)
+'DOCQuantumChannels.docChoi_posSemidef_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.docChoi_isPPTChannel_iff : ∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ},
+  DOCQuantumChannels.HasCommonDiag A B C →
+    (DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi A B C) ↔
+      (∀ (i : Fin d), ∑ j, A j i = 1) ∧
+        (∀ (i j : Fin d), 0 ≤ A j i) ∧
+          B.PosSemidef ∧
+            C.PosSemidef ∧ ∀ (i k : Fin d), i ≠ k → max (‖B i k‖ ^ 2) (‖C i k‖ ^ 2) ≤ (A i k).re * (A k i).re)
+'DOCQuantumChannels.docChoi_isPPTChannel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.zMatrix_psd_pos_scaling : ∀ (d : ℕ) (M : Matrix (Fin d) (Fin d) ℝ),
+  M.PosSemidef → (∀ (i j : Fin d), i ≠ j → M i j ≤ 0) → ∃ u, (∀ (i : Fin d), 0 < u i) ∧ ∀ (i : Fin d), 0 ≤ M.mulVec u i
+'DOCQuantumChannels.zMatrix_psd_pos_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.tcp2_implies_envelope_psd_and_props : ∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ},
+  DOCQuantumChannels.IsTCP2 A B C →
+    DOCQuantumChannels.HasCommonDiag A B C ∧
+      (∀ (i j : Fin d), 0 ≤ A i j) ∧
+        B.IsHermitian ∧
+          C.IsHermitian ∧
+            (∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧
+              (DOCQuantumChannels.envelopeMatrix A B C).PosSemidef
+'DOCQuantumChannels.tcp2_implies_envelope_psd_and_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.envelope_psd_iff_pos_scaling : ∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ},
+  B.IsHermitian →
+    C.IsHermitian →
+      ((DOCQuantumChannels.envelopeMatrix A B C).PosSemidef ↔
+        ∃ u, (∀ (i : Fin d), 0 < u i) ∧ ∀ (i : Fin d), 0 ≤ (DOCQuantumChannels.envelopeMatrix A B C).mulVec u i)
+'DOCQuantumChannels.envelope_psd_iff_pos_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.pos_scaling_iff_weighted_split : ∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ},
+  B.IsHermitian →
+    C.IsHermitian →
+      ((∃ u, (∀ (i : Fin d), 0 < u i) ∧ ∀ (i : Fin d), 0 ≤ (DOCQuantumChannels.envelopeMatrix A B C).mulVec u i) ↔
+        ∃ W,
+          (∀ (i j : Fin d), 0 ≤ W i j) ∧
+            (∀ (i : Fin d), W i i = 0) ∧
+              (∀ (i : Fin d), ∑ j ∈ Finset.univ.erase i, W i j ≤ (A i i).re) ∧
+                ∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ W i j * W j i)
+'DOCQuantumChannels.pos_scaling_iff_weighted_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.tcp2_iff_envelope_psd : ∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ},
+  DOCQuantumChannels.HasCommonDiag A B C →
+    (∀ (i j : Fin d), 0 ≤ A i j) →
+      B.IsHermitian →
+        C.IsHermitian →
+          (DOCQuantumChannels.IsTCP2 A B C ↔
+            (∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧
+              (DOCQuantumChannels.envelopeMatrix A B C).PosSemidef)
+'DOCQuantumChannels.tcp2_iff_envelope_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.tcp2_four_way_equiv : ∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ},
+  DOCQuantumChannels.HasCommonDiag A B C →
+    (∀ (i j : Fin d), 0 ≤ A i j) →
+      B.IsHermitian →
+        C.IsHermitian →
+          (DOCQuantumChannels.IsTCP2 A B C ↔
+              (∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧
+                (DOCQuantumChannels.envelopeMatrix A B C).PosSemidef) ∧
+            ((∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧
+                  (DOCQuantumChannels.envelopeMatrix A B C).PosSemidef ↔
+                (∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧
+                  ∃ u,
+                    (∀ (i : Fin d), 0 < u i) ∧
+                      ∀ (i : Fin d), 0 ≤ (DOCQuantumChannels.envelopeMatrix A B C).mulVec u i) ∧
+              (((∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧
+                  ∃ u,
+                    (∀ (i : Fin d), 0 < u i) ∧
+                      ∀ (i : Fin d), 0 ≤ (DOCQuantumChannels.envelopeMatrix A B C).mulVec u i) ↔
+                (∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧
+                  ∃ W,
+                    (∀ (i j : Fin d), 0 ≤ W i j) ∧
+                      (∀ (i : Fin d), W i i = 0) ∧
+                        (∀ (i : Fin d), ∑ j ∈ Finset.univ.erase i, W i j ≤ (A i i).re) ∧
+                          ∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ W i j * W j i)
+'DOCQuantumChannels.tcp2_four_way_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.tcp2_implies_docChoi_eb : ∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ},
+  DOCQuantumChannels.IsTCP2 A B C → DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.docChoi A B C)
+'DOCQuantumChannels.tcp2_implies_docChoi_eb' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.doc_compose_tcp2_iff_envelope_psd : ∀ {d : ℕ} {A B C D E F : Matrix (Fin d) (Fin d) ℂ},
+  DOCQuantumChannels.HasCommonDiag A B C →
+    DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi A B C) →
+      DOCQuantumChannels.HasCommonDiag D E F →
+        DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi D E F) →
+          have G := A * D;
+          have H := DOCQuantumChannels.docComposeH A B C D E F;
+          have K := DOCQuantumChannels.docComposeK A B C D E F;
+          (DOCQuantumChannels.IsTCP2 G H K ↔
+              (∀ (i k : Fin d), i ≠ k → max (‖H i k‖ ^ 2) (‖K i k‖ ^ 2) ≤ (G i k).re * (G k i).re) ∧
+                (DOCQuantumChannels.envelopeMatrix G H K).PosSemidef) ∧
+            (DOCQuantumChannels.IsTCP2 G H K →
+              DOCQuantumChannels.IsEntanglementBreaking
+                (DOCQuantumChannels.choiCompose (DOCQuantumChannels.docChoi A B C) (DOCQuantumChannels.docChoi D E F)))
+'DOCQuantumChannels.doc_compose_tcp2_iff_envelope_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.doc_compose_l1_coherence_eb : ∀ {d : ℕ} {A B C D E F : Matrix (Fin d) (Fin d) ℂ},
+  DOCQuantumChannels.HasCommonDiag A B C →
+    DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi A B C) →
+      DOCQuantumChannels.HasCommonDiag D E F →
+        DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi D E F) →
+          (∀ (i k : Fin d),
+              i ≠ k →
+                max (‖DOCQuantumChannels.docComposeH A B C D E F i k‖ ^ 2)
+                    (‖DOCQuantumChannels.docComposeK A B C D E F i k‖ ^ 2) ≤
+                  ((A * D) i k).re * ((A * D) k i).re) →
+            (∀ (i k : Fin d),
+                i ≠ k →
+                  0 <
+                      max ‖DOCQuantumChannels.docComposeH A B C D E F i k‖
+                        ‖DOCQuantumChannels.docComposeK A B C D E F i k‖ →
+                    DOCQuantumChannels.coherenceRowSum (DOCQuantumChannels.docComposeH A B C D E F)
+                          (DOCQuantumChannels.docComposeK A B C D E F) i *
+                        DOCQuantumChannels.coherenceRowSum (DOCQuantumChannels.docComposeH A B C D E F)
+                          (DOCQuantumChannels.docComposeK A B C D E F) k ≤
+                      ((A * D) i i).re * ((A * D) k k).re) →
+              DOCQuantumChannels.IsTCP2 (A * D) (DOCQuantumChannels.docComposeH A B C D E F)
+                  (DOCQuantumChannels.docComposeK A B C D E F) ∧
+                DOCQuantumChannels.IsEntanglementBreaking
+                  (DOCQuantumChannels.choiCompose (DOCQuantumChannels.docChoi A B C) (DOCQuantumChannels.docChoi D E F))
+'DOCQuantumChannels.doc_compose_l1_coherence_eb' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.nechita_park_implies_envelope_psd : ∀ {d : ℕ},
+  2 ≤ d →
+    ∀ {A B C D E F : Matrix (Fin d) (Fin d) ℂ},
+      DOCQuantumChannels.HasCommonDiag A B C →
+        DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi A B C) →
+          DOCQuantumChannels.HasCommonDiag D E F →
+            DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi D E F) →
+              (∀ (i k : Fin d),
+                  i ≠ k →
+                    max (‖DOCQuantumChannels.docComposeH A B C D E F i k‖ ^ 2)
+                        (‖DOCQuantumChannels.docComposeK A B C D E F i k‖ ^ 2) ≤
+                      ((A * D) i k).re * ((A * D) k i).re) →
+                (∀ (i k : Fin d),
+                    i ≠ k →
+                      max (‖DOCQuantumChannels.docComposeH A B C D E F i k‖ ^ 2)
+                          (‖DOCQuantumChannels.docComposeK A B C D E F i k‖ ^ 2) ≤
+                        ((A i i).re * (D i i).re / (↑d - 1) + (A i k).re * (D k i).re) *
+                          ((A k k).re * (D k k).re / (↑d - 1) + (A k i).re * (D i k).re)) →
+                  DOCQuantumChannels.IsTCP2 (A * D) (DOCQuantumChannels.docComposeH A B C D E F)
+                      (DOCQuantumChannels.docComposeK A B C D E F) ∧
+                    DOCQuantumChannels.IsEntanglementBreaking
+                      (DOCQuantumChannels.choiCompose (DOCQuantumChannels.docChoi A B C)
+                        (DOCQuantumChannels.docChoi D E F))
+'DOCQuantumChannels.nechita_park_implies_envelope_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.isEntanglementBreaking_add : ∀ {d : ℕ} {C0 C1 : DOCQuantumChannels.ChoiMatrix d},
+  DOCQuantumChannels.IsEntanglementBreaking C0 →
+    DOCQuantumChannels.IsEntanglementBreaking C1 → DOCQuantumChannels.IsEntanglementBreaking (C0 + C1)
+'DOCQuantumChannels.isEntanglementBreaking_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.doc_core_plus_envelope_eb : ∀ {d : ℕ} {G H K G0 H0 K0 G1 H1 K1 : Matrix (Fin d) (Fin d) ℂ},
+  G = G0 + G1 →
+    H = H0 + H1 →
+      K = K0 + K1 →
+        DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.docChoi G0 H0 K0) →
+          DOCQuantumChannels.HasCommonDiag G1 H1 K1 →
+            (∀ (i j : Fin d), 0 ≤ G1 i j) →
+              H1.IsHermitian →
+                K1.IsHermitian →
+                  (∀ (i k : Fin d), i ≠ k → max (‖H1 i k‖ ^ 2) (‖K1 i k‖ ^ 2) ≤ (G1 i k).re * (G1 k i).re) →
+                    (DOCQuantumChannels.envelopeMatrix G1 H1 K1).PosSemidef →
+                      DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.docChoi G H K)
+'DOCQuantumChannels.doc_core_plus_envelope_eb' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.horn_diananda_identity : ∀ (x0 x1 x2 x3 x4 : ℝ),
+  (x0 + x1 + x2 + x3 + x4) *
+      (x0 ^ 2 - 2 * x0 * x1 + 2 * x0 * x2 + (x1 ^ 2 - 2 * x1 * x2 + 2 * x1 * x3) +
+            (x2 ^ 2 - 2 * x2 * x3 + 2 * x2 * x4) +
+          (x3 ^ 2 - 2 * x3 * x4 + 2 * x3 * x0) +
+        (x4 ^ 2 - 2 * x4 * x0 + 2 * x4 * x1)) =
+    x0 * (x0 - x1 + x2 + x3 - x4) ^ 2 + x1 * (x1 - x2 + x3 + x4 - x0) ^ 2 + x2 * (x2 - x3 + x4 + x0 - x1) ^ 2 +
+          x3 * (x3 - x4 + x0 + x1 - x2) ^ 2 +
+        x4 * (x4 - x0 + x1 + x2 - x3) ^ 2 +
+      4 * (x0 * x1 * x3 + x1 * x2 * x4 + x2 * x3 * x0 + x3 * x4 * x1 + x4 * x0 * x2)
+'DOCQuantumChannels.horn_diananda_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.horn_copositive : ∀ {x0 x1 x2 x3 x4 : ℝ},
+  0 ≤ x0 →
+    0 ≤ x1 →
+      0 ≤ x2 →
+        0 ≤ x3 →
+          0 ≤ x4 →
+            0 ≤
+              x0 ^ 2 - 2 * x0 * x1 + 2 * x0 * x2 + (x1 ^ 2 - 2 * x1 * x2 + 2 * x1 * x3) +
+                    (x2 ^ 2 - 2 * x2 * x3 + 2 * x2 * x4) +
+                  (x3 ^ 2 - 2 * x3 * x4 + 2 * x3 * x0) +
+                (x4 ^ 2 - 2 * x4 * x0 + 2 * x4 * x1)
+'DOCQuantumChannels.horn_copositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.cHorn5_isPPTChannel : DOCQuantumChannels.IsPPTChannel DOCQuantumChannels.C_Horn5 ∧
+  DOCQuantumChannels.partialTranspose DOCQuantumChannels.C_Horn5 = DOCQuantumChannels.C_Horn5 ∧
+    (∀ (i : Fin 5), ∑ j, DOCQuantumChannels.A_5 i j = 1) ∧ ∀ (j : Fin 5), ∑ i, DOCQuantumChannels.A_5 i j = 1
+'DOCQuantumChannels.cHorn5_isPPTChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DOCQuantumChannels.hornWitnessFunctional_nonneg_of_eb : ∀ {C : DOCQuantumChannels.ChoiMatrix 5},
+  DOCQuantumChannels.IsEntanglementBreaking C → 0 ≤ (DOCQuantumChannels.hornWitnessFunctional C).re
+'DOCQuantumChannels.hornWitnessFunctional_nonneg_of_eb' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.cHorn5_not_eb : DOCQuantumChannels.hornWitnessFunctional DOCQuantumChannels.C_Horn5 = -5 / 11 ∧
+  ¬DOCQuantumChannels.IsEntanglementBreaking DOCQuantumChannels.C_Horn5
+'DOCQuantumChannels.cHorn5_not_eb' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark : have G5 :=
+  DOCQuantumChannels.A_5 * DOCQuantumChannels.A_5;
+have H5 :=
+  DOCQuantumChannels.docComposeH DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5
+    DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;
+(G5 0 2).re = 9 / 121 ∧
+  4 * (DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 2 2).re = 100 / 121 ∧
+    (G5 0 2).re < 4 * (DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 2 2).re ∧
+      ((DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 0 0).re / 4 +
+              (DOCQuantumChannels.A_5 0 1).re * (DOCQuantumChannels.A_5 1 0).re) ^
+            2 =
+          3721 / 234256 ∧
+        ‖H5 0 1‖ ^ 2 = 324 / 14641 ∧
+          ((DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 0 0).re / 4 +
+                (DOCQuantumChannels.A_5 0 1).re * (DOCQuantumChannels.A_5 1 0).re) ^
+              2 <
+            ‖H5 0 1‖ ^ 2
+'DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.cHorn5_sq_eb_35_terms : have G5 := DOCQuantumChannels.A_5 * DOCQuantumChannels.A_5;
+have H5 :=
+  DOCQuantumChannels.docComposeH DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5
+    DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;
+have K5 :=
+  DOCQuantumChannels.docComposeK DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5
+    DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;
+(∀ (i : Fin 5), DOCQuantumChannels.coherenceRowSum H5 K5 i = 36 / 121 ∧ (G5 i i).re = 43 / 121) ∧
+  DOCQuantumChannels.IsTCP2 G5 H5 K5 ∧
+    DOCQuantumChannels.IsEntanglementBreaking
+        (DOCQuantumChannels.choiCompose DOCQuantumChannels.C_Horn5 DOCQuantumChannels.C_Horn5) ∧
+      ∃ w u v,
+        (∀ (t : Fin 35), 0 ≤ w t) ∧
+          ∀ (i j k l : Fin 5),
+            DOCQuantumChannels.choiCompose DOCQuantumChannels.C_Horn5 DOCQuantumChannels.C_Horn5 (i, j) (k, l) =
+              ∑ t, ↑(w t * (u t i * u t k) * (v t j * v t l))
+'DOCQuantumChannels.cHorn5_sq_eb_35_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.c4_isPPTChannel : DOCQuantumChannels.IsPPTChannel DOCQuantumChannels.C_4 ∧
+  DOCQuantumChannels.partialTranspose DOCQuantumChannels.C_4 = DOCQuantumChannels.C_4 ∧
+    (∀ (i : Fin 4), ∑ j, DOCQuantumChannels.A_4 i j = 1) ∧ ∀ (j : Fin 4), ∑ i, DOCQuantumChannels.A_4 i j = 1
+'DOCQuantumChannels.c4_isPPTChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.c4_not_eb : ¬DOCQuantumChannels.IsEntanglementBreaking DOCQuantumChannels.C_4
+'DOCQuantumChannels.c4_not_eb' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior : have G4 := DOCQuantumChannels.A_4 * DOCQuantumChannels.A_4;
+have H4 :=
+  DOCQuantumChannels.docComposeH DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4
+    DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4;
+have K4 :=
+  DOCQuantumChannels.docComposeK DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4
+    DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4;
+∑ i, ∑ j, DOCQuantumChannels.envelopeMatrix G4 H4 K4 i j = -1 / 3 ∧
+  ¬(DOCQuantumChannels.envelopeMatrix G4 H4 K4).PosSemidef ∧
+    ¬DOCQuantumChannels.IsTCP2 G4 H4 K4 ∧
+      (G4 3 3).re = 7 / 27 ∧
+        4 * (DOCQuantumChannels.A_4 3 3).re * (DOCQuantumChannels.A_4 3 3).re = 4 / 9 ∧
+          (G4 3 3).re < 4 * (DOCQuantumChannels.A_4 3 3).re * (DOCQuantumChannels.A_4 3 3).re ∧
+            (G4 0 3).re = 20 / 81 ∧
+              4 * (DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 3 3).re = 24 / 81 ∧
+                (G4 0 3).re < 4 * (DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 3 3).re ∧
+                  ((DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 0 0).re / 3 +
+                          (DOCQuantumChannels.A_4 0 1).re * (DOCQuantumChannels.A_4 1 0).re) *
+                        ((DOCQuantumChannels.A_4 1 1).re * (DOCQuantumChannels.A_4 1 1).re / 3 +
+                          (DOCQuantumChannels.A_4 1 0).re * (DOCQuantumChannels.A_4 0 1).re) =
+                      256 / 59049 ∧
+                    ‖H4 0 1‖ ^ 2 = 64 / 6561 ∧
+                      ((DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 0 0).re / 3 +
+                            (DOCQuantumChannels.A_4 0 1).re * (DOCQuantumChannels.A_4 1 0).re) *
+                          ((DOCQuantumChannels.A_4 1 1).re * (DOCQuantumChannels.A_4 1 1).re / 3 +
+                            (DOCQuantumChannels.A_4 1 0).re * (DOCQuantumChannels.A_4 0 1).re) <
+                        ‖H4 0 1‖ ^ 2
+'DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOCQuantumChannels.c4_sq_eb_24_terms : DOCQuantumChannels.IsEntanglementBreaking
+    (DOCQuantumChannels.choiCompose DOCQuantumChannels.C_4 DOCQuantumChannels.C_4) ∧
+  ∃ w u v,
+    (∀ (t : Fin 24), 0 ≤ w t) ∧
+      ∀ (i j k l : Fin 4),
+        DOCQuantumChannels.choiCompose DOCQuantumChannels.C_4 DOCQuantumChannels.C_4 (i, j) (k, l) =
+          ∑ t, ↑(w t * (u t i * u t k) * (v t j * v t l))
+'DOCQuantumChannels.c4_sq_eb_24_terms' depends on axioms: [propext, Classical.choice, Quot.sound]

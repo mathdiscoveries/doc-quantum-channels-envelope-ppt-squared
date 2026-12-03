@@ -1,0 +1,244 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Envelope Comparison Matrices and PPT-Squared Separability Criteria for Diagonal-Orthogonal Covariant Quantum Channels"
+  description: >-
+    For Diagonal-Orthogonal Covariant (DOC) quantum channels and Christandl's PPT-squared
+    problem, this pure-kernel Lean 4 + Mathlib formalization proves 42 compared theorems
+    across all seven analytical results with zero external compute certificates: (1) Choi
+    channel, PPT, and two-sided entanglement-breaking composition algebra; (2) exact DOC
+    Choi embedding, partial-transpose duality, composition, and block PPT characterization;
+    (3) constructive Schur-complement scaling on positive semidefinite Z-matrices and a
+    four-way equivalence characterizing the factor-width-2 triplewise completely positive
+    cone TCP_d^2 (common-diagonal A >= 0, Hermitian B, C) via pairwise norm bounds plus
+    M_env(A, B, C) >= 0, yielding
+    explicit separable Choi decompositions; (4) composed PPT DOC envelope-PSD criterion (strictly
+    subsuming Nechita-Park, 2025 Proposition 6.2, on PPT DOC pairs) and l1-coherence test; (5) a hybrid
+    core-plus-envelope separability theorem; (6) an explicit rational d = 5 Horn
+    bound-entangled DOC witness C_Horn5 violating the stated inequalities of Marquez
+    Gonzalez (2026) and Nechita-Park (2025) yet admitting a 35-slot rational rank-one
+    product square decomposition; and (7) an explicit rational d = 4 bound-entangled DOC
+    witness C_4 escaping TCP_4^2 yet admitting a 24-slot rational rank-one product square
+    decomposition.
+    Companion archive: https://mathdiscoveries.org/results/doc-quantum-channels-envelope-ppt-squared
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["quant-ph", "math-ph", "math.OA"]
+  msc2020: ["81P45", "81P40", "46L07", "15B48", "68V20"]
+
+sources:
+  - title: "Envelope Comparison Matrices and PPT-Squared Separability Criteria for Diagonal-Orthogonal Covariant Quantum Channels"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/doc-quantum-channels-envelope-ppt-squared"
+    type: paper
+    location: "https://mathdiscoveries.org/results/doc-quantum-channels-envelope-ppt-squared"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Intended companion write-up destination (publication pending; no standalone manuscript PDF is currently published). The Lean package formalizes all 7 of 7 analytical theorems (42 of 42 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Entanglement Breaking Channels"
+    authors:
+      - "Michael Horodecki"
+      - "Peter W. Shor"
+      - "Mary Beth Ruskai"
+    id: "https://doi.org/10.1142/S0129055X03001709"
+    type: paper
+    location: "Rev. Math. Phys. 15(06) (2003), 629-641"
+    relationship: background
+    note: "Establishes the separability characterization of entanglement-breaking channels via the Choi matrix."
+  - title: "When Do Composed Maps Become Entanglement Breaking?"
+    authors:
+      - "Matthias Christandl"
+      - "Alexander Müller-Hermes"
+      - "Michael M. Wolf"
+    id: "https://doi.org/10.1007/s00023-019-00774-7"
+    type: paper
+    location: "Ann. Henri Poincaré 20 (2019), 2295-2322 (arXiv:1807.01266v2)"
+    relationship: background
+    note: "Full text consulted. Proves the PPT-squared conjecture in dimension d = 3."
+  - title: "Diagonal unitary and orthogonal symmetries in quantum theory"
+    authors:
+      - "Satvik Singh"
+      - "Ion Nechita"
+    id: "https://doi.org/10.22331/q-2021-08-09-519"
+    type: paper
+    location: "Quantum 5 (2021), 519 (arXiv:2010.07898v2)"
+    relationship: background
+    note: "Full text consulted. Introduces triplewise completely positive (TCP) matrix triples and diagonal orthogonal covariant (DOC) quantum channels."
+  - title: "The PPT2 conjecture holds for all Choi-type maps"
+    authors:
+      - "Satvik Singh"
+      - "Ion Nechita"
+    id: "https://doi.org/10.1007/s00023-022-01166-0"
+    type: paper
+    location: "Ann. Henri Poincaré 23 (2022), 3311-3329 (arXiv:2011.03809v2)"
+    relationship: background
+    note: "Full text consulted. Characterizes factor-width-2 PSD and PCP cones via comparison matrices, notes the characterization gap for TCP_d^2 resolved by Theorem 3 here, and poses Conjecture 5.1 for DOC channels."
+  - title: "Random covariant quantum channels"
+    authors:
+      - "Ion Nechita"
+      - "Sang-Jun Park"
+    id: "https://arxiv.org/abs/2403.03667"
+    type: paper
+    location: "arXiv:2403.03667v2 (2025)"
+    relationship: background
+    note: "Full text consulted. Establishes Proposition 6.2 (uniform 1/(d-1) diagonal split for composed PPT DOC channels), which Theorem 4(3) (M_env >= 0) strictly subsumes and Theorems 6-7 separate over Q."
+  - title: "Toroidal-Core Certificates for PPT-Squared Diagonal Orthogonal Covariant Channels"
+    authors:
+      - "Samuel Marquez Gonzalez"
+    id: "https://arxiv.org/abs/2609.32979"
+    type: paper
+    location: "arXiv:2609.32979v1 (2026)"
+    relationship: background
+    note: "Full text consulted. Introduces toroidal-core sufficient conditions for DOC PPT-squared, unified with envelope-PSD residuals in Theorem 5 and separated by rational witnesses in Theorems 6-7."
+  - title: "The composition of any two PPT channels is key breaking"
+    authors:
+      - "Siddhartha Das"
+      - "Stefan Bäuml"
+      - "Karol Horodecki"
+    id: "https://arxiv.org/abs/2612.02372"
+    type: paper
+    location: "arXiv:2612.02372v1 (2026)"
+    relationship: background
+    note: "Full text consulted. Proves key-breaking composition in all finite dimensions and surveys high-dimensional entanglement-breaking counterexamples."
+  - title: "An Exact Entanglement-Breaking Index for the Explicit 21-Dimensional PPT-Square Counterexample"
+    authors:
+      - "Kias Henry"
+    id: "https://doi.org/10.5281/zenodo.23994843"
+    type: paper
+    location: "Zenodo 10.5281/zenodo.23994843 (2026)"
+    relationship: background
+    note: "Determines exact entanglement-breaking index 3 for the 21-dimensional PPT-squared counterexample."
+  - title: "On the minimal dimension of range-criterion counterexamples to the PPT² conjecture"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "https://doi.org/10.5281/zenodo.23715651"
+    type: paper
+    location: "Zenodo 10.5281/zenodo.23715651 (2026)"
+    relationship: background
+    note: "Full text consulted. Rules out range-criterion counterexamples to PPT-squared on M_4 and M_5."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization exposing 42 compared theorems across Challenge.lean / Solution.lean / comparator.json and 63 public library declarations listed in DOCQuantumChannels/Verify.lean across 5 library .lean files (zero sorry outside Challenge.lean, zero native_decide, standard axioms only; Palomar submission is pending). Proves all 7 of 7 analytical theorems (42 of 42 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud and local machines"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None across all 7 analytical theorems (Theorems 1, 2, 3, 4, 5, 6, and 7); zero external compute certificates and zero unformalized claims remain (BARRIERS.md)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Exposes 42 compared theorems across Challenge.lean / Solution.lean / comparator.json and 63 public library declarations listed in DOCQuantumChannels/Verify.lean (zero sorry outside Challenge.lean, zero native_decide, standard axioms only, zero external compute barriers), with independent blind cross-family semantic audit recorded in DOCQuantumChannels/audit.md and DOCQuantumChannels/fidelity.json; Palomar submission and independent registry verification are pending. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "DOCQuantumChannels"
+  theorems:
+    - name: "partialTranspose_involutive"
+      informal: "C01: Output partial transposition is an involution on ChoiMatrix d."
+    - name: "choiId_isTracePreserving"
+      informal: "C02: The Choi matrix choiId d of the identity map is trace-preserving."
+    - name: "choiId_posSemidef"
+      informal: "C03: The Choi matrix choiId d of the identity map is positive semidefinite."
+    - name: "choiId_isChoiChannel"
+      informal: "C04: The Choi matrix choiId d satisfies IsChoiChannel for every dimension d."
+    - name: "choiCompose_id_left_and_right"
+      informal: "C05: choiId d is both a left and a right identity for choiCompose."
+    - name: "choiCompose_isTracePreserving"
+      informal: "C06: Theorem 1(1a): choiCompose preserves IsTracePreserving."
+    - name: "choiCompose_posSemidef"
+      informal: "C07: Theorem 1(1b): choiCompose preserves Matrix.PosSemidef."
+    - name: "choiCompose_isChoiChannel"
+      informal: "C08: Theorem 1(1): Quantum channels (IsChoiChannel) are closed under choiCompose."
+    - name: "choiCompose_partialTranspose"
+      informal: "C09: Theorem 1(2a): Output partial transposition intertwines with choiCompose via partialTranspose (choiCompose C_psi C_phi) = choiCompose (partialTranspose C_psi) C_phi."
+    - name: "choiCompose_isPPTChannel"
+      informal: "C10: Theorem 1(2b): PPT quantum channels (IsPPTChannel) are closed under choiCompose."
+    - name: "choiCompose_eb_of_right"
+      informal: "C11: Theorem 1(3a): Composing a quantum channel after an entanglement-breaking map yields an entanglement-breaking map."
+    - name: "choiCompose_eb_of_left"
+      informal: "C12: Theorem 1(3b): Composing an entanglement-breaking map after a quantum channel yields an entanglement-breaking map."
+    - name: "docChoi_add"
+      informal: "C13: Additivity of docChoi across DOC matrix triples."
+    - name: "docCompose_hasCommonDiag"
+      informal: "C14: Composed DOC coherence matrices docComposeH and docComposeK share the diagonal of A * D."
+    - name: "docChoi_partialTranspose"
+      informal: "C15: Theorem 2(1): Output partial transposition swaps coherence matrices B and C in docChoi A B C."
+    - name: "docChoi_compose"
+      informal: "C16: Theorem 2(2): Exact DOC composition formula choiCompose (docChoi A B C) (docChoi D E F) = docChoi (A * D) (docComposeH A B C D E F) (docComposeK A B C D E F)."
+    - name: "docChoi_isTracePreserving_iff"
+      informal: "C17: Trace-preservation characterization for docChoi A B C via unit column sums of A."
+    - name: "docChoi_posSemidef_iff"
+      informal: "C18: Exact positive-semidefiniteness characterization for docChoi A B C."
+    - name: "docChoi_isPPTChannel_iff"
+      informal: "C19: Theorem 2(3): Necessary and sufficient characterization of IsPPTChannel (docChoi A B C)."
+    - name: "zMatrix_psd_pos_scaling"
+      informal: "C20: Constructive Schur-complement scaling lemma producing u > 0 with M u >= 0 for every real PSD Z-matrix M."
+    - name: "tcp2_implies_envelope_psd_and_props"
+      informal: "C21: Theorem 3 forward direction: IsTCP2 A B C implies common diagonal, nonnegative real A, Hermitian B and C, pairwise bounds, and PSD envelopeMatrix A B C."
+    - name: "envelope_psd_iff_pos_scaling"
+      informal: "C22: Theorem 3 ((2) <-> (3)): PSD envelopeMatrix A B C is equivalent to existence of u > 0 with envelopeMatrix A B C *v u >= 0."
+    - name: "pos_scaling_iff_weighted_split"
+      informal: "C23: Theorem 3 ((3) <-> (4)): Positive scaling u > 0 is equivalent to existence of a nonnegative off-diagonal weight matrix W."
+    - name: "tcp2_iff_envelope_psd"
+      informal: "C24: Theorem 3 ((1) <-> (2)): IsTCP2 A B C holds iff pairwise norm bounds and (envelopeMatrix A B C).PosSemidef hold."
+    - name: "tcp2_four_way_equiv"
+      informal: "C25: Theorem 3 unified 4-way equivalence characterizing IsTCP2 A B C."
+    - name: "tcp2_implies_docChoi_eb"
+      informal: "C26: Theorem 3 constructive separability corollary: IsTCP2 A B C implies IsEntanglementBreaking (docChoi A B C)."
+    - name: "doc_compose_tcp2_iff_envelope_psd"
+      informal: "C27: Theorem 4(1): Exact envelope-PSD characterization of TCP_d^2 membership and entanglement-breaking composition for PPT DOC channels."
+    - name: "doc_compose_l1_coherence_eb"
+      informal: "C28: Theorem 4(2): Closed-form l1-coherence row-sum test S_i S_k <= Re(G_{ii}) Re(G_{kk}) implying TCP_d^2 membership and entanglement-breaking composition."
+    - name: "nechita_park_implies_envelope_psd"
+      informal: "C29: Theorem 4(3): Uniform 1/(d-1) split hypothesis of Nechita-Park (2025, Proposition 6.2) implies TCP_d^2 membership and entanglement-breaking composition."
+    - name: "isEntanglementBreaking_add"
+      informal: "C30: Closure of IsEntanglementBreaking under matrix addition."
+    - name: "doc_core_plus_envelope_eb"
+      informal: "C31: Theorem 5: Hybrid Core-Plus-Envelope Separability Theorem."
+    - name: "horn_diananda_identity"
+      informal: "C32: Diananda's polynomial sum-of-squares identity for the 5x5 Horn copositive form."
+    - name: "horn_copositive"
+      informal: "C33: Copositivity of the 5x5 Horn quadratic form on the nonnegative orthant."
+    - name: "cHorn5_isPPTChannel"
+      informal: "C34: Theorem 6(1): Explicit rational d = 5 Horn channel C_Horn5 is a bistochastic self-dual PPT DOC channel."
+    - name: "hornWitnessFunctional_nonneg_of_eb"
+      informal: "C35: Theorem 6(2a): Linear Horn witness functional has nonnegative real part on all entanglement-breaking maps on M_5(C)."
+    - name: "cHorn5_not_eb"
+      informal: "C36: Theorem 6(2b): hornWitnessFunctional C_Horn5 = -5/11 and C_Horn5 is not entanglement-breaking."
+    - name: "cHorn5_sq_fails_gonzalez_and_nechitaPark"
+      informal: "C37: Theorem 6(3): Stated sufficiency inequalities of Marquez Gonzalez (2026) and Nechita-Park (2025, Proposition 6.2) fail strictly on C_Horn5 o C_Horn5."
+    - name: "cHorn5_sq_eb_35_terms"
+      informal: "C38: Theorem 6(4): C_Horn5 o C_Horn5 satisfies Theorem 4(2), lies in TCP_5^2, is entanglement-breaking, and admits a 35-slot rational rank-one product PSD decomposition."
+    - name: "c4_isPPTChannel"
+      informal: "C39: Theorem 7(1): Explicit rational d = 4 channel C_4 is a bistochastic self-dual PPT DOC channel."
+    - name: "c4_not_eb"
+      informal: "C40: Theorem 7(2): C_4 is not entanglement-breaking via 3-cycle Cauchy-Schwarz equality rigidity."
+    - name: "c4_sq_not_tcp2_and_fails_prior"
+      informal: "C41: Theorem 7(3): Composed DOC triple of C_4 o C_4 escapes TCP_4^2 (e^T M_env e = -1/3) and violates the stated inequalities of Marquez Gonzalez (2026) and Nechita-Park (2025)."
+    - name: "c4_sq_eb_24_terms"
+      informal: "C42: Theorem 7(4): choiCompose C_4 C_4 is entanglement-breaking and admits a 24-slot rational rank-one product PSD decomposition."

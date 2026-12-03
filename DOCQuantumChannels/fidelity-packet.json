@@ -1,0 +1,446 @@
+{
+  "definitions": [
+    {
+      "equations": [
+        {
+          "name": "DOCQuantumChannels.A_4.eq_1",
+          "statement": "DOCQuantumChannels.A_4 = (Matrix.of : (Fin 4 → Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ) fun (i j : Fin 4) => if i = 3 ∧ j = 3 then 3 / 9 else if i = 0 ∧ j = 1 ∨ i = 1 ∧ j = 2 ∨ i = 2 ∧ j = 0 then 4 / 9 else if i = 1 ∧ j = 0 ∨ i = 2 ∧ j = 1 ∨ i = 0 ∧ j = 2 then 1 / 9 else 2 / 9"
+        }
+      ],
+      "kind": "def",
+      "name": "DOCQuantumChannels.A_4",
+      "type": "Matrix (Fin 4) (Fin 4) ℂ",
+      "value": "Matrix.of fun (i j : Fin 4) =>\n  if i = 3 ∧ j = 3 then 3 / 9\n  else\n    if i = 0 ∧ j = 1 ∨ i = 1 ∧ j = 2 ∨ i = 2 ∧ j = 0 then 4 / 9\n    else if i = 1 ∧ j = 0 ∨ i = 2 ∧ j = 1 ∨ i = 0 ∧ j = 2 then 1 / 9 else 2 / 9",
+      "value_typed": "(Matrix.of : (Fin 4 → Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ) fun (i j : Fin 4) =>\n  if i = 3 ∧ j = 3 then 3 / 9\n  else\n    if i = 0 ∧ j = 1 ∨ i = 1 ∧ j = 2 ∨ i = 2 ∧ j = 0 then 4 / 9\n    else if i = 1 ∧ j = 0 ∨ i = 2 ∧ j = 1 ∨ i = 0 ∧ j = 2 then 1 / 9 else 2 / 9"
+    },
+    {
+      "equations": [
+        {
+          "name": "DOCQuantumChannels.A_5.eq_1",
+          "statement": "DOCQuantumChannels.A_5 = (Matrix.of : (Fin 5 → Fin 5 → ℂ) → Matrix (Fin 5) (Fin 5) ℂ) fun (i j : Fin 5) => if i = j then 5 / 11 else if j = i + 1 ∨ i = j + 1 then 3 / 11 else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "DOCQuantumChannels.A_5",
+      "type": "Matrix (Fin 5) (Fin 5) ℂ",
+      "value": "Matrix.of fun (i j : Fin 5) => if i = j then 5 / 11 else if j = i + 1 ∨ i = j + 1 then 3 / 11 else 0",
+      "value_typed": "(Matrix.of : (Fin 5 → Fin 5 → ℂ) → Matrix (Fin 5) (Fin 5) ℂ) fun (i j : Fin 5) =>\n  if i = j then 5 / 11 else if j = i + 1 ∨ i = j + 1 then 3 / 11 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.B_4",
+      "type": "Matrix (Fin 4) (Fin 4) ℂ",
+      "value": "Matrix.of fun (i j : Fin 4) => if i = 3 ∧ j = 3 then 3 / 9 else 2 / 9",
+      "value_typed": "(Matrix.of : (Fin 4 → Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ) fun (i j : Fin 4) => if i = 3 ∧ j = 3 then 3 / 9 else 2 / 9"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.C_4",
+      "type": "DOCQuantumChannels.ChoiMatrix 4",
+      "value": "DOCQuantumChannels.docChoi DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.C_Horn5",
+      "type": "DOCQuantumChannels.ChoiMatrix 5",
+      "value": "DOCQuantumChannels.docChoi DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.ChoiMatrix",
+      "type": "ℕ → Type",
+      "value": "fun (d : ℕ) => Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.HasCommonDiag",
+      "type": "{d : ℕ} → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Prop",
+      "value": "fun {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ) => (∀ (i : Fin d), B i i = A i i) ∧ ∀ (i : Fin d), C i i = A i i"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.IsChoiChannel",
+      "type": "{d : ℕ} → DOCQuantumChannels.ChoiMatrix d → Prop",
+      "value": "fun {d : ℕ} (C : DOCQuantumChannels.ChoiMatrix d) => Matrix.PosSemidef C ∧ DOCQuantumChannels.IsTracePreserving C"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.IsEntanglementBreaking",
+      "type": "{d : ℕ} → DOCQuantumChannels.ChoiMatrix d → Prop",
+      "value": "fun {d : ℕ} (C : DOCQuantumChannels.ChoiMatrix d) =>\n  ∃ (r : ℕ) (P : Fin r → Matrix (Fin d) (Fin d) ℂ) (Q : Fin r → Matrix (Fin d) (Fin d) ℂ),\n    (∀ (t : Fin r), (P t).PosSemidef ∧ (Q t).PosSemidef) ∧\n      ∀ (i j k l : Fin d), C (i, j) (k, l) = ∑ t : Fin r, P t i k * Q t j l"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.IsPPTChannel",
+      "type": "{d : ℕ} → DOCQuantumChannels.ChoiMatrix d → Prop",
+      "value": "fun {d : ℕ} (C : DOCQuantumChannels.ChoiMatrix d) =>\n  DOCQuantumChannels.IsChoiChannel C ∧ Matrix.PosSemidef (DOCQuantumChannels.partialTranspose C)"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.IsTCP2",
+      "type": "{d : ℕ} → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Prop",
+      "value": "fun {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ) =>\n  ∃ (r : ℕ) (v : Fin r → Fin d → ℂ) (w : Fin r → Fin d → ℂ),\n    (∀ (t : Fin r), ∃ (S : Finset (Fin d)), S.card ≤ 2 ∧ ∀ (k : Fin d), v t k * w t k ≠ 0 → k ∈ S) ∧\n      (∀ (i j : Fin d), A i j = ∑ t : Fin r, ↑(‖v t i‖ ^ 2 * ‖w t j‖ ^ 2)) ∧\n        (∀ (i j : Fin d), B i j = ∑ t : Fin r, v t i * w t i * star (v t j * w t j)) ∧\n          ∀ (i j : Fin d), C i j = ∑ t : Fin r, v t i * star (w t i) * star (v t j * star (w t j))",
+      "value_typed": "fun {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ) =>\n  ∃ (r : ℕ) (v : Fin r → Fin d → ℂ) (w : Fin r → Fin d → ℂ),\n    (∀ (t : Fin r), ∃ (S : Finset (Fin d)), S.card ≤ 2 ∧ ∀ (k : Fin d), v t k * w t k ≠ 0 → k ∈ S) ∧\n      (∀ (i j : Fin d), A i j = ∑ t : Fin r, (↑(‖v t i‖ ^ 2 * ‖w t j‖ ^ 2) : ℂ)) ∧\n        (∀ (i j : Fin d), B i j = ∑ t : Fin r, v t i * w t i * star (v t j * w t j)) ∧\n          ∀ (i j : Fin d), C i j = ∑ t : Fin r, v t i * star (w t i) * star (v t j * star (w t j))"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.IsTracePreserving",
+      "type": "{d : ℕ} → DOCQuantumChannels.ChoiMatrix d → Prop",
+      "value": "fun {d : ℕ} (C : DOCQuantumChannels.ChoiMatrix d) =>\n  ∀ (i k : Fin d), ∑ j : Fin d, C (i, j) (k, j) = if i = k then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.choiCompose",
+      "type": "{d : ℕ} → DOCQuantumChannels.ChoiMatrix d → DOCQuantumChannels.ChoiMatrix d → DOCQuantumChannels.ChoiMatrix d",
+      "value": "fun {d : ℕ} (C_psi C_phi : DOCQuantumChannels.ChoiMatrix d) =>\n  Matrix.of fun (x x_1 : Fin d × Fin d) =>\n    match x with\n    | (i, j) =>\n      match x_1 with\n      | (k, l) => ∑ a : Fin d, ∑ b : Fin d, C_phi (i, a) (k, b) * C_psi (a, j) (b, l)",
+      "value_typed": "fun {d : ℕ} (C_psi C_phi : DOCQuantumChannels.ChoiMatrix d) =>\n  (Matrix.of : (Fin d × Fin d → Fin d × Fin d → ℂ) → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    fun (x x_1 : Fin d × Fin d) =>\n    match x with\n    | (i, j) =>\n      match x_1 with\n      | (k, l) => ∑ a : Fin d, ∑ b : Fin d, C_phi (i, a) (k, b) * C_psi (a, j) (b, l)"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.choiId",
+      "type": "(d : ℕ) → DOCQuantumChannels.ChoiMatrix d",
+      "value": "fun (d : ℕ) =>\n  Matrix.of fun (x x_1 : Fin d × Fin d) =>\n    match x with\n    | (i, j) =>\n      match x_1 with\n      | (k, l) => if i = j ∧ k = l then 1 else 0",
+      "value_typed": "fun (d : ℕ) =>\n  (Matrix.of : (Fin d × Fin d → Fin d × Fin d → ℂ) → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    fun (x x_1 : Fin d × Fin d) =>\n    match x with\n    | (i, j) =>\n      match x_1 with\n      | (k, l) => if i = j ∧ k = l then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.coherenceRowSum",
+      "type": "{d : ℕ} → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Fin d → ℝ",
+      "value": "fun {d : ℕ} (B C : Matrix (Fin d) (Fin d) ℂ) (i : Fin d) => ∑ k ∈ Finset.univ.erase i, max ‖B i k‖ ‖C i k‖"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.docChoi",
+      "type": "{d : ℕ} →\n  Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → DOCQuantumChannels.ChoiMatrix d",
+      "value": "fun {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ) =>\n  Matrix.of fun (x x_1 : Fin d × Fin d) =>\n    match x with\n    | (i, j) =>\n      match x_1 with\n      | (k, l) =>\n        if i = k ∧ j = l then A j i\n        else if i = j ∧ k = l ∧ i ≠ k then B i k else if i = l ∧ j = k ∧ i ≠ k then C i k else 0",
+      "value_typed": "fun {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ) =>\n  (Matrix.of : (Fin d × Fin d → Fin d × Fin d → ℂ) → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    fun (x x_1 : Fin d × Fin d) =>\n    match x with\n    | (i, j) =>\n      match x_1 with\n      | (k, l) =>\n        if i = k ∧ j = l then A j i\n        else if i = j ∧ k = l ∧ i ≠ k then B i k else if i = l ∧ j = k ∧ i ≠ k then C i k else 0"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.docComposeH",
+      "type": "{d : ℕ} →\n  Matrix (Fin d) (Fin d) ℂ →\n    Matrix (Fin d) (Fin d) ℂ →\n      Matrix (Fin d) (Fin d) ℂ →\n        Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ",
+      "value": "fun {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) =>\n  Matrix.of fun (i k : Fin d) => if i = k then (A * D) i i else B i k * E i k + C k i * F i k",
+      "value_typed": "fun {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) =>\n  (Matrix.of : (Fin d → Fin d → ℂ) → Matrix (Fin d) (Fin d) ℂ) fun (i k : Fin d) =>\n    if i = k then (A * D) i i else B i k * E i k + C k i * F i k"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.docComposeK",
+      "type": "{d : ℕ} →\n  Matrix (Fin d) (Fin d) ℂ →\n    Matrix (Fin d) (Fin d) ℂ →\n      Matrix (Fin d) (Fin d) ℂ →\n        Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ",
+      "value": "fun {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) =>\n  Matrix.of fun (i k : Fin d) => if i = k then (A * D) i i else C i k * E i k + B k i * F i k",
+      "value_typed": "fun {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) =>\n  (Matrix.of : (Fin d → Fin d → ℂ) → Matrix (Fin d) (Fin d) ℂ) fun (i k : Fin d) =>\n    if i = k then (A * D) i i else C i k * E i k + B k i * F i k"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.envelopeMatrix",
+      "type": "{d : ℕ} → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℝ",
+      "value": "fun {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ) =>\n  Matrix.of fun (i j : Fin d) => if i = j then (A i i).re else -max ‖B i j‖ ‖C i j‖",
+      "value_typed": "fun {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ) =>\n  (Matrix.of : (Fin d → Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ) fun (i j : Fin d) =>\n    if i = j then (A i i).re else -max ‖B i j‖ ‖C i j‖"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.hornWitnessFunctional",
+      "type": "DOCQuantumChannels.ChoiMatrix 5 → ℂ",
+      "value": "fun (C : DOCQuantumChannels.ChoiMatrix 5) =>\n  ∑ i : Fin 5,\n    (C (i, i) (i, i) + C (i, i + 2) (i, i + 2) + C (i + 2, i) (i + 2, i) - C (i, i) (i + 1, i + 1) -\n      C (i + 1, i + 1) (i, i))"
+    },
+    {
+      "kind": "def",
+      "name": "DOCQuantumChannels.partialTranspose",
+      "type": "{d : ℕ} → DOCQuantumChannels.ChoiMatrix d → DOCQuantumChannels.ChoiMatrix d",
+      "value": "fun {d : ℕ} (C : DOCQuantumChannels.ChoiMatrix d) =>\n  Matrix.of fun (x x_1 : Fin d × Fin d) =>\n    match x with\n    | (i, j) =>\n      match x_1 with\n      | (k, l) => C (i, l) (k, j)",
+      "value_typed": "fun {d : ℕ} (C : DOCQuantumChannels.ChoiMatrix d) =>\n  (Matrix.of : (Fin d × Fin d → Fin d × Fin d → ℂ) → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    fun (x x_1 : Fin d × Fin d) =>\n    match x with\n    | (i, j) =>\n      match x_1 with\n      | (k, l) => C (i, l) (k, j)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "DOCQuantumChannels.A_4",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DOCQuantumChannels.A_5",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DOCQuantumChannels.B_4",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DOCQuantumChannels.cHorn5_not_eb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DOCQuantumChannels.cHorn5_sq_eb_35_terms",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DOCQuantumChannels.nechita_park_implies_envelope_psd",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "DOCQuantumChannels.c4_isPPTChannel",
+      "statement": "DOCQuantumChannels.IsPPTChannel DOCQuantumChannels.C_4 ∧ DOCQuantumChannels.partialTranspose DOCQuantumChannels.C_4 = DOCQuantumChannels.C_4 ∧ (∀ (i : Fin 4), ∑ j : Fin 4, DOCQuantumChannels.A_4 i j = 1) ∧ ∀ (j : Fin 4), ∑ i : Fin 4, DOCQuantumChannels.A_4 i j = 1",
+      "statement_sha256": "7d1277653fd008760b82597f92ba09a034ca580dafb0bb563889f5d73d4e356d"
+    },
+    {
+      "name": "DOCQuantumChannels.c4_not_eb",
+      "statement": "¬DOCQuantumChannels.IsEntanglementBreaking DOCQuantumChannels.C_4",
+      "statement_sha256": "a78d10d8c374b8a95cb650863de38068fb7981ca3e10f2e34d867bda94ce9b91"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℂ"
+      ],
+      "name": "DOCQuantumChannels.c4_sq_eb_24_terms",
+      "statement": "DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose DOCQuantumChannels.C_4 DOCQuantumChannels.C_4) ∧ ∃ (w : Fin 24 → ℚ) (u : Fin 24 → Fin 4 → ℚ) (v : Fin 24 → Fin 4 → ℚ), (∀ (t : Fin 24), 0 ≤ w t) ∧ ∀ (i j k l : Fin 4), DOCQuantumChannels.choiCompose DOCQuantumChannels.C_4 DOCQuantumChannels.C_4 (i, j) (k, l) = ∑ t : Fin 24, ↑(w t * (u t i * u t k) * (v t j * v t l))",
+      "statement_sha256": "d58ccb4a64b875ab0a94c3d27f268130552339e49f7044f6429d42044cd87fe1",
+      "statement_typed": "DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose DOCQuantumChannels.C_4 DOCQuantumChannels.C_4) ∧ ∃ (w : Fin 24 → ℚ) (u : Fin 24 → Fin 4 → ℚ) (v : Fin 24 → Fin 4 → ℚ), (∀ (t : Fin 24), 0 ≤ w t) ∧ ∀ (i j k l : Fin 4), DOCQuantumChannels.choiCompose DOCQuantumChannels.C_4 DOCQuantumChannels.C_4 (i, j) (k, l) = ∑ t : Fin 24, (↑(w t * (u t i * u t k) * (v t j * v t l)) : ℂ)"
+    },
+    {
+      "name": "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior",
+      "statement": "have G4 := DOCQuantumChannels.A_4 * DOCQuantumChannels.A_4;\nhave H4 := DOCQuantumChannels.docComposeH DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4;\nhave K4 := DOCQuantumChannels.docComposeK DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4;\n∑ i : Fin 4, ∑ j : Fin 4, DOCQuantumChannels.envelopeMatrix G4 H4 K4 i j = -1 / 3 ∧ ¬(DOCQuantumChannels.envelopeMatrix G4 H4 K4).PosSemidef ∧ ¬DOCQuantumChannels.IsTCP2 G4 H4 K4 ∧ (G4 3 3).re = 7 / 27 ∧ 4 * (DOCQuantumChannels.A_4 3 3).re * (DOCQuantumChannels.A_4 3 3).re = 4 / 9 ∧ (G4 3 3).re < 4 * (DOCQuantumChannels.A_4 3 3).re * (DOCQuantumChannels.A_4 3 3).re ∧ (G4 0 3).re = 20 / 81 ∧ 4 * (DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 3 3).re = 24 / 81 ∧ (G4 0 3).re < 4 * (DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 3 3).re ∧ ((DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 0 0).re / 3 + (DOCQuantumChannels.A_4 0 1).re * (DOCQuantumChannels.A_4 1 0).re) * ((DOCQuantumChannels.A_4 1 1).re * (DOCQuantumChannels.A_4 1 1).re / 3 + (DOCQuantumChannels.A_4 1 0).re * (DOCQuantumChannels.A_4 0 1).re) = 256 / 59049 ∧ ‖H4 0 1‖ ^ 2 = 64 / 6561 ∧ ((DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 0 0).re / 3 + (DOCQuantumChannels.A_4 0 1).re * (DOCQuantumChannels.A_4 1 0).re) * ((DOCQuantumChannels.A_4 1 1).re * (DOCQuantumChannels.A_4 1 1).re / 3 + (DOCQuantumChannels.A_4 1 0).re * (DOCQuantumChannels.A_4 0 1).re) < ‖H4 0 1‖ ^ 2",
+      "statement_sha256": "8189878776e611c7354089596db5b602eae33304415544bf0bb9d34d4e22c681"
+    },
+    {
+      "name": "DOCQuantumChannels.cHorn5_isPPTChannel",
+      "statement": "DOCQuantumChannels.IsPPTChannel DOCQuantumChannels.C_Horn5 ∧ DOCQuantumChannels.partialTranspose DOCQuantumChannels.C_Horn5 = DOCQuantumChannels.C_Horn5 ∧ (∀ (i : Fin 5), ∑ j : Fin 5, DOCQuantumChannels.A_5 i j = 1) ∧ ∀ (j : Fin 5), ∑ i : Fin 5, DOCQuantumChannels.A_5 i j = 1",
+      "statement_sha256": "7dd23dbd87f9fab1688866acf58a12e40946c3d0b592c9d93aefbcc5667de64d"
+    },
+    {
+      "name": "DOCQuantumChannels.cHorn5_not_eb",
+      "statement": "DOCQuantumChannels.hornWitnessFunctional DOCQuantumChannels.C_Horn5 = -5 / 11 ∧ ¬DOCQuantumChannels.IsEntanglementBreaking DOCQuantumChannels.C_Horn5",
+      "statement_sha256": "c62d465cae4f2f96cbf05e766074787ab93b7c3dd4becf21fe19c168076f3132"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℂ"
+      ],
+      "name": "DOCQuantumChannels.cHorn5_sq_eb_35_terms",
+      "statement": "have G5 := DOCQuantumChannels.A_5 * DOCQuantumChannels.A_5;\nhave H5 := DOCQuantumChannels.docComposeH DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;\nhave K5 := DOCQuantumChannels.docComposeK DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;\n(∀ (i : Fin 5), DOCQuantumChannels.coherenceRowSum H5 K5 i = 36 / 121 ∧ (G5 i i).re = 43 / 121) ∧ DOCQuantumChannels.IsTCP2 G5 H5 K5 ∧ DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose DOCQuantumChannels.C_Horn5 DOCQuantumChannels.C_Horn5) ∧ ∃ (w : Fin 35 → ℚ) (u : Fin 35 → Fin 5 → ℚ) (v : Fin 35 → Fin 5 → ℚ), (∀ (t : Fin 35), 0 ≤ w t) ∧ ∀ (i j k l : Fin 5), DOCQuantumChannels.choiCompose DOCQuantumChannels.C_Horn5 DOCQuantumChannels.C_Horn5 (i, j) (k, l) = ∑ t : Fin 35, ↑(w t * (u t i * u t k) * (v t j * v t l))",
+      "statement_sha256": "db430fd0a51e802a017f518e069f66e843111d4d41719f6f0d7aabc7c00c7370",
+      "statement_typed": "have G5 := DOCQuantumChannels.A_5 * DOCQuantumChannels.A_5;\nhave H5 := DOCQuantumChannels.docComposeH DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;\nhave K5 := DOCQuantumChannels.docComposeK DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;\n(∀ (i : Fin 5), DOCQuantumChannels.coherenceRowSum H5 K5 i = 36 / 121 ∧ (G5 i i).re = 43 / 121) ∧ DOCQuantumChannels.IsTCP2 G5 H5 K5 ∧ DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose DOCQuantumChannels.C_Horn5 DOCQuantumChannels.C_Horn5) ∧ ∃ (w : Fin 35 → ℚ) (u : Fin 35 → Fin 5 → ℚ) (v : Fin 35 → Fin 5 → ℚ), (∀ (t : Fin 35), 0 ≤ w t) ∧ ∀ (i j k l : Fin 5), DOCQuantumChannels.choiCompose DOCQuantumChannels.C_Horn5 DOCQuantumChannels.C_Horn5 (i, j) (k, l) = ∑ t : Fin 35, (↑(w t * (u t i * u t k) * (v t j * v t l)) : ℂ)"
+    },
+    {
+      "name": "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark",
+      "statement": "have G5 := DOCQuantumChannels.A_5 * DOCQuantumChannels.A_5;\nhave H5 := DOCQuantumChannels.docComposeH DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;\n(G5 0 2).re = 9 / 121 ∧ 4 * (DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 2 2).re = 100 / 121 ∧ (G5 0 2).re < 4 * (DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 2 2).re ∧ ((DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 0 0).re / 4 + (DOCQuantumChannels.A_5 0 1).re * (DOCQuantumChannels.A_5 1 0).re) ^ 2 = 3721 / 234256 ∧ ‖H5 0 1‖ ^ 2 = 324 / 14641 ∧ ((DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 0 0).re / 4 + (DOCQuantumChannels.A_5 0 1).re * (DOCQuantumChannels.A_5 1 0).re) ^ 2 < ‖H5 0 1‖ ^ 2",
+      "statement_sha256": "9f1d4a752e5df475a8be594d429b2d18df314b72e42bbfc2a39eb03974b2c302"
+    },
+    {
+      "name": "DOCQuantumChannels.choiCompose_eb_of_left",
+      "statement": "∀ {d : ℕ} {C_psi C_phi : DOCQuantumChannels.ChoiMatrix d}, DOCQuantumChannels.IsEntanglementBreaking C_psi → DOCQuantumChannels.IsChoiChannel C_phi → DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose C_psi C_phi)",
+      "statement_sha256": "a8e865df6ba7ffad6aa9412dcabf32d5542cea2b011f561548fe460913304fb2"
+    },
+    {
+      "name": "DOCQuantumChannels.choiCompose_eb_of_right",
+      "statement": "∀ {d : ℕ} {C_psi C_phi : DOCQuantumChannels.ChoiMatrix d}, DOCQuantumChannels.IsChoiChannel C_psi → DOCQuantumChannels.IsEntanglementBreaking C_phi → DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose C_psi C_phi)",
+      "statement_sha256": "3f75d8091b99cbe4f0fb494380bbea10bdeddf39a4aedfe7b173f3ef4fcd53c2"
+    },
+    {
+      "name": "DOCQuantumChannels.choiCompose_id_left_and_right",
+      "statement": "∀ {d : ℕ} (C : DOCQuantumChannels.ChoiMatrix d), DOCQuantumChannels.choiCompose (DOCQuantumChannels.choiId d) C = C ∧ DOCQuantumChannels.choiCompose C (DOCQuantumChannels.choiId d) = C",
+      "statement_sha256": "6c0f2bec7e609e72d12caeb0ea731ebe873d37863a9545a782fbbc71f3f3bcd2"
+    },
+    {
+      "name": "DOCQuantumChannels.choiCompose_isChoiChannel",
+      "statement": "∀ {d : ℕ} {C_psi C_phi : DOCQuantumChannels.ChoiMatrix d}, DOCQuantumChannels.IsChoiChannel C_psi → DOCQuantumChannels.IsChoiChannel C_phi → DOCQuantumChannels.IsChoiChannel (DOCQuantumChannels.choiCompose C_psi C_phi)",
+      "statement_sha256": "ded263a55e91ce8700de35534caf6ea01378a5d2bb21d43848608dc99e100ec9"
+    },
+    {
+      "name": "DOCQuantumChannels.choiCompose_isPPTChannel",
+      "statement": "∀ {d : ℕ} {C_psi C_phi : DOCQuantumChannels.ChoiMatrix d}, DOCQuantumChannels.IsPPTChannel C_psi → DOCQuantumChannels.IsPPTChannel C_phi → DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.choiCompose C_psi C_phi)",
+      "statement_sha256": "93014801a1463510883cead706cd4a493d0b8f8539c7b15cc1d9c8d3be3daf04"
+    },
+    {
+      "name": "DOCQuantumChannels.choiCompose_isTracePreserving",
+      "statement": "∀ {d : ℕ} {C_psi C_phi : DOCQuantumChannels.ChoiMatrix d}, DOCQuantumChannels.IsTracePreserving C_psi → DOCQuantumChannels.IsTracePreserving C_phi → DOCQuantumChannels.IsTracePreserving (DOCQuantumChannels.choiCompose C_psi C_phi)",
+      "statement_sha256": "ea0fdafb96c7fd0214d6dd1fdc65b98ec2163678c3ac920f9d9f5d3dec1305ac"
+    },
+    {
+      "name": "DOCQuantumChannels.choiCompose_partialTranspose",
+      "statement": "∀ {d : ℕ} (C_psi C_phi : DOCQuantumChannels.ChoiMatrix d), DOCQuantumChannels.partialTranspose (DOCQuantumChannels.choiCompose C_psi C_phi) = DOCQuantumChannels.choiCompose (DOCQuantumChannels.partialTranspose C_psi) C_phi",
+      "statement_sha256": "c69504de77c34d655177b6fe7ec00bd44e4db7214a55ab98919e9ec3c24a2305"
+    },
+    {
+      "name": "DOCQuantumChannels.choiCompose_posSemidef",
+      "statement": "∀ {d : ℕ} {C_psi C_phi : DOCQuantumChannels.ChoiMatrix d}, Matrix.PosSemidef C_psi → Matrix.PosSemidef C_phi → Matrix.PosSemidef (DOCQuantumChannels.choiCompose C_psi C_phi)",
+      "statement_sha256": "fa1c5a69167f490f276f6454389e91f2f2d0b7200471946bc5329703afdd1bfa"
+    },
+    {
+      "name": "DOCQuantumChannels.choiId_isChoiChannel",
+      "statement": "∀ (d : ℕ), DOCQuantumChannels.IsChoiChannel (DOCQuantumChannels.choiId d)",
+      "statement_sha256": "cdffb0c88e3c3cc9da9aa5b14947778474c271041e29cf1d58242d5d14604fbc"
+    },
+    {
+      "name": "DOCQuantumChannels.choiId_isTracePreserving",
+      "statement": "∀ (d : ℕ), DOCQuantumChannels.IsTracePreserving (DOCQuantumChannels.choiId d)",
+      "statement_sha256": "27bc7a5dd411a23bf102aad1e02c1d8671eee58eda9389e0dd082771f5551842"
+    },
+    {
+      "name": "DOCQuantumChannels.choiId_posSemidef",
+      "statement": "∀ (d : ℕ), Matrix.PosSemidef (DOCQuantumChannels.choiId d)",
+      "statement_sha256": "e88ac19a8011055bb48aa70470085dee03f2deade387373002c3f5ef779b02e4"
+    },
+    {
+      "name": "DOCQuantumChannels.docChoi_add",
+      "statement": "∀ {d : ℕ} (A1 B1 C1 A2 B2 C2 : Matrix (Fin d) (Fin d) ℂ), DOCQuantumChannels.docChoi (A1 + A2) (B1 + B2) (C1 + C2) = DOCQuantumChannels.docChoi A1 B1 C1 + DOCQuantumChannels.docChoi A2 B2 C2",
+      "statement_sha256": "33f5d6788a5fed7011e470b114cf34a3b7ce3f5213684bd3099adacdc4b96f62"
+    },
+    {
+      "name": "DOCQuantumChannels.docChoi_compose",
+      "statement": "∀ {d : ℕ} {A B C D E F : Matrix (Fin d) (Fin d) ℂ}, DOCQuantumChannels.HasCommonDiag A B C → DOCQuantumChannels.HasCommonDiag D E F → DOCQuantumChannels.choiCompose (DOCQuantumChannels.docChoi A B C) (DOCQuantumChannels.docChoi D E F) = DOCQuantumChannels.docChoi (A * D) (DOCQuantumChannels.docComposeH A B C D E F) (DOCQuantumChannels.docComposeK A B C D E F)",
+      "statement_sha256": "bffb083953d9c8daf2c41b917f643029895ba2cc82b5714ee38d2cf5d6c6c277"
+    },
+    {
+      "name": "DOCQuantumChannels.docChoi_isPPTChannel_iff",
+      "statement": "∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}, DOCQuantumChannels.HasCommonDiag A B C → (DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi A B C) ↔ (∀ (i : Fin d), ∑ j : Fin d, A j i = 1) ∧ (∀ (i j : Fin d), 0 ≤ A j i) ∧ B.PosSemidef ∧ C.PosSemidef ∧ ∀ (i k : Fin d), i ≠ k → max (‖B i k‖ ^ 2) (‖C i k‖ ^ 2) ≤ (A i k).re * (A k i).re)",
+      "statement_sha256": "1fb564c803e1698f5cc9fea71a42cd41fa9d993548d8307a0d2c8422cff7535e"
+    },
+    {
+      "name": "DOCQuantumChannels.docChoi_isTracePreserving_iff",
+      "statement": "∀ {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ), DOCQuantumChannels.IsTracePreserving (DOCQuantumChannels.docChoi A B C) ↔ ∀ (i : Fin d), ∑ j : Fin d, A j i = 1",
+      "statement_sha256": "5f7ef62ee6d67ae1d72d72830157c319cac8c7a111c3112fdbd9ed308f02a2cb"
+    },
+    {
+      "name": "DOCQuantumChannels.docChoi_partialTranspose",
+      "statement": "∀ {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ), DOCQuantumChannels.partialTranspose (DOCQuantumChannels.docChoi A B C) = DOCQuantumChannels.docChoi A C B",
+      "statement_sha256": "6ff915f28ccb89c5c10eeeef6329abdebf227d58386e0acf4177bec4909a0161"
+    },
+    {
+      "name": "DOCQuantumChannels.docChoi_posSemidef_iff",
+      "statement": "∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}, DOCQuantumChannels.HasCommonDiag A B C → (Matrix.PosSemidef (DOCQuantumChannels.docChoi A B C) ↔ (∀ (i j : Fin d), 0 ≤ A j i) ∧ B.PosSemidef ∧ C.IsHermitian ∧ ∀ (i k : Fin d), i ≠ k → ‖C i k‖ ^ 2 ≤ (A i k).re * (A k i).re)",
+      "statement_sha256": "984bb70dcb18acf3ac8f807eedc86222ab079fa619b4748104723dc7b1717a6c"
+    },
+    {
+      "name": "DOCQuantumChannels.docCompose_hasCommonDiag",
+      "statement": "∀ {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ), DOCQuantumChannels.HasCommonDiag (A * D) (DOCQuantumChannels.docComposeH A B C D E F) (DOCQuantumChannels.docComposeK A B C D E F)",
+      "statement_sha256": "b51a6f5ea04aec07148cecd0154cb530ba532631a327e9f83b82c5c49a1171c7"
+    },
+    {
+      "name": "DOCQuantumChannels.doc_compose_l1_coherence_eb",
+      "statement": "∀ {d : ℕ} {A B C D E F : Matrix (Fin d) (Fin d) ℂ}, DOCQuantumChannels.HasCommonDiag A B C → DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi A B C) → DOCQuantumChannels.HasCommonDiag D E F → DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi D E F) → (∀ (i k : Fin d), i ≠ k → max (‖DOCQuantumChannels.docComposeH A B C D E F i k‖ ^ 2) (‖DOCQuantumChannels.docComposeK A B C D E F i k‖ ^ 2) ≤ ((A * D) i k).re * ((A * D) k i).re) → (∀ (i k : Fin d), i ≠ k → 0 < max ‖DOCQuantumChannels.docComposeH A B C D E F i k‖ ‖DOCQuantumChannels.docComposeK A B C D E F i k‖ → DOCQuantumChannels.coherenceRowSum (DOCQuantumChannels.docComposeH A B C D E F) (DOCQuantumChannels.docComposeK A B C D E F) i * DOCQuantumChannels.coherenceRowSum (DOCQuantumChannels.docComposeH A B C D E F) (DOCQuantumChannels.docComposeK A B C D E F) k ≤ ((A * D) i i).re * ((A * D) k k).re) → DOCQuantumChannels.IsTCP2 (A * D) (DOCQuantumChannels.docComposeH A B C D E F) (DOCQuantumChannels.docComposeK A B C D E F) ∧ DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose (DOCQuantumChannels.docChoi A B C) (DOCQuantumChannels.docChoi D E F))",
+      "statement_sha256": "2c6709c69e7d3cde1ab43a7af09e70fa645c08eb51da066972c6a89ce109e7c4"
+    },
+    {
+      "name": "DOCQuantumChannels.doc_compose_tcp2_iff_envelope_psd",
+      "statement": "∀ {d : ℕ} {A B C D E F : Matrix (Fin d) (Fin d) ℂ},\n  DOCQuantumChannels.HasCommonDiag A B C →\n    DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi A B C) →\n      DOCQuantumChannels.HasCommonDiag D E F →\n        DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi D E F) →\n          have G := A * D;\n          have H := DOCQuantumChannels.docComposeH A B C D E F;\n          have K := DOCQuantumChannels.docComposeK A B C D E F;\n          (DOCQuantumChannels.IsTCP2 G H K ↔ (∀ (i k : Fin d), i ≠ k → max (‖H i k‖ ^ 2) (‖K i k‖ ^ 2) ≤ (G i k).re * (G k i).re) ∧ (DOCQuantumChannels.envelopeMatrix G H K).PosSemidef) ∧ (DOCQuantumChannels.IsTCP2 G H K → DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose (DOCQuantumChannels.docChoi A B C) (DOCQuantumChannels.docChoi D E F)))",
+      "statement_sha256": "3345a624faa7de6ec5a18a6038971c4f5e7215c333c8b2bb8862e5b686104f2c"
+    },
+    {
+      "name": "DOCQuantumChannels.doc_core_plus_envelope_eb",
+      "statement": "∀ {d : ℕ} {G H K G0 H0 K0 G1 H1 K1 : Matrix (Fin d) (Fin d) ℂ}, G = G0 + G1 → H = H0 + H1 → K = K0 + K1 → DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.docChoi G0 H0 K0) → DOCQuantumChannels.HasCommonDiag G1 H1 K1 → (∀ (i j : Fin d), 0 ≤ G1 i j) → H1.IsHermitian → K1.IsHermitian → (∀ (i k : Fin d), i ≠ k → max (‖H1 i k‖ ^ 2) (‖K1 i k‖ ^ 2) ≤ (G1 i k).re * (G1 k i).re) → (DOCQuantumChannels.envelopeMatrix G1 H1 K1).PosSemidef → DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.docChoi G H K)",
+      "statement_sha256": "493c6aa8520e986a6a2e01bdcb7e24befc37e090f21bd3fca6464a474dfea05f"
+    },
+    {
+      "name": "DOCQuantumChannels.envelope_psd_iff_pos_scaling",
+      "statement": "∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}, B.IsHermitian → C.IsHermitian → ((DOCQuantumChannels.envelopeMatrix A B C).PosSemidef ↔ ∃ (u : Fin d → ℝ), (∀ (i : Fin d), 0 < u i) ∧ ∀ (i : Fin d), 0 ≤ (DOCQuantumChannels.envelopeMatrix A B C).mulVec u i)",
+      "statement_sha256": "37094aaab80d6c75fbb1c1ce86dcfd09c51f0c90e0e9eed47a057ff41b9560a9"
+    },
+    {
+      "name": "DOCQuantumChannels.hornWitnessFunctional_nonneg_of_eb",
+      "statement": "∀ {C : DOCQuantumChannels.ChoiMatrix 5}, DOCQuantumChannels.IsEntanglementBreaking C → 0 ≤ (DOCQuantumChannels.hornWitnessFunctional C).re",
+      "statement_sha256": "c101b73fc322adf955d79000a0447efbbcde0070c639816f9f41b92de80abdc9"
+    },
+    {
+      "name": "DOCQuantumChannels.horn_copositive",
+      "statement": "∀ {x0 x1 x2 x3 x4 : ℝ}, 0 ≤ x0 → 0 ≤ x1 → 0 ≤ x2 → 0 ≤ x3 → 0 ≤ x4 → 0 ≤ x0 ^ 2 - 2 * x0 * x1 + 2 * x0 * x2 + (x1 ^ 2 - 2 * x1 * x2 + 2 * x1 * x3) + (x2 ^ 2 - 2 * x2 * x3 + 2 * x2 * x4) + (x3 ^ 2 - 2 * x3 * x4 + 2 * x3 * x0) + (x4 ^ 2 - 2 * x4 * x0 + 2 * x4 * x1)",
+      "statement_sha256": "5a9b6943421275fdaa6c9ef3bdd5a2dec6e5053be6e62dbd3526c40756987fcd"
+    },
+    {
+      "name": "DOCQuantumChannels.horn_diananda_identity",
+      "statement": "∀ (x0 x1 x2 x3 x4 : ℝ), (x0 + x1 + x2 + x3 + x4) * (x0 ^ 2 - 2 * x0 * x1 + 2 * x0 * x2 + (x1 ^ 2 - 2 * x1 * x2 + 2 * x1 * x3) + (x2 ^ 2 - 2 * x2 * x3 + 2 * x2 * x4) + (x3 ^ 2 - 2 * x3 * x4 + 2 * x3 * x0) + (x4 ^ 2 - 2 * x4 * x0 + 2 * x4 * x1)) = x0 * (x0 - x1 + x2 + x3 - x4) ^ 2 + x1 * (x1 - x2 + x3 + x4 - x0) ^ 2 + x2 * (x2 - x3 + x4 + x0 - x1) ^ 2 + x3 * (x3 - x4 + x0 + x1 - x2) ^ 2 + x4 * (x4 - x0 + x1 + x2 - x3) ^ 2 + 4 * (x0 * x1 * x3 + x1 * x2 * x4 + x2 * x3 * x0 + x3 * x4 * x1 + x4 * x0 * x2)",
+      "statement_sha256": "0c0c10aed2ff9bc7d53c1bb08802d820d9de3073cccbb38d86c302bc0c3e4310"
+    },
+    {
+      "name": "DOCQuantumChannels.isEntanglementBreaking_add",
+      "statement": "∀ {d : ℕ} {C0 C1 : DOCQuantumChannels.ChoiMatrix d}, DOCQuantumChannels.IsEntanglementBreaking C0 → DOCQuantumChannels.IsEntanglementBreaking C1 → DOCQuantumChannels.IsEntanglementBreaking (C0 + C1)",
+      "statement_sha256": "fd2d57844dd0a3c06580b1277c18f86d69dc7eb848daa54af761b8843ab9ed71"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "DOCQuantumChannels.nechita_park_implies_envelope_psd",
+      "statement": "∀ {d : ℕ}, 2 ≤ d → ∀ {A B C D E F : Matrix (Fin d) (Fin d) ℂ}, DOCQuantumChannels.HasCommonDiag A B C → DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi A B C) → DOCQuantumChannels.HasCommonDiag D E F → DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi D E F) → (∀ (i k : Fin d), i ≠ k → max (‖DOCQuantumChannels.docComposeH A B C D E F i k‖ ^ 2) (‖DOCQuantumChannels.docComposeK A B C D E F i k‖ ^ 2) ≤ ((A * D) i k).re * ((A * D) k i).re) → (∀ (i k : Fin d), i ≠ k → max (‖DOCQuantumChannels.docComposeH A B C D E F i k‖ ^ 2) (‖DOCQuantumChannels.docComposeK A B C D E F i k‖ ^ 2) ≤ ((A i i).re * (D i i).re / (↑d - 1) + (A i k).re * (D k i).re) * ((A k k).re * (D k k).re / (↑d - 1) + (A k i).re * (D i k).re)) → DOCQuantumChannels.IsTCP2 (A * D) (DOCQuantumChannels.docComposeH A B C D E F) (DOCQuantumChannels.docComposeK A B C D E F) ∧ DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose (DOCQuantumChannels.docChoi A B C) (DOCQuantumChannels.docChoi D E F))",
+      "statement_sha256": "739edb6babb09f24e81a528d7e8138a3e82f5b9d726d0ddde17a203515f179ce",
+      "statement_typed": "∀ {d : ℕ}, 2 ≤ d → ∀ {A B C D E F : Matrix (Fin d) (Fin d) ℂ}, DOCQuantumChannels.HasCommonDiag A B C → DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi A B C) → DOCQuantumChannels.HasCommonDiag D E F → DOCQuantumChannels.IsPPTChannel (DOCQuantumChannels.docChoi D E F) → (∀ (i k : Fin d), i ≠ k → max (‖DOCQuantumChannels.docComposeH A B C D E F i k‖ ^ 2) (‖DOCQuantumChannels.docComposeK A B C D E F i k‖ ^ 2) ≤ ((A * D) i k).re * ((A * D) k i).re) → (∀ (i k : Fin d), i ≠ k → max (‖DOCQuantumChannels.docComposeH A B C D E F i k‖ ^ 2) (‖DOCQuantumChannels.docComposeK A B C D E F i k‖ ^ 2) ≤ ((A i i).re * (D i i).re / ((↑d : ℝ) - 1) + (A i k).re * (D k i).re) * ((A k k).re * (D k k).re / ((↑d : ℝ) - 1) + (A k i).re * (D i k).re)) → DOCQuantumChannels.IsTCP2 (A * D) (DOCQuantumChannels.docComposeH A B C D E F) (DOCQuantumChannels.docComposeK A B C D E F) ∧ DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose (DOCQuantumChannels.docChoi A B C) (DOCQuantumChannels.docChoi D E F))"
+    },
+    {
+      "name": "DOCQuantumChannels.partialTranspose_involutive",
+      "statement": "∀ {d : ℕ} (C : DOCQuantumChannels.ChoiMatrix d), DOCQuantumChannels.partialTranspose (DOCQuantumChannels.partialTranspose C) = C",
+      "statement_sha256": "b4aa59f868a797c4cce86cf460a0c1dc15b0c58736162ec0d91b9c96c17f53d0"
+    },
+    {
+      "name": "DOCQuantumChannels.pos_scaling_iff_weighted_split",
+      "statement": "∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}, B.IsHermitian → C.IsHermitian → ((∃ (u : Fin d → ℝ), (∀ (i : Fin d), 0 < u i) ∧ ∀ (i : Fin d), 0 ≤ (DOCQuantumChannels.envelopeMatrix A B C).mulVec u i) ↔ ∃ (W : Matrix (Fin d) (Fin d) ℝ), (∀ (i j : Fin d), 0 ≤ W i j) ∧ (∀ (i : Fin d), W i i = 0) ∧ (∀ (i : Fin d), ∑ j ∈ Finset.univ.erase i, W i j ≤ (A i i).re) ∧ ∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ W i j * W j i)",
+      "statement_sha256": "480dcbb47007784d2c4996dc0db4f8fa82ee18d6025572d4bb1b60988a374d8a"
+    },
+    {
+      "name": "DOCQuantumChannels.tcp2_four_way_equiv",
+      "statement": "∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}, DOCQuantumChannels.HasCommonDiag A B C → (∀ (i j : Fin d), 0 ≤ A i j) → B.IsHermitian → C.IsHermitian → (DOCQuantumChannels.IsTCP2 A B C ↔ (∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧ (DOCQuantumChannels.envelopeMatrix A B C).PosSemidef) ∧ ((∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧ (DOCQuantumChannels.envelopeMatrix A B C).PosSemidef ↔ (∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧ ∃ (u : Fin d → ℝ), (∀ (i : Fin d), 0 < u i) ∧ ∀ (i : Fin d), 0 ≤ (DOCQuantumChannels.envelopeMatrix A B C).mulVec u i) ∧ (((∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧ ∃ (u : Fin d → ℝ), (∀ (i : Fin d), 0 < u i) ∧ ∀ (i : Fin d), 0 ≤ (DOCQuantumChannels.envelopeMatrix A B C).mulVec u i) ↔ (∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧ ∃ (W : Matrix (Fin d) (Fin d) ℝ), (∀ (i j : Fin d), 0 ≤ W i j) ∧ (∀ (i : Fin d), W i i = 0) ∧ (∀ (i : Fin d), ∑ j ∈ Finset.univ.erase i, W i j ≤ (A i i).re) ∧ ∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ W i j * W j i)",
+      "statement_sha256": "a5f75205dc22ab53b344a6bc5107a99f021225ef7fca566b1e525f7dc717e652"
+    },
+    {
+      "name": "DOCQuantumChannels.tcp2_iff_envelope_psd",
+      "statement": "∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}, DOCQuantumChannels.HasCommonDiag A B C → (∀ (i j : Fin d), 0 ≤ A i j) → B.IsHermitian → C.IsHermitian → (DOCQuantumChannels.IsTCP2 A B C ↔ (∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧ (DOCQuantumChannels.envelopeMatrix A B C).PosSemidef)",
+      "statement_sha256": "373bde51bc6fcf452c2e8d0dbbf35e3e69ee5f6a66d9c0a3ccbc637cce98dc38"
+    },
+    {
+      "name": "DOCQuantumChannels.tcp2_implies_docChoi_eb",
+      "statement": "∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}, DOCQuantumChannels.IsTCP2 A B C → DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.docChoi A B C)",
+      "statement_sha256": "356aed2b80084bbd0d1e7516e3aab78a6a8ed5cb4d20f9440b1725b3347d5c49"
+    },
+    {
+      "name": "DOCQuantumChannels.tcp2_implies_envelope_psd_and_props",
+      "statement": "∀ {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}, DOCQuantumChannels.IsTCP2 A B C → DOCQuantumChannels.HasCommonDiag A B C ∧ (∀ (i j : Fin d), 0 ≤ A i j) ∧ B.IsHermitian ∧ C.IsHermitian ∧ (∀ (i j : Fin d), i ≠ j → max (‖B i j‖ ^ 2) (‖C i j‖ ^ 2) ≤ (A i j).re * (A j i).re) ∧ (DOCQuantumChannels.envelopeMatrix A B C).PosSemidef",
+      "statement_sha256": "64dc206495c4abec341f9a9a77eb7be8e2d9269bf5293a047c57ae7dbc8776e0"
+    },
+    {
+      "name": "DOCQuantumChannels.zMatrix_psd_pos_scaling",
+      "statement": "∀ (d : ℕ) (M : Matrix (Fin d) (Fin d) ℝ), M.PosSemidef → (∀ (i j : Fin d), i ≠ j → M i j ≤ 0) → ∃ (u : Fin d → ℝ), (∀ (i : Fin d), 0 < u i) ∧ ∀ (i : Fin d), 0 ≤ M.mulVec u i",
+      "statement_sha256": "8b9f41153e3627124f93a162c536782957f7834926d9f912ec6e7e687d5c6f12"
+    }
+  ]
+}
