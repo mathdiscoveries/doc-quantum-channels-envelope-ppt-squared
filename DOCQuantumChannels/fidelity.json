@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "DOCQuantumChannels",
   "spec_module": "Challenge",
-  "sources_sha256": "869306551da991d9f5288ee63a465f98c045c6788c6348294e2803a412491e34",
+  "sources_sha256": "8db2e1fad2ec1804c2ce29981311e4097694e9c8d29e44b9415c196e70e0f3c3",
   "auditors": [
     {
       "verdict": "PASS",
@@ -532,5 +532,6 @@
       "declaration": "DOCQuantumChannels.nechita_park_implies_envelope_psd",
       "justification": "Static false positive: (d : R) - 1 casts d to R before subtracting, so it is real subtraction, not truncated natural subtraction; with hd : 2 <= d it is at least 1."
     }
-  ]
+  ],
+  "shipped_source_files": 8
 }
