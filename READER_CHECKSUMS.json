@@ -14,8 +14,8 @@
       "path": "DOCQuantumChannels/fidelity.json",
       "source_sha256": "482b8e3b45028a07594b8634eaec6110bee38f2861896e7f06be26d83b9c4605",
       "source_lines": 592,
-      "reader_sha256": "8204c1404cbba66e983902c29ebbee6e03d36a1bff36440471576921a1dec882",
-      "reader_lines": 578,
+      "reader_sha256": "62e73065689206c6eea5e4ea6a60d011ec3b3631f64d1afe4d5ccd7d7e6ba4a5",
+      "reader_lines": 536,
       "summary": "12 internal workflow fields removed"
     },
     {

@@ -22,8 +22,7 @@
       "lean_statement_sha256": "b4aa59f868a797c4cce86cf460a0c1dc15b0c58736162ec0d91b9c96c17f53d0",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.partialTranspose_involutive_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Independent rendering, packet and C01 all give partialTranspose (partialTranspose C) = C for every d and C : ChoiMatrix d; no hypotheses; the swap (i,j)(k,l) -> (i,l)(k,j) is an involution on the right coordinates."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C02",
@@ -34,8 +33,7 @@
       "lean_statement_sha256": "27bc7a5dd411a23bf102aad1e02c1d8671eee58eda9389e0dd082771f5551842",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiId_isTracePreserving_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "All three state IsTracePreserving (choiId d) for explicit d, i.e. sum_j choiId d (i,j)(k,j) = (if i = k then 1 else 0); choiId is the unnormalised maximally entangled projector with no 1/d factor, matching the prose."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C03",
@@ -46,8 +44,7 @@
       "lean_statement_sha256": "e88ac19a8011055bb48aa70470085dee03f2deade387373002c3f5ef779b02e4",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiId_posSemidef_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Statement is (choiId d).PosSemidef for explicit d; the blind rendering and C03 agree, including d = 0."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C04",
@@ -58,8 +55,7 @@
       "lean_statement_sha256": "cdffb0c88e3c3cc9da9aa5b14947778474c271041e29cf1d58242d5d14604fbc",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiId_isChoiChannel_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsChoiChannel (choiId d) = PosSemidef plus IsTracePreserving; the rendering, packet and C04 agree."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C05",
@@ -70,8 +66,7 @@
       "lean_statement_sha256": "6c0f2bec7e609e72d12caeb0ea731ebe873d37863a9545a782fbbc71f3f3bcd2",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_id_left_and_right_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Conjunction choiCompose (choiId d) C = C and choiCompose C (choiId d) = C for every C; the rendering reads the same two-sided unit law as C05."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C06",
@@ -82,8 +77,7 @@
       "lean_statement_sha256": "ea0fdafb96c7fd0214d6dd1fdc65b98ec2163678c3ac920f9d9f5d3dec1305ac",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_isTracePreserving_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "TP and TP gives TP for choiCompose with no positivity hypothesis; rendering, packet and C06 (Theorem 1(1a)) agree on hypotheses and conclusion."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C07",
@@ -94,8 +88,7 @@
       "lean_statement_sha256": "fa1c5a69167f490f276f6454389e91f2f2d0b7200471946bc5329703afdd1bfa",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_posSemidef_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "PSD and PSD gives PSD for choiCompose with no trace hypothesis; matches C07 (Theorem 1(1b))."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C08",
@@ -106,8 +99,7 @@
       "lean_statement_sha256": "ded263a55e91ce8700de35534caf6ea01378a5d2bb21d43848608dc99e100ec9",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_isChoiChannel_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsChoiChannel is closed under choiCompose; matches C08 (Theorem 1(1))."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C09",
@@ -118,8 +110,7 @@
       "lean_statement_sha256": "c69504de77c34d655177b6fe7ec00bd44e4db7214a55ab98919e9ec3c24a2305",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_partialTranspose_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "partialTranspose (choiCompose C_psi C_phi) = choiCompose (partialTranspose C_psi) C_phi: the transpose moves onto the leading (outer) argument only. Rendering and C09 agree on which argument carries the transpose; checked numerically on random d = 2..4 matrices."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C10",
@@ -130,8 +121,7 @@
       "lean_statement_sha256": "93014801a1463510883cead706cd4a493d0b8f8539c7b15cc1d9c8d3be3daf04",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_isPPTChannel_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsPPTChannel is closed under choiCompose; matches C10 (Theorem 1(2b))."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C11",
@@ -142,8 +132,7 @@
       "lean_statement_sha256": "3f75d8091b99cbe4f0fb494380bbea10bdeddf39a4aedfe7b173f3ef4fcd53c2",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_eb_of_right_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Hypotheses IsChoiChannel C_psi and IsEntanglementBreaking C_phi give EB of choiCompose C_psi C_phi; argument roles match C11 exactly. EB is cone membership (sums of PSD tensor products) and does not itself require a channel, as the rendering notes."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C12",
@@ -154,8 +143,7 @@
       "lean_statement_sha256": "a8e865df6ba7ffad6aa9412dcabf32d5542cea2b011f561548fe460913304fb2",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_eb_of_left_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Hypotheses IsEntanglementBreaking C_psi and IsChoiChannel C_phi give EB of the composite; roles match C12. The two ideal statements C11/C12 are not swapped."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C13",
@@ -166,8 +154,7 @@
       "lean_statement_sha256": "33f5d6788a5fed7011e470b114cf34a3b7ce3f5213684bd3099adacdc4b96f62",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_add_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "docChoi (A1+A2) (B1+B2) (C1+C2) = docChoi A1 B1 C1 + docChoi A2 B2 C2, unconditional; rendering and C13 agree."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C14",
@@ -178,8 +165,7 @@
       "lean_statement_sha256": "b51a6f5ea04aec07148cecd0154cb530ba532631a327e9f83b82c5c49a1171c7",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.docCompose_hasCommonDiag_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "HasCommonDiag (A * D) (docComposeH ...) (docComposeK ...) unconditionally; both composition matrices have diagonal (A * D) i i by definition. Matches C14."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C15",
@@ -190,8 +176,7 @@
       "lean_statement_sha256": "6ff915f28ccb89c5c10eeeef6329abdebf227d58386e0acf4177bec4909a0161",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_partialTranspose_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "partialTranspose (docChoi A B C) = docChoi A C B, unconditional; B and C swap, A fixed. Checked numerically on random complex triples."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C16",
@@ -202,8 +187,7 @@
       "lean_statement_sha256": "bffb083953d9c8daf2c41b917f643029895ba2cc82b5714ee38d2cf5d6c6c277",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_compose_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Under HasCommonDiag A B C and HasCommonDiag D E F, choiCompose (docChoi A B C) (docChoi D E F) = docChoi (A * D) H K, with A on the left of the product. Rendering, packet and C16 agree; checked numerically on random complex triples with matched diagonals, d = 2..4."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C17",
@@ -214,8 +198,7 @@
       "lean_statement_sha256": "5f7ef62ee6d67ae1d72d72830157c319cac8c7a111c3112fdbd9ed308f02a2cb",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_isTracePreserving_iff_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsTracePreserving (docChoi A B C) iff for every i, sum_j A j i = 1 (column sums, index order A j i), no hypotheses; B, C do not enter. Rendering and C17 use the same index order."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C18",
@@ -226,8 +209,7 @@
       "lean_statement_sha256": "984bb70dcb18acf3ac8f807eedc86222ab079fa619b4748104723dc7b1717a6c",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_posSemidef_iff_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Under HasCommonDiag: PSD iff 0 <= A j i for all i, j (nonnegative real entries in the complex order), B PSD, C Hermitian only, and ||C i k||^2 <= (A i k).re * (A k i).re for i != k. The B/C asymmetry (B PSD, only C in the 2x2 bound) is identical in rendering, packet and C18."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C19",
@@ -238,8 +220,7 @@
       "lean_statement_sha256": "1fb564c803e1698f5cc9fea71a42cd41fa9d993548d8307a0d2c8422cff7535e",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_isPPTChannel_iff_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Under HasCommonDiag: PPT iff column sums of A are 1, 0 <= A j i, B and C PSD, and max(||B i k||^2, ||C i k||^2) <= (A i k).re * (A k i).re for i != k. Matches C19 (Theorem 2(3)) clause by clause."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C20",
@@ -250,8 +231,7 @@
       "lean_statement_sha256": "8b9f41153e3627124f93a162c536782957f7834926d9f912ec6e7e687d5c6f12",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.zMatrix_psd_pos_scaling_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Real PSD matrix with nonpositive off-diagonal entries admits u with u i > 0 and (M *v u) i >= 0 for all i; d and M explicit. Matches C20; strict positivity on u and non-strict on M u agree."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C21",
@@ -262,8 +242,7 @@
       "lean_statement_sha256": "64dc206495c4abec341f9a9a77eb7be8e2d9269bf5293a047c57ae7dbc8776e0",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.tcp2_implies_envelope_psd_and_props_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsTCP2 A B C implies HasCommonDiag, 0 <= A i j, B and C Hermitian, the pairwise bound max(||B i j||^2, ||C i j||^2) <= (A i j).re * (A j i).re for i != j, and PSD envelope. Six conjuncts match C21 in order."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C22",
@@ -274,8 +253,7 @@
       "lean_statement_sha256": "37094aaab80d6c75fbb1c1ce86dcfd09c51f0c90e0e9eed47a057ff41b9560a9",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.envelope_psd_iff_pos_scaling_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Under Hermitian B, C: envelope PSD iff there is u > 0 with envelope *v u >= 0 componentwise; no hypothesis on A. Matches C22 (Theorem 3 (2)<->(3))."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C23",
@@ -286,8 +264,7 @@
       "lean_statement_sha256": "480dcbb47007784d2c4996dc0db4f8fa82ee18d6025572d4bb1b60988a374d8a",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.pos_scaling_iff_weighted_split_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Under Hermitian B, C: positive scaling u iff a real W with W >= 0, zero diagonal, off-diagonal row sums <= (A i i).re, and max(||B i j||^2, ||C i j||^2) <= W i j * W j i for i != j. All four W conditions appear in rendering, packet and C23."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C24",
@@ -298,8 +275,7 @@
       "lean_statement_sha256": "373bde51bc6fcf452c2e8d0dbbf35e3e69ee5f6a66d9c0a3ccbc637cce98dc38",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.tcp2_iff_envelope_psd_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Under HasCommonDiag, 0 <= A i j, Hermitian B, C: IsTCP2 iff pairwise bound and PSD envelope. Matches C24 (Theorem 3 (1)<->(2))."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C25",
@@ -310,8 +286,7 @@
       "lean_statement_sha256": "a5f75205dc22ab53b344a6bc5107a99f021225ef7fca566b1e525f7dc717e652",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.tcp2_four_way_equiv_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Under the C24 hypotheses, three chained biconditionals TCP2 <-> P and Env <-> P and Scal <-> P and Split, with Scal and Split carrying the full conditions of C22/C23. C25 names (3) and (4) by short labels; the Lean content equals the 4-way equivalence C25 describes. Prose sharpening recommended in audit.md (non-blocking)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C26",
@@ -322,8 +297,7 @@
       "lean_statement_sha256": "356aed2b80084bbd0d1e7516e3aab78a6a8ed5cb4d20f9440b1725b3347d5c49",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.tcp2_implies_docChoi_eb_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "IsTCP2 A B C implies EB (docChoi A B C) with no other hypothesis; no transpose of A appears in the statement, and the index reversal is internal to docChoi (diagonal entry A j i). Rendering and C26 agree."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C27",
@@ -334,8 +308,7 @@
       "lean_statement_sha256": "3345a624faa7de6ec5a18a6038971c4f5e7215c333c8b2bb8862e5b686104f2c",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.doc_compose_tcp2_iff_envelope_psd_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Under two PPT DOC triples with common diagonals, with G = A * D, H, K: (IsTCP2 G H K iff pairwise bound and PSD envelope) and (IsTCP2 G H K implies EB of the composite). The let-bindings substitute; matches C27 (Theorem 4(1))."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C28",
@@ -346,8 +319,7 @@
       "lean_statement_sha256": "2c6709c69e7d3cde1ab43a7af09e70fa645c08eb51da066972c6a89ce109e7c4",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.doc_compose_l1_coherence_eb_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Same PPT DOC hypotheses plus the pairwise bound and, for i != k with 0 < max ||H i k|| ||K i k|| (strict), S_i * S_k <= (G i i).re * (G k k).re; conclusion IsTCP2 G H K and EB of composite. Matches C28 including the zero-coherence exemption."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C29",
@@ -358,8 +330,7 @@
       "lean_statement_sha256": "739edb6babb09f24e81a528d7e8138a3e82f5b9d726d0ddde17a203515f179ce",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.nechita_park_implies_envelope_psd_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Hypothesis 2 <= d, the PPT DOC hypotheses, the pairwise bound, and the product bound with divisor ((d : R) - 1) and cross terms (A i k)(D k i), (A k i)(D i k); conclusion IsTCP2 and EB of composite. Matches C29 term by term. The name says envelope_psd while the conclusion is IsTCP2 and EB; envelope PSD then follows from C21, so the name is weaker than the statement, not stronger."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C30",
@@ -370,8 +341,7 @@
       "lean_statement_sha256": "fd2d57844dd0a3c06580b1277c18f86d69dc7eb848daa54af761b8843ab9ed71",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.isEntanglementBreaking_add_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "EB C0 and EB C1 give EB (C0 + C1); matches C30."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C31",
@@ -382,8 +352,7 @@
       "lean_statement_sha256": "493c6aa8520e986a6a2e01bdcb7e24befc37e090f21bd3fca6464a474dfea05f",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.doc_core_plus_envelope_eb_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "G = G0 + G1 (and H, K), EB (docChoi G0 H0 K0), and G1, H1, K1 meeting HasCommonDiag, nonnegativity, Hermiticity, pairwise bound and PSD envelope give EB (docChoi G H K); no condition on the core beyond EB. Matches C31 (Theorem 5)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C32",
@@ -394,8 +363,7 @@
       "lean_statement_sha256": "0c0c10aed2ff9bc7d53c1bb08802d820d9de3073cccbb38d86c302bc0c3e4310",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.horn_diananda_identity_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Polynomial identity over R with no sign hypotheses: (sum x_i) times the cyclic form equals sum x_i (x_i - x_{i+1} + x_{i+2} + x_{i+3} - x_{i+4})^2 + 4 (x0x1x3 + x1x2x4 + x2x3x0 + x3x4x1 + x4x0x2). Cyclic index pattern checked against C32; the identity expands to 0 in sympy."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C33",
@@ -406,8 +374,7 @@
       "lean_statement_sha256": "5a9b6943421275fdaa6c9ef3bdd5a2dec6e5053be6e62dbd3526c40756987fcd",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.horn_copositive_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Nonnegativity of the cyclic form sum (x_i^2 - 2 x_i x_{i+1} + 2 x_i x_{i+2}) on the nonnegative orthant; matches C33."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C34",
@@ -418,8 +385,7 @@
       "lean_statement_sha256": "7dd23dbd87f9fab1688866acf58a12e40946c3d0b592c9d93aefbcc5667de64d",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Closed: IsPPTChannel C_Horn5, partialTranspose C_Horn5 = C_Horn5, unit row sums and unit column sums of A_5. Matches C34. A_5 = circ(5,3,0,0,3)/11 has eigenvalues > 0 and C_Horn5 and its partial transpose have no negative eigenvalue (numerical check)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C35",
@@ -430,8 +396,7 @@
       "lean_statement_sha256": "c101b73fc322adf955d79000a0447efbbcde0070c639816f9f41b92de80abdc9",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.hornWitnessFunctional_nonneg_of_eb_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "For every C : ChoiMatrix 5, EB C implies 0 <= (hornWitnessFunctional C).re; no channel requirement. Matches C35. A 200000-sample rank-one search found no negative value (minimum about 0, consistent with a tight witness)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C36",
@@ -442,8 +407,7 @@
       "lean_statement_sha256": "c62d465cae4f2f96cbf05e766074787ab93b7c3dd4becf21fe19c168076f3132",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Closed: hornWitnessFunctional C_Horn5 = -5/11 in C and not EB C_Horn5. Matches C36; -5/11 recomputed exactly from the definitions."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C37",
@@ -454,8 +418,7 @@
       "lean_statement_sha256": "9f1d4a752e5df475a8be594d429b2d18df314b72e42bbfc2a39eb03974b2c302",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Closed six-fold conjunction: (G5 0 2).re = 9/121, 4 (A_5 0 0).re (A_5 2 2).re = 100/121, strict <, the squared Nechita-Park bracket at (0,1) = 3721/234256, ||H5 0 1||^2 = 324/14641, strict <. Matches C37 value by value (all recomputed exactly). The Lean records only these numeric facts; their reading as failures of the named prior criteria is prose context."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C38",
@@ -466,8 +429,7 @@
       "lean_statement_sha256": "db430fd0a51e802a017f518e069f66e843111d4d41719f6f0d7aabc7c00c7370",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Closed: for every i, coherenceRowSum H5 K5 i = 36/121 and (G5 i i).re = 43/121; IsTCP2 G5 H5 K5; EB (C_Horn5 o C_Horn5); and w, u, v over Fin 35 with w >= 0 giving the composite as a sum of rational (u u^T) tensor (v v^T) terms. Matches C38; 35 counts slots (some weights may be zero)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C39",
@@ -478,8 +440,7 @@
       "lean_statement_sha256": "7d1277653fd008760b82597f92ba09a034ca580dafb0bb563889f5d73d4e356d",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Closed: IsPPTChannel C_4, partialTranspose C_4 = C_4, unit row and column sums of A_4. Matches C39; 9 A_4 and 9 B_4 = 2 J + E_33 recomputed, B_4 PSD."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C40",
@@ -490,8 +451,7 @@
       "lean_statement_sha256": "a78d10d8c374b8a95cb650863de38068fb7981ca3e10f2e34d867bda94ce9b91",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Closed: not EB C_4. Matches C40; the rendering expands EB exactly as the definition."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C41",
@@ -502,8 +462,7 @@
       "lean_statement_sha256": "8189878776e611c7354089596db5b602eae33304415544bf0bb9d34d4e22c681",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Closed 12-fold conjunction: entry sum of envelopeMatrix G4 H4 K4 = -1/3, envelope not PSD, not IsTCP2, 7/27 < 4/9, 20/81 < 24/81, 256/59049 < 64/6561 with the stated left-hand expressions. Matches C41; every value recomputed exactly, and the envelope has a negative eigenvalue about -0.085."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C42",
@@ -514,8 +473,7 @@
       "lean_statement_sha256": "d58ccb4a64b875ab0a94c3d27f268130552339e49f7044f6429d42044cd87fe1",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Closed: EB (C_4 o C_4) and w, u, v over Fin 24 with w >= 0 giving the composite as a sum of rational rank-one product terms. Matches C42; 24 counts slots."
+      "counts_as_lean": true
     }
   ],
   "footgun_signoffs": [
