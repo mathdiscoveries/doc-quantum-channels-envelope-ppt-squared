@@ -941,8 +941,7 @@
     "trusted_definition_surface": [],
     "custom_definition_count": 0,
     "spec_comparator_checked": 72,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
