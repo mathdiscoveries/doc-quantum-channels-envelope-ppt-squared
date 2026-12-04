@@ -14,9 +14,9 @@
       "path": "DOCQuantumChannels/fidelity.json",
       "source_sha256": "482b8e3b45028a07594b8634eaec6110bee38f2861896e7f06be26d83b9c4605",
       "source_lines": 592,
-      "reader_sha256": "045f7e9cb22c9212de625a84d7fba5b59af11ea48b307059b63620525d4b96a5",
+      "reader_sha256": "b7835ea937561e3ec59e7650aea35810fa69005ab75ef32ad93262411c221b27",
       "reader_lines": 537,
-      "summary": "12 internal workflow fields removed; 1 shipped source digest/count field recomputed"
+      "summary": "12 internal workflow fields removed; 1 shipped source digest/count field recomputed; 1 text field normalized"
     },
     {
       "path": "DOCQuantumChannels/receipt.json",
@@ -32,8 +32,7 @@
       "source_lines": 29,
       "reader_sha256": "b8a31c8003ee598ab1e99c10c3f0dca75fba1c68f44eda5b0c477a80c6b887ef",
       "reader_lines": 31,
-      "summary": "reader checksum note added",
-      "shipped_sha256": "b8a31c8003ee598ab1e99c10c3f0dca75fba1c68f44eda5b0c477a80c6b887ef"
+      "summary": "reader checksum note added"
     },
     {
       "path": "lake-manifest.json",

@@ -402,7 +402,7 @@
       "claim_id": "C36",
       "is_main": true,
       "role": "main",
-      "informal_statement": "hornWitnessFunctional C_Horn5 = -5 / 11 and ¬ IsEntanglementBreaking C_Horn5.",
+      "informal_statement": "C36: Theorem 6(2b): hornWitnessFunctional C_Horn5 = -5/11 and C_Horn5 is not entanglement-breaking.",
       "lean_theorem": "DOCQuantumChannels.cHorn5_not_eb",
       "lean_statement_sha256": "c62d465cae4f2f96cbf05e766074787ab93b7c3dd4becf21fe19c168076f3132",
       "nonvacuous_witness": "",
