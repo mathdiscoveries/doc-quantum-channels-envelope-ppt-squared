@@ -24,6 +24,18 @@ Pure-kernel Lean 4 + Mathlib formalization (`DOCQuantumChannels`, `42` compared 
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **Michael Horodecki, Peter W. Shor, and Mary Beth Ruskai**, *"Entanglement Breaking Channels"* (`https://doi.org/10.1142/S0129055X03001709`) — Establishes the separability characterization of entanglement-breaking channels via the Choi matrix.
+- **Matthias Christandl, Alexander Müller-Hermes, and Michael M. Wolf**, *"When Do Composed Maps Become Entanglement Breaking?"* (`https://doi.org/10.1007/s00023-019-00774-7`) — Full text consulted. Proves the PPT-squared conjecture in dimension d = 3.
+- **Satvik Singh and Ion Nechita**, *"Diagonal unitary and orthogonal symmetries in quantum theory"* (`https://doi.org/10.22331/q-2021-08-09-519`) — Full text consulted. Introduces triplewise completely positive (TCP) matrix triples and diagonal orthogonal covariant (DOC) quantum channels.
+- **Satvik Singh and Ion Nechita**, *"The PPT2 conjecture holds for all Choi-type maps"* (`https://doi.org/10.1007/s00023-022-01166-0`) — Full text consulted. Characterizes factor-width-2 PSD and PCP cones via comparison matrices, notes the characterization gap for TCP_d^2 resolved by Theorem 3 here, and poses Conjecture 5.1 for DOC channels.
+- **Ion Nechita and Sang-Jun Park**, *"Random covariant quantum channels"* (`https://arxiv.org/abs/2403.03667`) — Full text consulted. Establishes Proposition 6.2 (uniform 1/(d-1) diagonal split for composed PPT DOC channels), which Theorem 4(3) (M_env >= 0) strictly subsumes and Theorems 6-7 separate over Q.
+- **Samuel Marquez Gonzalez**, *"Toroidal-Core Certificates for PPT-Squared Diagonal Orthogonal Covariant Channels"* (`https://arxiv.org/abs/2609.32979`) — Full text consulted. Introduces toroidal-core sufficient conditions for DOC PPT-squared, unified with envelope-PSD residuals in Theorem 5 and separated by rational witnesses in Theorems 6-7.
+- **Siddhartha Das, Stefan Bäuml, and Karol Horodecki**, *"The composition of any two PPT channels is key breaking"* (`https://arxiv.org/abs/2612.02372`) — Full text consulted. Proves key-breaking composition in all finite dimensions and surveys high-dimensional entanglement-breaking counterexamples.
+- **Kias Henry**, *"An Exact Entanglement-Breaking Index for the Explicit 21-Dimensional PPT-Square Counterexample"* (`https://doi.org/10.5281/zenodo.23994843`) — Determines exact entanglement-breaking index 3 for the 21-dimensional PPT-squared counterexample.
+- **Tejasvi Singh Tomar**, *"On the minimal dimension of range-criterion counterexamples to the PPT² conjecture"* (`https://doi.org/10.5281/zenodo.23715651`) — Full text consulted. Rules out range-criterion counterexamples to PPT-squared on M_4 and M_5.
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Full pure-kernel Lean 4 checking, Palomar Comparator verification (`42/42` compared theorems), and an independent blind cross-family statement-fidelity audit are recorded in `DOCQuantumChannels/audit.md` and `DOCQuantumChannels/fidelity.json`; this package has not yet been submitted to the external Palomar Registry.
