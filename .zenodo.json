@@ -6,7 +6,7 @@
     }
   ],
   "title": "Envelope Comparison Matrices and PPT-Squared Separability Criteria for Diagonal-Orthogonal Covariant Quantum Channels",
-  "description": "Lean 4 + Mathlib formalization (doc-quantum-channels-envelope-ppt-squared; 42 compared theorems covering all 29 of 29 main results and all 42 of 42 claims, including all 13 of 13 abstract-level claims, 69 audited public declarations, zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (doc-quantum-channels-envelope-ppt-squared; 42 compared theorems covering all 42 of 42 claims — all 29 of 29 main results, including all 13 of 13 abstract-level claims, plus 13 supporting lemmas — 69 audited public declarations, zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
