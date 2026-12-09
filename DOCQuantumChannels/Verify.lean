@@ -15,13 +15,15 @@ set_option relaxedAutoImplicit false
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
-Checks `#check @...` and `#print axioms ...` on 100% of public declarations (63 total:
-21 definitions in `DOCQuantumChannels.Defs` and 42 theorems across `ChoiAlgebra`,
-`DOCEmbedding`, `EnvelopeTCP2`, and `WitnessesDim5Dim4`).
+Checks `#check @...` and `#print axioms ...` on the 69 core library declarations explicitly
+listed below (27 definitions in `DOCQuantumChannels.Defs` and 42 core theorems across
+`ChoiAlgebra`, `DOCEmbedding`, `EnvelopeTCP2`, and `WitnessesDim5Dim4`; the 88 additional
+public theorems in `DOCQuantumChannels/Sanity.lean` are verified separately and recorded in
+`receipt.json`).
 Every audited declaration must depend solely on `{propext, Classical.choice, Quot.sound}`.
 -/
 
--- === DOCQuantumChannels.Defs (21 declarations) ===
+-- === DOCQuantumChannels.Defs (27 declarations) ===
 #check @DOCQuantumChannels.ChoiMatrix
 #print axioms DOCQuantumChannels.ChoiMatrix
 #check @DOCQuantumChannels.partialTranspose
@@ -52,6 +54,18 @@ Every audited declaration must depend solely on `{propext, Classical.choice, Quo
 #print axioms DOCQuantumChannels.IsTCP2
 #check @DOCQuantumChannels.coherenceRowSum
 #print axioms DOCQuantumChannels.coherenceRowSum
+#check @DOCQuantumChannels.mgSH
+#print axioms DOCQuantumChannels.mgSH
+#check @DOCQuantumChannels.mgSK
+#print axioms DOCQuantumChannels.mgSK
+#check @DOCQuantumChannels.mgQ
+#print axioms DOCQuantumChannels.mgQ
+#check @DOCQuantumChannels.mgCorrR
+#print axioms DOCQuantumChannels.mgCorrR
+#check @DOCQuantumChannels.mgCorrS
+#print axioms DOCQuantumChannels.mgCorrS
+#check @DOCQuantumChannels.mgKappa
+#print axioms DOCQuantumChannels.mgKappa
 #check @DOCQuantumChannels.A_5
 #print axioms DOCQuantumChannels.A_5
 #check @DOCQuantumChannels.C_Horn5

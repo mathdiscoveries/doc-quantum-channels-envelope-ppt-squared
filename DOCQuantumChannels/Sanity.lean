@@ -21,7 +21,7 @@ set_option relaxedAutoImplicit false
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
-Exercises all `21` public definitions of `Challenge.lean` (`Defs.lean`) with both affirmative
+Exercises all `27` public definitions of `Challenge.lean` (`Defs.lean`) with both affirmative
 and negative kernel-checked theorems, and supplies exact kernel-bound non-vacuity witnesses
 (`∃ ..., True`) for all `34` binder-bearing compared theorems (`8` compared theorems on `C_Horn5`
 and `C_4` are `0`-binder closed statements).
@@ -34,7 +34,7 @@ namespace DOCQuantumChannels.Sanity
 open Matrix
 open scoped BigOperators ComplexOrder
 
-/-! ## 1. Affirmative and Negative Definition Tests (21 / 21 Definitions) -/
+/-! ## 1. Affirmative and Negative Definition Tests (27 / 27 Definitions) -/
 
 theorem choiMatrix_aff : (0 : ChoiMatrix 1) = (0 : ChoiMatrix 1) :=
   rfl
@@ -170,6 +170,159 @@ theorem coherenceRowSum_neg :
     coherenceRowSum (Matrix.of fun (_ _ : Fin 2) => (1 : ℂ))
       (Matrix.of fun (_ _ : Fin 2) => (1 : ℂ)) 0 ≠ 0 := by
   simp [coherenceRowSum]
+
+theorem mgSH_aff :
+    mgSH (0 : Matrix (Fin 2) (Fin 2) ℂ) (Matrix.of fun (_ _ : Fin 2) => (1 : ℂ))
+      0 (Matrix.of fun i j => if i = 1 ∧ j = 0 then (1 : ℂ) else 0) 0 1 = 1 := by
+  simp [mgSH]
+
+theorem mgSH_neg :
+    mgSH (1 : Matrix (Fin 2) (Fin 2) ℂ) 1 1 1 0 0 ≠ 0 := by
+  simp [mgSH]
+
+theorem mgSK_aff :
+    mgSK (0 : Matrix (Fin 2) (Fin 2) ℂ) (Matrix.of fun (_ _ : Fin 2) => (1 : ℂ))
+      (Matrix.of fun i j => if i = 1 ∧ j = 0 then (1 : ℂ) else 0) 0 0 1 = 1 := by
+  simp [mgSK]
+
+theorem mgSK_neg :
+    mgSK (1 : Matrix (Fin 2) (Fin 2) ℂ) 1 1 1 0 0 ≠ 0 := by
+  simp [mgSK]
+
+theorem mgQ_aff :
+    0 < mgQ (1 : Matrix (Fin 2) (Fin 2) ℂ) 1 0 := by
+  simp only [mgQ, Matrix.one_apply_eq, Complex.one_re]
+  positivity
+
+theorem mgQ_neg :
+    mgQ (0 : Matrix (Fin 2) (Fin 2) ℂ) 1 0 ≠ 1 := by
+  simp [mgQ]
+
+theorem mgCorrR_aff :
+    mgCorrR (0 : Matrix (Fin 2) (Fin 2) ℂ) 0 0 0 0 0 = 1 ∧
+    mgCorrR (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+      (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+      (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+      (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+      (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+      (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ)) =
+      Matrix.of fun (_ _ : Fin 4) => (1 : ℂ) := by
+  constructor
+  · ext i j
+    simp [mgCorrR, mgQ, Matrix.one_apply]
+  · ext i j
+    have hq : mgQ (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+        (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ)) i = Real.sqrt 2 := by
+      simp [mgQ]
+    have hqj : mgQ (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+        (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ)) j = Real.sqrt 2 := by
+      simp [mgQ]
+    have hq_ne : Real.sqrt 2 ≠ 0 := by positivity
+    simp only [mgCorrR, Matrix.of_apply, hq, hqj, hq_ne, ne_eq, not_false_eq_true, and_self,
+      ↓reduceIte, mgSH]
+    have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+    rw [hsq]
+    norm_num
+
+theorem mgCorrR_neg :
+    mgCorrR A_4 B_4 B_4 A_4 B_4 B_4 0 3 ≠ 1 := by
+  intro h
+  have hq0 : mgQ A_4 A_4 0 = Real.sqrt (8 / 81) := by
+    dsimp [mgQ]
+    have ha0 : (A_4 0 0).re = 2 / 9 := by simp [A_4]
+    rw [ha0]
+    congr 1
+    norm_num
+  have hq3 : mgQ A_4 A_4 3 = Real.sqrt (18 / 81) := by
+    dsimp [mgQ]
+    have ha3 : (A_4 3 3).re = 3 / 9 := by simp [A_4]
+    rw [ha3]
+    congr 1
+    norm_num
+  have hne0 : mgQ A_4 A_4 0 ≠ 0 := by rw [hq0]; positivity
+  have hne3 : mgQ A_4 A_4 3 ≠ 0 := by rw [hq3]; positivity
+  have hmul : mgQ A_4 A_4 0 * mgQ A_4 A_4 3 = 12 / 81 := by
+    rw [hq0, hq3, ← Real.sqrt_mul (by norm_num)]
+    have hsq : (8 / 81 : ℝ) * (18 / 81) = (12 / 81) ^ 2 := by norm_num
+    rw [hsq, Real.sqrt_sq (by norm_num)]
+  dsimp only [mgCorrR, Matrix.of_apply] at h
+  rw [ite_eq_left ⟨hne0, hne3⟩, hmul] at h
+  simp [mgSH, B_4] at h
+  norm_num at h
+
+theorem mgCorrS_aff :
+    mgCorrS (0 : Matrix (Fin 2) (Fin 2) ℂ) 0 0 0 0 0 = 1 ∧
+    mgCorrS (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+      (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+      (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+      (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+      (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+      (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ)) =
+      Matrix.of fun (_ _ : Fin 4) => (1 : ℂ) := by
+  constructor
+  · ext i j
+    simp [mgCorrS, mgQ, Matrix.one_apply]
+  · ext i j
+    have hq : mgQ (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+        (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ)) i = Real.sqrt 2 := by
+      simp [mgQ]
+    have hqj : mgQ (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ))
+        (Matrix.of fun (_ _ : Fin 4) => (1 : ℂ)) j = Real.sqrt 2 := by
+      simp [mgQ]
+    have hq_ne : Real.sqrt 2 ≠ 0 := by positivity
+    simp only [mgCorrS, Matrix.of_apply, hq, hqj, hq_ne, ne_eq, not_false_eq_true, and_self,
+      ↓reduceIte, mgSK]
+    have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+    rw [hsq]
+    norm_num
+
+theorem mgCorrS_neg :
+    mgCorrS A_4 B_4 B_4 A_4 B_4 B_4 0 3 ≠ 1 := by
+  have hEq : mgCorrR A_4 B_4 B_4 A_4 B_4 B_4 = mgCorrS A_4 B_4 B_4 A_4 B_4 B_4 :=
+    c4_sq_not_tcp2_and_fails_prior.2.2.2.2.1
+  rw [← hEq]
+  exact mgCorrR_neg
+
+theorem mgKappa_aff :
+    let J4 : Matrix (Fin 4) (Fin 4) ℂ := Matrix.of fun _ _ => 1
+    mgKappa J4 J4 J4 J4 J4 J4 = 1 := by
+  intro J4
+  have hR : mgCorrR J4 J4 J4 J4 J4 J4 = J4 := mgCorrR_aff.2
+  have hS : mgCorrS J4 J4 J4 J4 J4 J4 = J4 := mgCorrS_aff.2
+  let U1 : Matrix (Fin 4) (Fin 1) ℂ := Matrix.of fun _ _ => 1
+  let V1 : Matrix (Fin 1) (Fin 4) ℂ := Matrix.of fun _ _ => 1
+  have hfac : J4 = U1 * V1 := by
+    ext i j
+    simp [J4, U1, V1, Matrix.mul_apply]
+  let L1 : Matrix (Fin 1) (Fin 4) ℂ := Matrix.of fun _ i => if i = 0 then 1 else 0
+  let R1 : Matrix (Fin 4) (Fin 1) ℂ := Matrix.of fun i _ => if i = 0 then 1 else 0
+  have hsub : L1 * (J4 * R1) = (1 : Matrix (Fin 1) (Fin 1) ℂ) := by
+    ext i j
+    fin_cases i; fin_cases j
+    simp [L1, R1, J4, Matrix.mul_apply]
+  have hrank : J4.rank = 1 := by
+    apply le_antisymm
+    · calc J4.rank = (U1 * V1).rank := by rw [hfac]
+        _ ≤ U1.rank := Matrix.rank_mul_le_left U1 V1
+        _ ≤ 1 := Matrix.rank_le_width U1
+    · calc (1 : ℕ) = Fintype.card (Fin 1) := (Fintype.card_fin 1).symm
+        _ = (1 : Matrix (Fin 1) (Fin 1) ℂ).rank := Matrix.rank_one.symm
+        _ = (L1 * (J4 * R1)).rank := by rw [hsub]
+        _ ≤ (J4 * R1).rank := Matrix.rank_mul_le_right L1 (J4 * R1)
+        _ ≤ J4.rank := Matrix.rank_mul_le_left J4 R1
+  have hsqrt4 : Nat.sqrt 4 = 2 := by
+    symm
+    rw [Nat.eq_sqrt]
+    omega
+  dsimp only [mgKappa]
+  rw [hR, hS, hsqrt4, hrank]
+  decide
+
+theorem mgKappa_neg :
+    mgKappa A_4 B_4 B_4 A_4 B_4 B_4 ≠ 1 := by
+  have h2 : mgKappa A_4 B_4 B_4 A_4 B_4 B_4 = 2 :=
+    c4_sq_not_tcp2_and_fails_prior.2.2.2.2.2.2.2.1
+  omega
 
 theorem a5_aff : A_5 0 0 = (5 / 11 : ℂ) := by
   dsimp [A_5]
@@ -399,7 +552,7 @@ theorem nechita_park_implies_envelope_psd_nonvacuous :
     fin_cases i <;> fin_cases k <;> simp [docComposeH, docComposeK] at hik ⊢
   · intro i k hik
     fin_cases i <;> fin_cases k <;> (try exact absurd rfl hik) <;>
-      simp [docComposeH, docComposeK] <;> norm_num
+      simp [docComposeH, docComposeK]
 
 theorem isEntanglementBreaking_add_nonvacuous :
     ∃ (d : ℕ) (C0 C1 : ChoiMatrix d)

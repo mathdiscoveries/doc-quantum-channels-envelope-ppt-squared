@@ -1,37 +1,29 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
-      "path": "DOCQuantumChannels/fidelity-packet.json",
-      "source_sha256": "b63af66661c536b511968c2376802969ab449c344d9edff6402af4f8692dda12",
-      "source_lines": 446,
-      "reader_sha256": "e8c23e5c096832feff56db7b0e2ec57c1445b7b940054775723e1a2322d0022f",
-      "reader_lines": 446,
-      "summary": "1 internal workflow field removed"
-    },
-    {
       "path": "DOCQuantumChannels/fidelity.json",
-      "source_sha256": "482b8e3b45028a07594b8634eaec6110bee38f2861896e7f06be26d83b9c4605",
-      "source_lines": 592,
-      "reader_sha256": "b7835ea937561e3ec59e7650aea35810fa69005ab75ef32ad93262411c221b27",
-      "reader_lines": 537,
-      "summary": "12 internal workflow fields removed; 1 shipped source digest/count field recomputed; 1 text field normalized"
+      "source_sha256": "9b50e20d39c0e56fb80c7d28df6f7e5ab87a06dc3f7a895f4a5962b5641cbe15",
+      "source_lines": 612,
+      "reader_sha256": "3def4f7c3d412f9e34c2d5717e635f59018212edff5bd287dd9b91451892a049",
+      "reader_lines": 550,
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "DOCQuantumChannels/receipt.json",
-      "source_sha256": "2e40b9a74380fd7b50ea802cae7c7bc13058e862ea478a2b302483b138fac9b4",
-      "source_lines": 2470,
-      "reader_sha256": "fc3e6dd4ff3d37b1cc0bd5e8094e7805968731ad2294d473083987d3609d501e",
-      "reader_lines": 2447,
-      "summary": "12 internal workflow fields removed"
+      "source_sha256": "7245676671330d41bd95a87b2803dfbdfde3053bcdd62e6b824cf6f3d5addb7c",
+      "source_lines": 2936,
+      "reader_sha256": "5175d4a247f4ba30b5ba9cefcca87c68f25c308cb3bfc69e51f8ccf9cead8e0f",
+      "reader_lines": 2795,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "7d0242eafbb64c7fa1cfb387defed71886e93c4eb349859507c84cdc102c3c1c",
-      "source_lines": 41,
-      "reader_sha256": "fd24615760c2b6a1e636a19834411bfea0a5befe6033e1bbbd7f884e845b1bd5",
-      "reader_lines": 43,
+      "source_sha256": "118e259bba6d0e66cf2be5ff357cc5988623afd29ae1bda753afc719b1e07118",
+      "source_lines": 44,
+      "reader_sha256": "86f1c430c17ab89b708249d2b8f328383bf578e582bd470a639ed53e38a4b377",
+      "reader_lines": 46,
       "summary": "reader checksum note added"
     },
     {
@@ -40,7 +32,7 @@
       "source_lines": 96,
       "reader_sha256": "0847d46a3e2bca2d25cdc93b572b67474be1f62fde98ab022dad3bd0a99c3b35",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     }
   ]
 }

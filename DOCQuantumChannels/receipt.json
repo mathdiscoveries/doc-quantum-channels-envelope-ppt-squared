@@ -1,12 +1,13 @@
 {
   "status": "PASS",
   "verify_file": "DOCQuantumChannels/Verify.lean",
-  "print_axioms_statements": 63,
+  "declarations_verified": 69,
+  "axioms_stdout_sha256": "05db16ac2cf207fcb9fbc27ac0ec44fe6cd5a6cbc613a9a6f867a09709f61288",
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 130,
+      "line": 168,
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.A_4",
       "snippet": "if i = 3 ∧ j = 3 then (3 / 9 : ℂ)",
@@ -21,7 +22,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 113,
+      "line": 151,
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.A_5",
       "snippet": "if i = j then (5 / 11 : ℂ)",
@@ -36,7 +37,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 138,
+      "line": 176,
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.B_4",
       "snippet": "if i = 3 ∧ j = 3 then (3 / 9 : ℂ) else (2 / 9 : ℂ)",
@@ -51,7 +52,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 407,
+      "line": 456,
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior",
       "snippet": "(∑ i : Fin 4, ∑ j : Fin 4, envelopeMatrix G4 H4 K4 i j) = -1 / 3 ∧",
@@ -66,7 +67,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 370,
+      "line": 408,
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.cHorn5_not_eb",
       "snippet": "hornWitnessFunctional C_Horn5 = (-5 / 11 : ℂ) ∧ ¬ IsEntanglementBreaking C_Horn5",
@@ -81,7 +82,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 386,
+      "line": 432,
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.cHorn5_sq_eb_35_terms",
       "snippet": "(∀ i : Fin 5, coherenceRowSum H5 K5 i = 36 / 121 ∧ (G5 i i).re = 43 / 121) ∧",
@@ -96,7 +97,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 375,
+      "line": 421,
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark",
       "snippet": "(G5 0 2).re = 9 / 121 ∧",
@@ -111,7 +112,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 94,
+      "line": 95,
       "kind": "nat_truncating_sub",
       "declaration": "DOCQuantumChannels.envelopeMatrix",
       "snippet": "Matrix.of fun i j => if i = j then (A i i).re else -max ‖B i j‖ ‖C i j‖",
@@ -122,7 +123,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 124,
+      "line": 162,
       "kind": "nat_truncating_sub",
       "declaration": "DOCQuantumChannels.hornWitnessFunctional",
       "snippet": "(C (i, i) (i, i) + C (i, i + 2) (i, i + 2) + C (i + 2, i) (i + 2, i) -",
@@ -133,7 +134,67 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 317,
+      "line": 130,
+      "kind": "division_operator",
+      "declaration": "DOCQuantumChannels.mgCorrR",
+      "snippet": "mgSH B C E F i j / ((mgQ A D i * mgQ A D j : ℝ) : ℂ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 140,
+      "kind": "division_operator",
+      "declaration": "DOCQuantumChannels.mgCorrS",
+      "snippet": "mgSK B C E F i j / ((mgQ A D i * mgQ A D j : ℝ) : ℂ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 146,
+      "kind": "junk_value_api",
+      "declaration": "DOCQuantumChannels.mgKappa",
+      "api": "Nat.sqrt",
+      "snippet": "min (Nat.sqrt d) (max (mgCorrR A B C D E F).rank (mgCorrS A B C D E F).rank)",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 121,
+      "kind": "junk_value_api",
+      "declaration": "DOCQuantumChannels.mgQ",
+      "api": "Real.sqrt",
+      "snippet": "Real.sqrt (2 * (A i i).re * (D i i).re)",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 355,
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.nechita_park_implies_envelope_psd",
       "snippet": "((A i i).re * (D i i).re / ((d : ℝ) - 1) + (A i k).re * (D k i).re) *",
@@ -148,7 +209,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 317,
+      "line": 355,
       "kind": "nat_truncating_sub",
       "declaration": "DOCQuantumChannels.nechita_park_implies_envelope_psd",
       "snippet": "((A i i).re * (D i i).re / ((d : ℝ) - 1) + (A i k).re * (D k i).re) *",
@@ -173,704 +234,8 @@
       "different": 0,
       "unformalized": 0
     },
-    "auditors_count": 1,
     "errors": []
   },
-  "target": "DOCQuantumChannels",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "DOCQuantumChannels/Sanity.lean",
-  "source_files": 8,
-  "sources_sha256": "8db2e1fad2ec1804c2ce29981311e4097694e9c8d29e44b9415c196e70e0f3c3",
-  "per_file_sha256": {
-    "DOCQuantumChannels.lean": "6a68a50065392c4a5ca13b3e74625ad3359dc1e3f3f4cae869786e7bc39da883",
-    "DOCQuantumChannels/ChoiAlgebra.lean": "19daeadd5a43a2b217064cebf81b704076bf73b4818088e6a15e5129b2536b0e",
-    "DOCQuantumChannels/DOCEmbedding.lean": "38219d73102f1ce4ce4cfc56319c16db608995a84d5f26ccd76dcdb8a5a3746b",
-    "DOCQuantumChannels/Defs.lean": "bedc61419bac7f183d4e02b365f4dc665dee1e83629f7f4f9353aec9d45ed60e",
-    "DOCQuantumChannels/EnvelopeTCP2.lean": "c7d9d121fbe4921d2bc4c4e5b42462b77e90c8e781f293be2e7aa78685e08aec",
-    "DOCQuantumChannels/Sanity.lean": "fcb1490863cdca2b1fda6a7b6ec90439a0a8b09b8c0e887ff84b527899c8db54",
-    "DOCQuantumChannels/Verify.lean": "c8a06630ae20a201bcdac61eb7024718c45fe79f969bed608599a90152094a20",
-    "DOCQuantumChannels/WitnessesDim5Dim4.lean": "241a396e70f8ea811b402f4970e9e362a3f8449ed8223657d92637418b490389"
-  },
-  "inputs_sha256": {
-    "DOCQuantumChannels/Verify.lean": "c8a06630ae20a201bcdac61eb7024718c45fe79f969bed608599a90152094a20",
-    "DOCQuantumChannels.lean": "6a68a50065392c4a5ca13b3e74625ad3359dc1e3f3f4cae869786e7bc39da883",
-    "DOCQuantumChannels/ChoiAlgebra.lean": "19daeadd5a43a2b217064cebf81b704076bf73b4818088e6a15e5129b2536b0e",
-    "DOCQuantumChannels/DOCEmbedding.lean": "38219d73102f1ce4ce4cfc56319c16db608995a84d5f26ccd76dcdb8a5a3746b",
-    "DOCQuantumChannels/Defs.lean": "bedc61419bac7f183d4e02b365f4dc665dee1e83629f7f4f9353aec9d45ed60e",
-    "DOCQuantumChannels/EnvelopeTCP2.lean": "c7d9d121fbe4921d2bc4c4e5b42462b77e90c8e781f293be2e7aa78685e08aec",
-    "DOCQuantumChannels/WitnessesDim5Dim4.lean": "241a396e70f8ea811b402f4970e9e362a3f8449ed8223657d92637418b490389",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
-  },
-  "per_file_code_signatures": {
-    "DOCQuantumChannels.lean": {
-      "code_sha256": "062a44a333472f807351ca7e40bca388ff04ad7943fce3190374246a71fa47d2",
-      "code_lines": 6,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DOCQuantumChannels/ChoiAlgebra.lean": {
-      "code_sha256": "e5c19063aa32f4da7e9af3f26037f747b30a1f2b0f2bca404b4651c2c560f888",
-      "code_lines": 324,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          186,
-          false,
-          "decl_doc"
-        ],
-        [
-          191,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          262,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DOCQuantumChannels/DOCEmbedding.lean": {
-      "code_sha256": "55ccfa9d602f0fcad5ddbd449e3cadbebce02631a97be243e0eadcaa2905d9db",
-      "code_lines": 492,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          166,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          226,
-          false,
-          "decl_doc"
-        ],
-        [
-          470,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DOCQuantumChannels/Defs.lean": {
-      "code_sha256": "1c6dc0d3881957a59a245cb1e41fe1b3be7f60f4243f1c93e10e1a7a78226743",
-      "code_lines": 75,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          63,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          72,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DOCQuantumChannels/EnvelopeTCP2.lean": {
-      "code_sha256": "6a26260e3f770800dde19b746e86f7080a701197176c4b7bd652ace56a11054b",
-      "code_lines": 1948,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          103,
-          false,
-          "decl_doc"
-        ],
-        [
-          138,
-          false,
-          "decl_doc"
-        ],
-        [
-          167,
-          false,
-          "mod_doc"
-        ],
-        [
-          167,
-          false,
-          "decl_doc"
-        ],
-        [
-          346,
-          false,
-          "mod_doc"
-        ],
-        [
-          346,
-          false,
-          "decl_doc"
-        ],
-        [
-          488,
-          false,
-          "decl_doc"
-        ],
-        [
-          570,
-          false,
-          "mod_doc"
-        ],
-        [
-          570,
-          false,
-          "decl_doc"
-        ],
-        [
-          769,
-          false,
-          "decl_doc"
-        ],
-        [
-          1332,
-          false,
-          "decl_doc"
-        ],
-        [
-          1469,
-          false,
-          "decl_doc"
-        ],
-        [
-          1642,
-          false,
-          "decl_doc"
-        ],
-        [
-          1660,
-          false,
-          "decl_doc"
-        ],
-        [
-          1683,
-          false,
-          "decl_doc"
-        ],
-        [
-          1700,
-          false,
-          "mod_doc"
-        ],
-        [
-          1700,
-          false,
-          "decl_doc"
-        ],
-        [
-          1717,
-          false,
-          "decl_doc"
-        ],
-        [
-          1733,
-          false,
-          "decl_doc"
-        ],
-        [
-          1841,
-          false,
-          "decl_doc"
-        ],
-        [
-          1915,
-          false,
-          "mod_doc"
-        ],
-        [
-          1915,
-          false,
-          "decl_doc"
-        ],
-        [
-          1931,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DOCQuantumChannels/Sanity.lean": {
-      "code_sha256": "17a1149692b15e2e3f0bfab422c17a67e6254db5189d19b39e1fd38e6f872296",
-      "code_lines": 334,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          147,
-          false,
-          "mod_doc"
-        ],
-        [
-          160,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DOCQuantumChannels/Verify.lean": {
-      "code_sha256": "35f0125fcdb54ca3b59748e217331d6c405ddc3a980a4a5cb0a5ab008601400d",
-      "code_lines": 130,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "DOCQuantumChannels/WitnessesDim5Dim4.lean": {
-      "code_sha256": "d5b3e17804e7f35cd970381111ededb9b92695c40a64f1cb8c46200847fac34a",
-      "code_lines": 887,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "decl_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          119,
-          false,
-          "decl_doc"
-        ],
-        [
-          189,
-          false,
-          "decl_doc"
-        ],
-        [
-          247,
-          false,
-          "decl_doc"
-        ],
-        [
-          261,
-          false,
-          "decl_doc"
-        ],
-        [
-          268,
-          false,
-          "decl_doc"
-        ],
-        [
-          276,
-          false,
-          "decl_doc"
-        ],
-        [
-          280,
-          false,
-          "decl_doc"
-        ],
-        [
-          309,
-          false,
-          "decl_doc"
-        ],
-        [
-          472,
-          false,
-          "mod_doc"
-        ],
-        [
-          472,
-          false,
-          "decl_doc"
-        ],
-        [
-          487,
-          false,
-          "decl_doc"
-        ],
-        [
-          512,
-          false,
-          "decl_doc"
-        ],
-        [
-          647,
-          false,
-          "decl_doc"
-        ],
-        [
-          667,
-          false,
-          "decl_doc"
-        ],
-        [
-          734,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
-    "lakefile.toml": "4596a45fb133d53edc7885f8c3b7b1081b1d9cb9c1fc58542414db9f2e284583"
-  },
-  "allow_native_decide": false,
-  "fidelity_mode": true,
-  "fidelity_graded": true,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "DOCQuantumChannels.Sanity.choiMatrix_aff",
-      "DOCQuantumChannels.Sanity.choiMatrix_neg",
-      "DOCQuantumChannels.Sanity.partialTranspose_aff",
-      "DOCQuantumChannels.Sanity.partialTranspose_neg",
-      "DOCQuantumChannels.Sanity.choiId_aff",
-      "DOCQuantumChannels.Sanity.choiId_neg",
-      "DOCQuantumChannels.Sanity.isTracePreserving_aff",
-      "DOCQuantumChannels.Sanity.isTracePreserving_neg",
-      "DOCQuantumChannels.Sanity.isChoiChannel_aff",
-      "DOCQuantumChannels.Sanity.isChoiChannel_neg",
-      "DOCQuantumChannels.Sanity.isPPTChannel_aff",
-      "DOCQuantumChannels.Sanity.isPPTChannel_neg",
-      "DOCQuantumChannels.Sanity.choiCompose_aff",
-      "DOCQuantumChannels.Sanity.choiCompose_neg",
-      "DOCQuantumChannels.Sanity.isEntanglementBreaking_aff",
-      "DOCQuantumChannels.Sanity.isEntanglementBreaking_neg",
-      "DOCQuantumChannels.Sanity.docChoi_aff",
-      "DOCQuantumChannels.Sanity.docChoi_neg",
-      "DOCQuantumChannels.Sanity.hasCommonDiag_aff",
-      "DOCQuantumChannels.Sanity.hasCommonDiag_neg",
-      "DOCQuantumChannels.Sanity.docComposeH_aff",
-      "DOCQuantumChannels.Sanity.docComposeH_neg",
-      "DOCQuantumChannels.Sanity.docComposeK_aff",
-      "DOCQuantumChannels.Sanity.docComposeK_neg",
-      "DOCQuantumChannels.Sanity.envelopeMatrix_aff",
-      "DOCQuantumChannels.Sanity.envelopeMatrix_neg",
-      "DOCQuantumChannels.Sanity.isTCP2_aff",
-      "DOCQuantumChannels.Sanity.isTCP2_neg",
-      "DOCQuantumChannels.Sanity.coherenceRowSum_aff",
-      "DOCQuantumChannels.Sanity.coherenceRowSum_neg",
-      "DOCQuantumChannels.Sanity.a5_aff",
-      "DOCQuantumChannels.Sanity.a5_neg",
-      "DOCQuantumChannels.Sanity.cHorn5_aff",
-      "DOCQuantumChannels.Sanity.cHorn5_neg",
-      "DOCQuantumChannels.Sanity.hornWitnessFunctional_aff",
-      "DOCQuantumChannels.Sanity.hornWitnessFunctional_neg",
-      "DOCQuantumChannels.Sanity.a4_aff",
-      "DOCQuantumChannels.Sanity.a4_neg",
-      "DOCQuantumChannels.Sanity.b4_aff",
-      "DOCQuantumChannels.Sanity.b4_neg",
-      "DOCQuantumChannels.Sanity.c4_aff",
-      "DOCQuantumChannels.Sanity.c4_neg",
-      "DOCQuantumChannels.Sanity.docChoi_one_fin2_isPPTChannel",
-      "DOCQuantumChannels.Sanity.partialTranspose_involutive_nonvacuous",
-      "DOCQuantumChannels.Sanity.choiId_isTracePreserving_nonvacuous",
-      "DOCQuantumChannels.Sanity.choiId_posSemidef_nonvacuous",
-      "DOCQuantumChannels.Sanity.choiId_isChoiChannel_nonvacuous",
-      "DOCQuantumChannels.Sanity.choiCompose_id_left_and_right_nonvacuous",
-      "DOCQuantumChannels.Sanity.choiCompose_isTracePreserving_nonvacuous",
-      "DOCQuantumChannels.Sanity.choiCompose_posSemidef_nonvacuous",
-      "DOCQuantumChannels.Sanity.choiCompose_isChoiChannel_nonvacuous",
-      "DOCQuantumChannels.Sanity.choiCompose_partialTranspose_nonvacuous",
-      "DOCQuantumChannels.Sanity.choiCompose_isPPTChannel_nonvacuous",
-      "DOCQuantumChannels.Sanity.choiCompose_eb_of_right_nonvacuous",
-      "DOCQuantumChannels.Sanity.choiCompose_eb_of_left_nonvacuous",
-      "DOCQuantumChannels.Sanity.docChoi_add_nonvacuous",
-      "DOCQuantumChannels.Sanity.docCompose_hasCommonDiag_nonvacuous",
-      "DOCQuantumChannels.Sanity.docChoi_partialTranspose_nonvacuous",
-      "DOCQuantumChannels.Sanity.docChoi_compose_nonvacuous",
-      "DOCQuantumChannels.Sanity.docChoi_isTracePreserving_iff_nonvacuous",
-      "DOCQuantumChannels.Sanity.docChoi_posSemidef_iff_nonvacuous",
-      "DOCQuantumChannels.Sanity.docChoi_isPPTChannel_iff_nonvacuous",
-      "DOCQuantumChannels.Sanity.zMatrix_psd_pos_scaling_nonvacuous",
-      "DOCQuantumChannels.Sanity.tcp2_implies_envelope_psd_and_props_nonvacuous",
-      "DOCQuantumChannels.Sanity.envelope_psd_iff_pos_scaling_nonvacuous",
-      "DOCQuantumChannels.Sanity.pos_scaling_iff_weighted_split_nonvacuous",
-      "DOCQuantumChannels.Sanity.tcp2_iff_envelope_psd_nonvacuous",
-      "DOCQuantumChannels.Sanity.tcp2_four_way_equiv_nonvacuous",
-      "DOCQuantumChannels.Sanity.tcp2_implies_docChoi_eb_nonvacuous",
-      "DOCQuantumChannels.Sanity.doc_compose_tcp2_iff_envelope_psd_nonvacuous",
-      "DOCQuantumChannels.Sanity.doc_compose_l1_coherence_eb_nonvacuous",
-      "DOCQuantumChannels.Sanity.nechita_park_implies_envelope_psd_nonvacuous",
-      "DOCQuantumChannels.Sanity.isEntanglementBreaking_add_nonvacuous",
-      "DOCQuantumChannels.Sanity.doc_core_plus_envelope_eb_nonvacuous",
-      "DOCQuantumChannels.Sanity.horn_diananda_identity_nonvacuous",
-      "DOCQuantumChannels.Sanity.horn_copositive_nonvacuous",
-      "DOCQuantumChannels.Sanity.hornWitnessFunctional_nonneg_of_eb_nonvacuous"
-    ],
-    "nonvacuous_witnesses": 34,
-    "positive_tests": 22,
-    "negative_tests": 21,
-    "errors": []
-  },
-  "declarations_verified": 63,
-  "axioms_stdout_sha256": "923154296afcc44a4c90bafa91236dfc823569c7fd68c5527f5afc57f8e96766",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -889,6 +254,12 @@
       "DOCQuantumChannels.envelopeMatrix": "{d : Nat} →   Matrix (Fin d) (Fin d) Complex →     Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Real",
       "DOCQuantumChannels.IsTCP2": "{d : Nat} → Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex → Prop",
       "DOCQuantumChannels.coherenceRowSum": "{d : Nat} → Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex → Fin d → Real",
+      "DOCQuantumChannels.mgSH": "{d : Nat} →   Matrix (Fin d) (Fin d) Complex →     Matrix (Fin d) (Fin d) Complex →       Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex",
+      "DOCQuantumChannels.mgSK": "{d : Nat} →   Matrix (Fin d) (Fin d) Complex →     Matrix (Fin d) (Fin d) Complex →       Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex",
+      "DOCQuantumChannels.mgQ": "{d : Nat} → Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex → Fin d → Real",
+      "DOCQuantumChannels.mgCorrR": "{d : Nat} →   Matrix (Fin d) (Fin d) Complex →     Matrix (Fin d) (Fin d) Complex →       Matrix (Fin d) (Fin d) Complex →         Matrix (Fin d) (Fin d) Complex →           Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex",
+      "DOCQuantumChannels.mgCorrS": "{d : Nat} →   Matrix (Fin d) (Fin d) Complex →     Matrix (Fin d) (Fin d) Complex →       Matrix (Fin d) (Fin d) Complex →         Matrix (Fin d) (Fin d) Complex →           Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex",
+      "DOCQuantumChannels.mgKappa": "{d : Nat} →   Matrix (Fin d) (Fin d) Complex →     Matrix (Fin d) (Fin d) Complex →       Matrix (Fin d) (Fin d) Complex →         Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex → Nat",
       "DOCQuantumChannels.A_5": "Matrix (Fin 5) (Fin 5) Complex",
       "DOCQuantumChannels.C_Horn5": "DOCQuantumChannels.ChoiMatrix 5",
       "DOCQuantumChannels.hornWitnessFunctional": "DOCQuantumChannels.ChoiMatrix 5 → Complex",
@@ -931,16 +302,16 @@
       "DOCQuantumChannels.cHorn5_isPPTChannel": "And (DOCQuantumChannels.IsPPTChannel DOCQuantumChannels.C_Horn5)   (And (Eq (DOCQuantumChannels.partialTranspose DOCQuantumChannels.C_Horn5) DOCQuantumChannels.C_Horn5)     (And (∀ (i : Fin 5), Eq (Finset.univ.sum fun j => DOCQuantumChannels.A_5 i j) 1)       (∀ (j : Fin 5), Eq (Finset.univ.sum fun i => DOCQuantumChannels.A_5 i j) 1)))",
       "DOCQuantumChannels.hornWitnessFunctional_nonneg_of_eb": "∀ {C : DOCQuantumChannels.ChoiMatrix 5},   DOCQuantumChannels.IsEntanglementBreaking C → Real.instLE.le 0 (DOCQuantumChannels.hornWitnessFunctional C).re",
       "DOCQuantumChannels.cHorn5_not_eb": "And (Eq (DOCQuantumChannels.hornWitnessFunctional DOCQuantumChannels.C_Horn5) (-5 / 11))   (Not (DOCQuantumChannels.IsEntanglementBreaking DOCQuantumChannels.C_Horn5))",
-      "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark": "have G5 := Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul DOCQuantumChannels.A_5 DOCQuantumChannels.A_5; have H5 :=   DOCQuantumChannels.docComposeH DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5     DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5; And (Eq (G5 0 2).re (9 / 121))   (And     (Eq (instHMul.hMul (instHMul.hMul 4 (DOCQuantumChannels.A_5 0 0).re) (DOCQuantumChannels.A_5 2 2).re) (100 / 121))     (And       (Real.instLT.lt (G5 0 2).re         (instHMul.hMul (instHMul.hMul 4 (DOCQuantumChannels.A_5 0 0).re) (DOCQuantumChannels.A_5 2 2).re))       (And         (Eq           (instHPow.hPow             (instHAdd.hAdd               (instHDiv.hDiv (instHMul.hMul (DOCQuantumChannels.A_5 0 0).re (DOCQuantumChannels.A_5 0 0).re) 4)               (instHMul.hMul (DOCQuantumChannels.A_5 0 1).re (DOCQuantumChannels.A_5 1 0).re))             2)           (3721 / 234256))         (And (Eq (instHPow.hPow (Complex.instNorm.norm (H5 0 1)) 2) (324 / 14641))           (Real.instLT.lt             (instHPow.hPow               (instHAdd.hAdd                 (instHDiv.hDiv (instHMul.hMul (DOCQuantumChannels.A_5 0 0).re (DOCQuantumChannels.A_5 0 0).re) 4)                 (instHMul.hMul (DOCQuantumChannels.A_5 0 1).re (DOCQuantumChannels.A_5 1 0).re))               2)             (instHPow.hPow (Complex.instNorm.norm (H5 0 1)) 2))))))",
+      "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark": "have G5 := Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul DOCQuantumChannels.A_5 DOCQuantumChannels.A_5; have H5 :=   DOCQuantumChannels.docComposeH DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5     DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5; have R5 :=   DOCQuantumChannels.mgCorrR DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5     DOCQuantumChannels.A_5 DOCQuantumChannels.A_5; have S5 :=   DOCQuantumChannels.mgCorrS DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5     DOCQuantumChannels.A_5 DOCQuantumChannels.A_5; have κ5 :=   DOCQuantumChannels.mgKappa DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5     DOCQuantumChannels.A_5 DOCQuantumChannels.A_5; And (∀ (i : Fin 5), Real.instLT.lt 0 (DOCQuantumChannels.mgQ DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 i))   (And (Eq R5 S5)     (And (Eq R5.rank 5)       (And (Eq S5.rank 5)         (And (Eq κ5 2)           (And (Eq (G5 0 2).re (9 / 121))             (And               (Eq                 (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 κ5.cast) (DOCQuantumChannels.A_5 0 0).re)                   (DOCQuantumChannels.A_5 2 2).re)                 (100 / 121))               (And                 (Real.instLT.lt (G5 0 2).re                   (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 κ5.cast) (DOCQuantumChannels.A_5 0 0).re)                     (DOCQuantumChannels.A_5 2 2).re))                 (And                   (Eq                     (instHPow.hPow                       (instHAdd.hAdd                         (instHDiv.hDiv (instHMul.hMul (DOCQuantumChannels.A_5 0 0).re (DOCQuantumChannels.A_5 0 0).re)                           4)                         (instHMul.hMul (DOCQuantumChannels.A_5 0 1).re (DOCQuantumChannels.A_5 1 0).re))                       2)                     (3721 / 234256))                   (And (Eq (instHPow.hPow (Complex.instNorm.norm (H5 0 1)) 2) (324 / 14641))                     (Real.instLT.lt                       (instHPow.hPow                         (instHAdd.hAdd                           (instHDiv.hDiv (instHMul.hMul (DOCQuantumChannels.A_5 0 0).re (DOCQuantumChannels.A_5 0 0).re)                             4)                           (instHMul.hMul (DOCQuantumChannels.A_5 0 1).re (DOCQuantumChannels.A_5 1 0).re))                         2)                       (instHPow.hPow (Complex.instNorm.norm (H5 0 1)) 2)))))))))))",
       "DOCQuantumChannels.cHorn5_sq_eb_35_terms": "have G5 := Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul DOCQuantumChannels.A_5 DOCQuantumChannels.A_5; have H5 :=   DOCQuantumChannels.docComposeH DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5     DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5; have K5 :=   DOCQuantumChannels.docComposeK DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5     DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5; And (∀ (i : Fin 5), And (Eq (DOCQuantumChannels.coherenceRowSum H5 K5 i) (36 / 121)) (Eq (G5 i i).re (43 / 121)))   (And (DOCQuantumChannels.IsTCP2 G5 H5 K5)     (And       (DOCQuantumChannels.IsEntanglementBreaking         (DOCQuantumChannels.choiCompose DOCQuantumChannels.C_Horn5 DOCQuantumChannels.C_Horn5))       (Exists fun w =>         Exists fun u =>           Exists fun v =>             And (∀ (t : Fin 35), Rat.instLE.le 0 (w t))               (∀ (i j k l : Fin 5),                 Eq                   (DOCQuantumChannels.choiCompose DOCQuantumChannels.C_Horn5 DOCQuantumChannels.C_Horn5                     { fst := i, snd := j } { fst := k, snd := l })                   (Finset.univ.sum fun t =>                     (instHMul.hMul (instHMul.hMul (w t) (instHMul.hMul (u t i) (u t k)))                         (instHMul.hMul (v t j) (v t l))).cast)))))",
       "DOCQuantumChannels.c4_isPPTChannel": "And (DOCQuantumChannels.IsPPTChannel DOCQuantumChannels.C_4)   (And (Eq (DOCQuantumChannels.partialTranspose DOCQuantumChannels.C_4) DOCQuantumChannels.C_4)     (And (∀ (i : Fin 4), Eq (Finset.univ.sum fun j => DOCQuantumChannels.A_4 i j) 1)       (∀ (j : Fin 4), Eq (Finset.univ.sum fun i => DOCQuantumChannels.A_4 i j) 1)))",
       "DOCQuantumChannels.c4_not_eb": "Not (DOCQuantumChannels.IsEntanglementBreaking DOCQuantumChannels.C_4)",
-      "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior": "have G4 := Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul DOCQuantumChannels.A_4 DOCQuantumChannels.A_4; have H4 :=   DOCQuantumChannels.docComposeH DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4     DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4; have K4 :=   DOCQuantumChannels.docComposeK DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4     DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4; And (Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => DOCQuantumChannels.envelopeMatrix G4 H4 K4 i j) (-1 / 3))   (And (Not (DOCQuantumChannels.envelopeMatrix G4 H4 K4).PosSemidef)     (And (Not (DOCQuantumChannels.IsTCP2 G4 H4 K4))       (And (Eq (G4 3 3).re (7 / 27))         (And           (Eq (instHMul.hMul (instHMul.hMul 4 (DOCQuantumChannels.A_4 3 3).re) (DOCQuantumChannels.A_4 3 3).re) (4 / 9))           (And             (Real.instLT.lt (G4 3 3).re               (instHMul.hMul (instHMul.hMul 4 (DOCQuantumChannels.A_4 3 3).re) (DOCQuantumChannels.A_4 3 3).re))             (And (Eq (G4 0 3).re (20 / 81))               (And                 (Eq (instHMul.hMul (instHMul.hMul 4 (DOCQuantumChannels.A_4 0 0).re) (DOCQuantumChannels.A_4 3 3).re)                   (24 / 81))                 (And                   (Real.instLT.lt (G4 0 3).re                     (instHMul.hMul (instHMul.hMul 4 (DOCQuantumChannels.A_4 0 0).re) (DOCQuantumChannels.A_4 3 3).re))                   (And                     (Eq                       (instHMul.hMul                         (instHAdd.hAdd                           (instHDiv.hDiv (instHMul.hMul (DOCQuantumChannels.A_4 0 0).re (DOCQuantumChannels.A_4 0 0).re)                             3)                           (instHMul.hMul (DOCQuantumChannels.A_4 0 1).re (DOCQuantumChannels.A_4 1 0).re))                         (instHAdd.hAdd                           (instHDiv.hDiv (instHMul.hMul (DOCQuantumChannels.A_4 1 1).re (DOCQuantumChannels.A_4 1 1).re)                             3)                           (instHMul.hMul (DOCQuantumChannels.A_4 1 0).re (DOCQuantumChannels.A_4 0 1).re)))                       (256 / 59049))                     (And (Eq (instHPow.hPow (Complex.instNorm.norm (H4 0 1)) 2) (64 / 6561))                       (Real.instLT.lt                         (instHMul.hMul                           (instHAdd.hAdd                             (instHDiv.hDiv                               (instHMul.hMul (DOCQuantumChannels.A_4 0 0).re (DOCQuantumChannels.A_4 0 0).re) 3)                             (instHMul.hMul (DOCQuantumChannels.A_4 0 1).re (DOCQuantumChannels.A_4 1 0).re))                           (instHAdd.hAdd                             (instHDiv.hDiv                               (instHMul.hMul (DOCQuantumChannels.A_4 1 1).re (DOCQuantumChannels.A_4 1 1).re) 3)                             (instHMul.hMul (DOCQuantumChannels.A_4 1 0).re (DOCQuantumChannels.A_4 0 1).re)))                         (instHPow.hPow (Complex.instNorm.norm (H4 0 1)) 2))))))))))))",
+      "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior": "have G4 := Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul DOCQuantumChannels.A_4 DOCQuantumChannels.A_4; have H4 :=   DOCQuantumChannels.docComposeH DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4     DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4; have K4 :=   DOCQuantumChannels.docComposeK DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4     DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4; have R4 :=   DOCQuantumChannels.mgCorrR DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4     DOCQuantumChannels.B_4 DOCQuantumChannels.B_4; have S4 :=   DOCQuantumChannels.mgCorrS DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4     DOCQuantumChannels.B_4 DOCQuantumChannels.B_4; have κ4 :=   DOCQuantumChannels.mgKappa DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4     DOCQuantumChannels.B_4 DOCQuantumChannels.B_4; And (Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => DOCQuantumChannels.envelopeMatrix G4 H4 K4 i j) (-1 / 3))   (And (Not (DOCQuantumChannels.envelopeMatrix G4 H4 K4).PosSemidef)     (And (Not (DOCQuantumChannels.IsTCP2 G4 H4 K4))       (And (∀ (i : Fin 4), Real.instLT.lt 0 (DOCQuantumChannels.mgQ DOCQuantumChannels.A_4 DOCQuantumChannels.A_4 i))         (And (Eq R4 S4)           (And (Eq R4.rank 2)             (And (Eq S4.rank 2)               (And (Eq κ4 2)                 (And (Eq (G4 3 3).re (7 / 27))                   (And                     (Eq                       (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 κ4.cast) (DOCQuantumChannels.A_4 3 3).re)                         (DOCQuantumChannels.A_4 3 3).re)                       (4 / 9))                     (And                       (Real.instLT.lt (G4 3 3).re                         (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 κ4.cast) (DOCQuantumChannels.A_4 3 3).re)                           (DOCQuantumChannels.A_4 3 3).re))                       (And (Eq (G4 0 3).re (20 / 81))                         (And                           (Eq                             (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 κ4.cast) (DOCQuantumChannels.A_4 0 0).re)                               (DOCQuantumChannels.A_4 3 3).re)                             (24 / 81))                           (And                             (Real.instLT.lt (G4 0 3).re                               (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 κ4.cast) (DOCQuantumChannels.A_4 0 0).re)                                 (DOCQuantumChannels.A_4 3 3).re))                             (And                               (Eq                                 (instHMul.hMul                                   (instHAdd.hAdd                                     (instHDiv.hDiv                                       (instHMul.hMul (DOCQuantumChannels.A_4 0 0).re (DOCQuantumChannels.A_4 0 0).re) 3)                                     (instHMul.hMul (DOCQuantumChannels.A_4 0 1).re (DOCQuantumChannels.A_4 1 0).re))                                   (instHAdd.hAdd                                     (instHDiv.hDiv                                       (instHMul.hMul (DOCQuantumChannels.A_4 1 1).re (DOCQuantumChannels.A_4 1 1).re) 3)                                     (instHMul.hMul (DOCQuantumChannels.A_4 1 0).re (DOCQuantumChannels.A_4 0 1).re)))                                 (256 / 59049))                               (And (Eq (instHPow.hPow (Complex.instNorm.norm (H4 0 1)) 2) (64 / 6561))                                 (Real.instLT.lt                                   (instHMul.hMul                                     (instHAdd.hAdd                                       (instHDiv.hDiv                                         (instHMul.hMul (DOCQuantumChannels.A_4 0 0).re (DOCQuantumChannels.A_4 0 0).re)                                         3)                                       (instHMul.hMul (DOCQuantumChannels.A_4 0 1).re (DOCQuantumChannels.A_4 1 0).re))                                     (instHAdd.hAdd                                       (instHDiv.hDiv                                         (instHMul.hMul (DOCQuantumChannels.A_4 1 1).re (DOCQuantumChannels.A_4 1 1).re)                                         3)                                       (instHMul.hMul (DOCQuantumChannels.A_4 1 0).re (DOCQuantumChannels.A_4 0 1).re)))                                   (instHPow.hPow (Complex.instNorm.norm (H4 0 1)) 2)))))))))))))))))",
       "DOCQuantumChannels.c4_sq_eb_24_terms": "And   (DOCQuantumChannels.IsEntanglementBreaking     (DOCQuantumChannels.choiCompose DOCQuantumChannels.C_4 DOCQuantumChannels.C_4))   (Exists fun w =>     Exists fun u =>       Exists fun v =>         And (∀ (t : Fin 24), Rat.instLE.le 0 (w t))           (∀ (i j k l : Fin 4),             Eq               (DOCQuantumChannels.choiCompose DOCQuantumChannels.C_4 DOCQuantumChannels.C_4 { fst := i, snd := j }                 { fst := k, snd := l })               (Finset.univ.sum fun t =>                 (instHMul.hMul (instHMul.hMul (w t) (instHMul.hMul (u t i) (u t k)))                     (instHMul.hMul (v t j) (v t l))).cast)))"
     },
     "trusted_definition_surface": [],
     "custom_definition_count": 0,
-    "spec_comparator_checked": 72,
+    "spec_comparator_checked": 78,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -984,11 +355,11 @@
       "DOCQuantumChannels.cHorn5_isPPTChannel": "DOCQuantumChannels.IsPPTChannel DOCQuantumChannels.C_Horn5 ∧ DOCQuantumChannels.partialTranspose DOCQuantumChannels.C_Horn5 = DOCQuantumChannels.C_Horn5 ∧ (∀ (i : Fin 5), ∑ j : Fin 5, DOCQuantumChannels.A_5 i j = 1) ∧ ∀ (j : Fin 5), ∑ i : Fin 5, DOCQuantumChannels.A_5 i j = 1",
       "DOCQuantumChannels.hornWitnessFunctional_nonneg_of_eb": "∀ {C : DOCQuantumChannels.ChoiMatrix 5}, DOCQuantumChannels.IsEntanglementBreaking C → 0 ≤ (DOCQuantumChannels.hornWitnessFunctional C).re",
       "DOCQuantumChannels.cHorn5_not_eb": "DOCQuantumChannels.hornWitnessFunctional DOCQuantumChannels.C_Horn5 = -5 / 11 ∧ ¬DOCQuantumChannels.IsEntanglementBreaking DOCQuantumChannels.C_Horn5",
-      "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark": "have G5 := DOCQuantumChannels.A_5 * DOCQuantumChannels.A_5;\nhave H5 := DOCQuantumChannels.docComposeH DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;\n(G5 0 2).re = 9 / 121 ∧ 4 * (DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 2 2).re = 100 / 121 ∧ (G5 0 2).re < 4 * (DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 2 2).re ∧ ((DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 0 0).re / 4 + (DOCQuantumChannels.A_5 0 1).re * (DOCQuantumChannels.A_5 1 0).re) ^ 2 = 3721 / 234256 ∧ ‖H5 0 1‖ ^ 2 = 324 / 14641 ∧ ((DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 0 0).re / 4 + (DOCQuantumChannels.A_5 0 1).re * (DOCQuantumChannels.A_5 1 0).re) ^ 2 < ‖H5 0 1‖ ^ 2",
+      "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark": "have G5 := DOCQuantumChannels.A_5 * DOCQuantumChannels.A_5;\nhave H5 := DOCQuantumChannels.docComposeH DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;\nhave R5 := DOCQuantumChannels.mgCorrR DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;\nhave S5 := DOCQuantumChannels.mgCorrS DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;\nhave κ5 := DOCQuantumChannels.mgKappa DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;\n(∀ (i : Fin 5), 0 < DOCQuantumChannels.mgQ DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 i) ∧ R5 = S5 ∧ R5.rank = 5 ∧ S5.rank = 5 ∧ κ5 = 2 ∧ (G5 0 2).re = 9 / 121 ∧ 2 * ↑κ5 * (DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 2 2).re = 100 / 121 ∧ (G5 0 2).re < 2 * ↑κ5 * (DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 2 2).re ∧ ((DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 0 0).re / 4 + (DOCQuantumChannels.A_5 0 1).re * (DOCQuantumChannels.A_5 1 0).re) ^ 2 = 3721 / 234256 ∧ ‖H5 0 1‖ ^ 2 = 324 / 14641 ∧ ((DOCQuantumChannels.A_5 0 0).re * (DOCQuantumChannels.A_5 0 0).re / 4 + (DOCQuantumChannels.A_5 0 1).re * (DOCQuantumChannels.A_5 1 0).re) ^ 2 < ‖H5 0 1‖ ^ 2",
       "DOCQuantumChannels.cHorn5_sq_eb_35_terms": "have G5 := DOCQuantumChannels.A_5 * DOCQuantumChannels.A_5;\nhave H5 := DOCQuantumChannels.docComposeH DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;\nhave K5 := DOCQuantumChannels.docComposeK DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5 DOCQuantumChannels.A_5;\n(∀ (i : Fin 5), DOCQuantumChannels.coherenceRowSum H5 K5 i = 36 / 121 ∧ (G5 i i).re = 43 / 121) ∧ DOCQuantumChannels.IsTCP2 G5 H5 K5 ∧ DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose DOCQuantumChannels.C_Horn5 DOCQuantumChannels.C_Horn5) ∧ ∃ (w : Fin 35 → ℚ) (u : Fin 35 → Fin 5 → ℚ) (v : Fin 35 → Fin 5 → ℚ), (∀ (t : Fin 35), 0 ≤ w t) ∧ ∀ (i j k l : Fin 5), DOCQuantumChannels.choiCompose DOCQuantumChannels.C_Horn5 DOCQuantumChannels.C_Horn5 (i, j) (k, l) = ∑ t : Fin 35, ↑(w t * (u t i * u t k) * (v t j * v t l))",
       "DOCQuantumChannels.c4_isPPTChannel": "DOCQuantumChannels.IsPPTChannel DOCQuantumChannels.C_4 ∧ DOCQuantumChannels.partialTranspose DOCQuantumChannels.C_4 = DOCQuantumChannels.C_4 ∧ (∀ (i : Fin 4), ∑ j : Fin 4, DOCQuantumChannels.A_4 i j = 1) ∧ ∀ (j : Fin 4), ∑ i : Fin 4, DOCQuantumChannels.A_4 i j = 1",
       "DOCQuantumChannels.c4_not_eb": "¬DOCQuantumChannels.IsEntanglementBreaking DOCQuantumChannels.C_4",
-      "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior": "have G4 := DOCQuantumChannels.A_4 * DOCQuantumChannels.A_4;\nhave H4 := DOCQuantumChannels.docComposeH DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4;\nhave K4 := DOCQuantumChannels.docComposeK DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4;\n∑ i : Fin 4, ∑ j : Fin 4, DOCQuantumChannels.envelopeMatrix G4 H4 K4 i j = -1 / 3 ∧ ¬(DOCQuantumChannels.envelopeMatrix G4 H4 K4).PosSemidef ∧ ¬DOCQuantumChannels.IsTCP2 G4 H4 K4 ∧ (G4 3 3).re = 7 / 27 ∧ 4 * (DOCQuantumChannels.A_4 3 3).re * (DOCQuantumChannels.A_4 3 3).re = 4 / 9 ∧ (G4 3 3).re < 4 * (DOCQuantumChannels.A_4 3 3).re * (DOCQuantumChannels.A_4 3 3).re ∧ (G4 0 3).re = 20 / 81 ∧ 4 * (DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 3 3).re = 24 / 81 ∧ (G4 0 3).re < 4 * (DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 3 3).re ∧ ((DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 0 0).re / 3 + (DOCQuantumChannels.A_4 0 1).re * (DOCQuantumChannels.A_4 1 0).re) * ((DOCQuantumChannels.A_4 1 1).re * (DOCQuantumChannels.A_4 1 1).re / 3 + (DOCQuantumChannels.A_4 1 0).re * (DOCQuantumChannels.A_4 0 1).re) = 256 / 59049 ∧ ‖H4 0 1‖ ^ 2 = 64 / 6561 ∧ ((DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 0 0).re / 3 + (DOCQuantumChannels.A_4 0 1).re * (DOCQuantumChannels.A_4 1 0).re) * ((DOCQuantumChannels.A_4 1 1).re * (DOCQuantumChannels.A_4 1 1).re / 3 + (DOCQuantumChannels.A_4 1 0).re * (DOCQuantumChannels.A_4 0 1).re) < ‖H4 0 1‖ ^ 2",
+      "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior": "have G4 := DOCQuantumChannels.A_4 * DOCQuantumChannels.A_4;\nhave H4 := DOCQuantumChannels.docComposeH DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4;\nhave K4 := DOCQuantumChannels.docComposeK DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4;\nhave R4 := DOCQuantumChannels.mgCorrR DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4;\nhave S4 := DOCQuantumChannels.mgCorrS DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4;\nhave κ4 := DOCQuantumChannels.mgKappa DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4;\n∑ i : Fin 4, ∑ j : Fin 4, DOCQuantumChannels.envelopeMatrix G4 H4 K4 i j = -1 / 3 ∧ ¬(DOCQuantumChannels.envelopeMatrix G4 H4 K4).PosSemidef ∧ ¬DOCQuantumChannels.IsTCP2 G4 H4 K4 ∧ (∀ (i : Fin 4), 0 < DOCQuantumChannels.mgQ DOCQuantumChannels.A_4 DOCQuantumChannels.A_4 i) ∧ R4 = S4 ∧ R4.rank = 2 ∧ S4.rank = 2 ∧ κ4 = 2 ∧ (G4 3 3).re = 7 / 27 ∧ 2 * ↑κ4 * (DOCQuantumChannels.A_4 3 3).re * (DOCQuantumChannels.A_4 3 3).re = 4 / 9 ∧ (G4 3 3).re < 2 * ↑κ4 * (DOCQuantumChannels.A_4 3 3).re * (DOCQuantumChannels.A_4 3 3).re ∧ (G4 0 3).re = 20 / 81 ∧ 2 * ↑κ4 * (DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 3 3).re = 24 / 81 ∧ (G4 0 3).re < 2 * ↑κ4 * (DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 3 3).re ∧ ((DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 0 0).re / 3 + (DOCQuantumChannels.A_4 0 1).re * (DOCQuantumChannels.A_4 1 0).re) * ((DOCQuantumChannels.A_4 1 1).re * (DOCQuantumChannels.A_4 1 1).re / 3 + (DOCQuantumChannels.A_4 1 0).re * (DOCQuantumChannels.A_4 0 1).re) = 256 / 59049 ∧ ‖H4 0 1‖ ^ 2 = 64 / 6561 ∧ ((DOCQuantumChannels.A_4 0 0).re * (DOCQuantumChannels.A_4 0 0).re / 3 + (DOCQuantumChannels.A_4 0 1).re * (DOCQuantumChannels.A_4 1 0).re) * ((DOCQuantumChannels.A_4 1 1).re * (DOCQuantumChannels.A_4 1 1).re / 3 + (DOCQuantumChannels.A_4 1 0).re * (DOCQuantumChannels.A_4 0 1).re) < ‖H4 0 1‖ ^ 2",
       "DOCQuantumChannels.c4_sq_eb_24_terms": "DOCQuantumChannels.IsEntanglementBreaking (DOCQuantumChannels.choiCompose DOCQuantumChannels.C_4 DOCQuantumChannels.C_4) ∧ ∃ (w : Fin 24 → ℚ) (u : Fin 24 → Fin 4 → ℚ) (v : Fin 24 → Fin 4 → ℚ), (∀ (t : Fin 24), 0 ≤ w t) ∧ ∀ (i j k l : Fin 4), DOCQuantumChannels.choiCompose DOCQuantumChannels.C_4 DOCQuantumChannels.C_4 (i, j) (k, l) = ∑ t : Fin 24, ↑(w t * (u t i * u t k) * (v t j * v t l))"
     },
     "statement_sha256": {
@@ -1028,11 +399,11 @@
       "DOCQuantumChannels.cHorn5_isPPTChannel": "7dd23dbd87f9fab1688866acf58a12e40946c3d0b592c9d93aefbcc5667de64d",
       "DOCQuantumChannels.hornWitnessFunctional_nonneg_of_eb": "c101b73fc322adf955d79000a0447efbbcde0070c639816f9f41b92de80abdc9",
       "DOCQuantumChannels.cHorn5_not_eb": "c62d465cae4f2f96cbf05e766074787ab93b7c3dd4becf21fe19c168076f3132",
-      "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark": "9f1d4a752e5df475a8be594d429b2d18df314b72e42bbfc2a39eb03974b2c302",
+      "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark": "ec3d19a23d446806bab1324df0b3d1f5f14f174bd84cf3bd6c88a22701c39122",
       "DOCQuantumChannels.cHorn5_sq_eb_35_terms": "db430fd0a51e802a017f518e069f66e843111d4d41719f6f0d7aabc7c00c7370",
       "DOCQuantumChannels.c4_isPPTChannel": "7d1277653fd008760b82597f92ba09a034ca580dafb0bb563889f5d73d4e356d",
       "DOCQuantumChannels.c4_not_eb": "a78d10d8c374b8a95cb650863de38068fb7981ca3e10f2e34d867bda94ce9b91",
-      "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior": "8189878776e611c7354089596db5b602eae33304415544bf0bb9d34d4e22c681",
+      "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior": "df885d81283739e159a0121d8e77cae3db69d6a98c45d03846aae896bd5e9def",
       "DOCQuantumChannels.c4_sq_eb_24_terms": "d58ccb4a64b875ab0a94c3d27f268130552339e49f7044f6429d42044cd87fe1"
     },
     "binders": {
@@ -1270,6 +641,12 @@
       "DOCQuantumChannels.A_5",
       "DOCQuantumChannels.C_Horn5",
       "DOCQuantumChannels.hornWitnessFunctional",
+      "DOCQuantumChannels.mgQ",
+      "DOCQuantumChannels.mgKappa",
+      "DOCQuantumChannels.mgCorrS",
+      "DOCQuantumChannels.mgSK",
+      "DOCQuantumChannels.mgCorrR",
+      "DOCQuantumChannels.mgSH",
       "DOCQuantumChannels.A_4",
       "DOCQuantumChannels.C_4",
       "DOCQuantumChannels.B_4"
@@ -1356,6 +733,48 @@
         "file": "Challenge",
         "line": null,
         "kind": "division_operator",
+        "declaration": "DOCQuantumChannels.mgCorrR",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Complex"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "DOCQuantumChannels.mgCorrS",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Complex"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "DOCQuantumChannels.mgKappa",
+        "details": [
+          "Nat.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "DOCQuantumChannels.mgQ",
+        "details": [
+          "Real.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
         "declaration": "DOCQuantumChannels.nechita_park_implies_envelope_psd",
         "details": [
           "HDiv.hDiv",
@@ -1379,6 +798,20 @@
         ],
         "name": "DOCQuantumChannels.Sanity.choiMatrix_neg",
         "statement": "1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DOCQuantumChannels.mgSK"
+        ],
+        "name": "DOCQuantumChannels.Sanity.mgSK_neg",
+        "statement": "DOCQuantumChannels.mgSK 1 1 1 1 0 0 ≠ 0"
       },
       {
         "axioms": [
@@ -1495,6 +928,20 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
+          "DOCQuantumChannels.mgCorrR"
+        ],
+        "name": "DOCQuantumChannels.Sanity.mgCorrR_aff",
+        "statement": "DOCQuantumChannels.mgCorrR 0 0 0 0 0 0 = 1 ∧ DOCQuantumChannels.mgCorrR (Matrix.of fun (x x_1 : Fin 4) => 1) (Matrix.of fun (x x_1 : Fin 4) => 1) (Matrix.of fun (x x_1 : Fin 4) => 1) (Matrix.of fun (x x_1 : Fin 4) => 1) (Matrix.of fun (x x_1 : Fin 4) => 1) (Matrix.of fun (x x_1 : Fin 4) => 1) = Matrix.of fun (x x_1 : Fin 4) => 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
           "DOCQuantumChannels.ChoiMatrix"
         ],
         "name": "DOCQuantumChannels.Sanity.choiCompose_partialTranspose_nonvacuous",
@@ -1528,6 +975,36 @@
         ],
         "name": "DOCQuantumChannels.Sanity.c4_aff",
         "statement": "DOCQuantumChannels.IsPPTChannel DOCQuantumChannels.C_4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DOCQuantumChannels.mgQ"
+        ],
+        "name": "DOCQuantumChannels.Sanity.mgQ_aff",
+        "statement": "0 < DOCQuantumChannels.mgQ 1 1 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DOCQuantumChannels.mgCorrS",
+          "DOCQuantumChannels.A_4",
+          "DOCQuantumChannels.B_4"
+        ],
+        "name": "DOCQuantumChannels.Sanity.mgCorrS_neg",
+        "statement": "DOCQuantumChannels.mgCorrS DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 0 3 ≠ 1"
       },
       {
         "axioms": [
@@ -1627,12 +1104,14 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
-        "class": "affirmative",
+        "class": "negative",
         "constants": [
-          "DOCQuantumChannels.HasCommonDiag"
+          "DOCQuantumChannels.mgKappa",
+          "DOCQuantumChannels.A_4",
+          "DOCQuantumChannels.B_4"
         ],
-        "name": "DOCQuantumChannels.Sanity.tcp2_four_way_equiv_nonvacuous",
-        "statement": "∃ (d : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin d) (Fin d) ℂ) (C : Matrix (Fin d) (Fin d) ℂ) (_ : DOCQuantumChannels.HasCommonDiag A B C) (_ : ∀ (i j : Fin d), 0 ≤ A i j) (_ : B.IsHermitian) (_ : C.IsHermitian), True"
+        "name": "DOCQuantumChannels.Sanity.mgKappa_neg",
+        "statement": "DOCQuantumChannels.mgKappa DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 ≠ 1"
       },
       {
         "axioms": [
@@ -1647,6 +1126,34 @@
         ],
         "name": "DOCQuantumChannels.Sanity.tcp2_implies_docChoi_eb_nonvacuous",
         "statement": "∃ (d : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin d) (Fin d) ℂ) (C : Matrix (Fin d) (Fin d) ℂ) (_ : DOCQuantumChannels.IsTCP2 A B C), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DOCQuantumChannels.mgSK"
+        ],
+        "name": "DOCQuantumChannels.Sanity.mgSK_aff",
+        "statement": "DOCQuantumChannels.mgSK 0 (Matrix.of fun (x x_1 : Fin 2) => 1) (Matrix.of fun (i j : Fin 2) => if i = 1 ∧ j = 0 then 1 else 0) 0 0 1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DOCQuantumChannels.HasCommonDiag"
+        ],
+        "name": "DOCQuantumChannels.Sanity.tcp2_four_way_equiv_nonvacuous",
+        "statement": "∃ (d : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin d) (Fin d) ℂ) (C : Matrix (Fin d) (Fin d) ℂ) (_ : DOCQuantumChannels.HasCommonDiag A B C) (_ : ∀ (i j : Fin d), 0 ≤ A i j) (_ : B.IsHermitian) (_ : C.IsHermitian), True"
       },
       {
         "axioms": [
@@ -1746,6 +1253,20 @@
         ],
         "name": "DOCQuantumChannels.Sanity.isEntanglementBreaking_add_nonvacuous",
         "statement": "∃ (d : ℕ) (C0 : DOCQuantumChannels.ChoiMatrix d) (C1 : DOCQuantumChannels.ChoiMatrix d) (_ : DOCQuantumChannels.IsEntanglementBreaking C0) (_ : DOCQuantumChannels.IsEntanglementBreaking C1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DOCQuantumChannels.mgQ"
+        ],
+        "name": "DOCQuantumChannels.Sanity.mgQ_neg",
+        "statement": "DOCQuantumChannels.mgQ 0 1 0 ≠ 1"
       },
       {
         "axioms": [
@@ -1890,6 +1411,20 @@
         ],
         "bad_axioms": [],
         "class": "affirmative",
+        "constants": [
+          "DOCQuantumChannels.mgSH"
+        ],
+        "name": "DOCQuantumChannels.Sanity.mgSH_aff",
+        "statement": "DOCQuantumChannels.mgSH 0 (Matrix.of fun (x x_1 : Fin 2) => 1) 0 (Matrix.of fun (i j : Fin 2) => if i = 1 ∧ j = 0 then 1 else 0) 0 1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
         "constants": [],
         "name": "DOCQuantumChannels.Sanity.docCompose_hasCommonDiag_nonvacuous",
         "statement": "∃ (d : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin d) (Fin d) ℂ) (C : Matrix (Fin d) (Fin d) ℂ) (D : Matrix (Fin d) (Fin d) ℂ) (E : Matrix (Fin d) (Fin d) ℂ) (F : Matrix (Fin d) (Fin d) ℂ), True"
@@ -1969,6 +1504,22 @@
         ],
         "name": "DOCQuantumChannels.Sanity.a4_neg",
         "statement": "DOCQuantumChannels.A_4 0 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DOCQuantumChannels.mgCorrR",
+          "DOCQuantumChannels.A_4",
+          "DOCQuantumChannels.B_4"
+        ],
+        "name": "DOCQuantumChannels.Sanity.mgCorrR_neg",
+        "statement": "DOCQuantumChannels.mgCorrR DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 DOCQuantumChannels.A_4 DOCQuantumChannels.B_4 DOCQuantumChannels.B_4 0 3 ≠ 1"
       },
       {
         "axioms": [
@@ -2100,6 +1651,21 @@
         ],
         "name": "DOCQuantumChannels.Sanity.partialTranspose_neg",
         "statement": "DOCQuantumChannels.partialTranspose (DOCQuantumChannels.choiId 2) ≠ DOCQuantumChannels.choiId 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DOCQuantumChannels.mgQ",
+          "DOCQuantumChannels.mgQ._proof_1"
+        ],
+        "name": "DOCQuantumChannels.mgQ.eq_1",
+        "statement": "∀ {d : ℕ} (A D : Matrix (Fin d) (Fin d) ℂ) (i : Fin d), DOCQuantumChannels.mgQ A D i = √(2 * (A i i).re * (D i i).re)"
       },
       {
         "axioms": [
@@ -2437,11 +2003,793 @@
         "bad_axioms": [],
         "class": "negative",
         "constants": [
+          "DOCQuantumChannels.mgSH"
+        ],
+        "name": "DOCQuantumChannels.Sanity.mgSH_neg",
+        "statement": "DOCQuantumChannels.mgSH 1 1 1 1 0 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DOCQuantumChannels.mgCorrS"
+        ],
+        "name": "DOCQuantumChannels.Sanity.mgCorrS_aff",
+        "statement": "DOCQuantumChannels.mgCorrS 0 0 0 0 0 0 = 1 ∧ DOCQuantumChannels.mgCorrS (Matrix.of fun (x x_1 : Fin 4) => 1) (Matrix.of fun (x x_1 : Fin 4) => 1) (Matrix.of fun (x x_1 : Fin 4) => 1) (Matrix.of fun (x x_1 : Fin 4) => 1) (Matrix.of fun (x x_1 : Fin 4) => 1) (Matrix.of fun (x x_1 : Fin 4) => 1) = Matrix.of fun (x x_1 : Fin 4) => 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
           "DOCQuantumChannels.docComposeH"
         ],
         "name": "DOCQuantumChannels.Sanity.docComposeH_neg",
         "statement": "DOCQuantumChannels.docComposeH 1 1 1 1 1 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DOCQuantumChannels.mgKappa"
+        ],
+        "name": "DOCQuantumChannels.Sanity.mgKappa_aff",
+        "statement": "have J4 := Matrix.of fun (x x_1 : Fin 4) => 1;\nDOCQuantumChannels.mgKappa J4 J4 J4 J4 J4 J4 = 1"
       }
     ]
+  },
+  "target": "DOCQuantumChannels",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "DOCQuantumChannels/Sanity.lean",
+  "source_files": 8,
+  "sources_sha256": "84bc85441fd067181db9ee072768fb6d37526d6044662035805b7a4af679361b",
+  "per_file_sha256": {
+    "DOCQuantumChannels.lean": "6a68a50065392c4a5ca13b3e74625ad3359dc1e3f3f4cae869786e7bc39da883",
+    "DOCQuantumChannels/ChoiAlgebra.lean": "19daeadd5a43a2b217064cebf81b704076bf73b4818088e6a15e5129b2536b0e",
+    "DOCQuantumChannels/DOCEmbedding.lean": "38219d73102f1ce4ce4cfc56319c16db608995a84d5f26ccd76dcdb8a5a3746b",
+    "DOCQuantumChannels/Defs.lean": "6daf4ad3df10227612f0d517e90bea2ccda7962af3f4e7b89f8e2762c137042b",
+    "DOCQuantumChannels/EnvelopeTCP2.lean": "c7d9d121fbe4921d2bc4c4e5b42462b77e90c8e781f293be2e7aa78685e08aec",
+    "DOCQuantumChannels/Sanity.lean": "8edd4d576d08b899b91d2c86a07485bf8665e6623f0aa1ad25abe7ea01ec1c52",
+    "DOCQuantumChannels/Verify.lean": "c01c2bf294a8f57cf4afeb59a107f2a95078843de4364ba6af917fa2af363565",
+    "DOCQuantumChannels/WitnessesDim5Dim4.lean": "6b4ded025f9240574621f3bf88645c8a3ab9d93a681c91b8a92692f197498524"
+  },
+  "inputs_sha256": {
+    "DOCQuantumChannels/Verify.lean": "c01c2bf294a8f57cf4afeb59a107f2a95078843de4364ba6af917fa2af363565",
+    "DOCQuantumChannels.lean": "6a68a50065392c4a5ca13b3e74625ad3359dc1e3f3f4cae869786e7bc39da883",
+    "DOCQuantumChannels/ChoiAlgebra.lean": "19daeadd5a43a2b217064cebf81b704076bf73b4818088e6a15e5129b2536b0e",
+    "DOCQuantumChannels/DOCEmbedding.lean": "38219d73102f1ce4ce4cfc56319c16db608995a84d5f26ccd76dcdb8a5a3746b",
+    "DOCQuantumChannels/Defs.lean": "6daf4ad3df10227612f0d517e90bea2ccda7962af3f4e7b89f8e2762c137042b",
+    "DOCQuantumChannels/EnvelopeTCP2.lean": "c7d9d121fbe4921d2bc4c4e5b42462b77e90c8e781f293be2e7aa78685e08aec",
+    "DOCQuantumChannels/WitnessesDim5Dim4.lean": "6b4ded025f9240574621f3bf88645c8a3ab9d93a681c91b8a92692f197498524",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "0847d46a3e2bca2d25cdc93b572b67474be1f62fde98ab022dad3bd0a99c3b35"
+  },
+  "per_file_code_signatures": {
+    "DOCQuantumChannels.lean": {
+      "code_sha256": "062a44a333472f807351ca7e40bca388ff04ad7943fce3190374246a71fa47d2",
+      "code_lines": 6,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DOCQuantumChannels/ChoiAlgebra.lean": {
+      "code_sha256": "e5c19063aa32f4da7e9af3f26037f747b30a1f2b0f2bca404b4651c2c560f888",
+      "code_lines": 324,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DOCQuantumChannels/DOCEmbedding.lean": {
+      "code_sha256": "55ccfa9d602f0fcad5ddbd449e3cadbebce02631a97be243e0eadcaa2905d9db",
+      "code_lines": 492,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          470,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DOCQuantumChannels/Defs.lean": {
+      "code_sha256": "26d66d271dc0e868fbc30657cbe350d081ce6b5ac585f8e407c566b18685c48f",
+      "code_lines": 96,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DOCQuantumChannels/EnvelopeTCP2.lean": {
+      "code_sha256": "6a26260e3f770800dde19b746e86f7080a701197176c4b7bd652ace56a11054b",
+      "code_lines": 1948,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "mod_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "mod_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          570,
+          false,
+          "mod_doc"
+        ],
+        [
+          570,
+          false,
+          "decl_doc"
+        ],
+        [
+          769,
+          false,
+          "decl_doc"
+        ],
+        [
+          1332,
+          false,
+          "decl_doc"
+        ],
+        [
+          1469,
+          false,
+          "decl_doc"
+        ],
+        [
+          1642,
+          false,
+          "decl_doc"
+        ],
+        [
+          1660,
+          false,
+          "decl_doc"
+        ],
+        [
+          1683,
+          false,
+          "decl_doc"
+        ],
+        [
+          1700,
+          false,
+          "mod_doc"
+        ],
+        [
+          1700,
+          false,
+          "decl_doc"
+        ],
+        [
+          1717,
+          false,
+          "decl_doc"
+        ],
+        [
+          1733,
+          false,
+          "decl_doc"
+        ],
+        [
+          1841,
+          false,
+          "decl_doc"
+        ],
+        [
+          1915,
+          false,
+          "mod_doc"
+        ],
+        [
+          1915,
+          false,
+          "decl_doc"
+        ],
+        [
+          1931,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DOCQuantumChannels/Sanity.lean": {
+      "code_sha256": "70343ea6a718b558f3fcd11f67570faa491c02ab15442c8a0a76fddbf575fe03",
+      "code_lines": 475,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          288,
+          false,
+          "mod_doc"
+        ],
+        [
+          301,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DOCQuantumChannels/Verify.lean": {
+      "code_sha256": "9be302160934d3e6736e9e54b8f57233d8e0d7f111e2126635184bd284b6e633",
+      "code_lines": 142,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DOCQuantumChannels/WitnessesDim5Dim4.lean": {
+      "code_sha256": "b17cfb612aff13d57f2e50137bd8861423bff1201cf8ae95543de231ac509527",
+      "code_lines": 1030,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ],
+        [
+          261,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          535,
+          false,
+          "mod_doc"
+        ],
+        [
+          535,
+          false,
+          "decl_doc"
+        ],
+        [
+          550,
+          false,
+          "decl_doc"
+        ],
+        [
+          575,
+          false,
+          "decl_doc"
+        ],
+        [
+          710,
+          false,
+          "decl_doc"
+        ],
+        [
+          730,
+          false,
+          "decl_doc"
+        ],
+        [
+          877,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "0847d46a3e2bca2d25cdc93b572b67474be1f62fde98ab022dad3bd0a99c3b35",
+    "lakefile.toml": "4596a45fb133d53edc7885f8c3b7b1081b1d9cb9c1fc58542414db9f2e284583"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "DOCQuantumChannels.Sanity.choiMatrix_aff",
+      "DOCQuantumChannels.Sanity.choiMatrix_neg",
+      "DOCQuantumChannels.Sanity.partialTranspose_aff",
+      "DOCQuantumChannels.Sanity.partialTranspose_neg",
+      "DOCQuantumChannels.Sanity.choiId_aff",
+      "DOCQuantumChannels.Sanity.choiId_neg",
+      "DOCQuantumChannels.Sanity.isTracePreserving_aff",
+      "DOCQuantumChannels.Sanity.isTracePreserving_neg",
+      "DOCQuantumChannels.Sanity.isChoiChannel_aff",
+      "DOCQuantumChannels.Sanity.isChoiChannel_neg",
+      "DOCQuantumChannels.Sanity.isPPTChannel_aff",
+      "DOCQuantumChannels.Sanity.isPPTChannel_neg",
+      "DOCQuantumChannels.Sanity.choiCompose_aff",
+      "DOCQuantumChannels.Sanity.choiCompose_neg",
+      "DOCQuantumChannels.Sanity.isEntanglementBreaking_aff",
+      "DOCQuantumChannels.Sanity.isEntanglementBreaking_neg",
+      "DOCQuantumChannels.Sanity.docChoi_aff",
+      "DOCQuantumChannels.Sanity.docChoi_neg",
+      "DOCQuantumChannels.Sanity.hasCommonDiag_aff",
+      "DOCQuantumChannels.Sanity.hasCommonDiag_neg",
+      "DOCQuantumChannels.Sanity.docComposeH_aff",
+      "DOCQuantumChannels.Sanity.docComposeH_neg",
+      "DOCQuantumChannels.Sanity.docComposeK_aff",
+      "DOCQuantumChannels.Sanity.docComposeK_neg",
+      "DOCQuantumChannels.Sanity.envelopeMatrix_aff",
+      "DOCQuantumChannels.Sanity.envelopeMatrix_neg",
+      "DOCQuantumChannels.Sanity.isTCP2_aff",
+      "DOCQuantumChannels.Sanity.isTCP2_neg",
+      "DOCQuantumChannels.Sanity.coherenceRowSum_aff",
+      "DOCQuantumChannels.Sanity.coherenceRowSum_neg",
+      "DOCQuantumChannels.Sanity.mgSH_aff",
+      "DOCQuantumChannels.Sanity.mgSH_neg",
+      "DOCQuantumChannels.Sanity.mgSK_aff",
+      "DOCQuantumChannels.Sanity.mgSK_neg",
+      "DOCQuantumChannels.Sanity.mgQ_aff",
+      "DOCQuantumChannels.Sanity.mgQ_neg",
+      "DOCQuantumChannels.Sanity.mgCorrR_aff",
+      "DOCQuantumChannels.Sanity.mgCorrR_neg",
+      "DOCQuantumChannels.Sanity.mgCorrS_aff",
+      "DOCQuantumChannels.Sanity.mgCorrS_neg",
+      "DOCQuantumChannels.Sanity.mgKappa_aff",
+      "DOCQuantumChannels.Sanity.mgKappa_neg",
+      "DOCQuantumChannels.Sanity.a5_aff",
+      "DOCQuantumChannels.Sanity.a5_neg",
+      "DOCQuantumChannels.Sanity.cHorn5_aff",
+      "DOCQuantumChannels.Sanity.cHorn5_neg",
+      "DOCQuantumChannels.Sanity.hornWitnessFunctional_aff",
+      "DOCQuantumChannels.Sanity.hornWitnessFunctional_neg",
+      "DOCQuantumChannels.Sanity.a4_aff",
+      "DOCQuantumChannels.Sanity.a4_neg",
+      "DOCQuantumChannels.Sanity.b4_aff",
+      "DOCQuantumChannels.Sanity.b4_neg",
+      "DOCQuantumChannels.Sanity.c4_aff",
+      "DOCQuantumChannels.Sanity.c4_neg",
+      "DOCQuantumChannels.Sanity.docChoi_one_fin2_isPPTChannel",
+      "DOCQuantumChannels.Sanity.partialTranspose_involutive_nonvacuous",
+      "DOCQuantumChannels.Sanity.choiId_isTracePreserving_nonvacuous",
+      "DOCQuantumChannels.Sanity.choiId_posSemidef_nonvacuous",
+      "DOCQuantumChannels.Sanity.choiId_isChoiChannel_nonvacuous",
+      "DOCQuantumChannels.Sanity.choiCompose_id_left_and_right_nonvacuous",
+      "DOCQuantumChannels.Sanity.choiCompose_isTracePreserving_nonvacuous",
+      "DOCQuantumChannels.Sanity.choiCompose_posSemidef_nonvacuous",
+      "DOCQuantumChannels.Sanity.choiCompose_isChoiChannel_nonvacuous",
+      "DOCQuantumChannels.Sanity.choiCompose_partialTranspose_nonvacuous",
+      "DOCQuantumChannels.Sanity.choiCompose_isPPTChannel_nonvacuous",
+      "DOCQuantumChannels.Sanity.choiCompose_eb_of_right_nonvacuous",
+      "DOCQuantumChannels.Sanity.choiCompose_eb_of_left_nonvacuous",
+      "DOCQuantumChannels.Sanity.docChoi_add_nonvacuous",
+      "DOCQuantumChannels.Sanity.docCompose_hasCommonDiag_nonvacuous",
+      "DOCQuantumChannels.Sanity.docChoi_partialTranspose_nonvacuous",
+      "DOCQuantumChannels.Sanity.docChoi_compose_nonvacuous",
+      "DOCQuantumChannels.Sanity.docChoi_isTracePreserving_iff_nonvacuous",
+      "DOCQuantumChannels.Sanity.docChoi_posSemidef_iff_nonvacuous",
+      "DOCQuantumChannels.Sanity.docChoi_isPPTChannel_iff_nonvacuous",
+      "DOCQuantumChannels.Sanity.zMatrix_psd_pos_scaling_nonvacuous",
+      "DOCQuantumChannels.Sanity.tcp2_implies_envelope_psd_and_props_nonvacuous",
+      "DOCQuantumChannels.Sanity.envelope_psd_iff_pos_scaling_nonvacuous",
+      "DOCQuantumChannels.Sanity.pos_scaling_iff_weighted_split_nonvacuous",
+      "DOCQuantumChannels.Sanity.tcp2_iff_envelope_psd_nonvacuous",
+      "DOCQuantumChannels.Sanity.tcp2_four_way_equiv_nonvacuous",
+      "DOCQuantumChannels.Sanity.tcp2_implies_docChoi_eb_nonvacuous",
+      "DOCQuantumChannels.Sanity.doc_compose_tcp2_iff_envelope_psd_nonvacuous",
+      "DOCQuantumChannels.Sanity.doc_compose_l1_coherence_eb_nonvacuous",
+      "DOCQuantumChannels.Sanity.nechita_park_implies_envelope_psd_nonvacuous",
+      "DOCQuantumChannels.Sanity.isEntanglementBreaking_add_nonvacuous",
+      "DOCQuantumChannels.Sanity.doc_core_plus_envelope_eb_nonvacuous",
+      "DOCQuantumChannels.Sanity.horn_diananda_identity_nonvacuous",
+      "DOCQuantumChannels.Sanity.horn_copositive_nonvacuous",
+      "DOCQuantumChannels.Sanity.hornWitnessFunctional_nonneg_of_eb_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 34,
+    "positive_tests": 28,
+    "negative_tests": 27,
+    "errors": []
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "reader_sha256": "0847d46a3e2bca2d25cdc93b572b67474be1f62fde98ab022dad3bd0a99c3b35",
+      "reason": "manifest-name-sync"
+    }
   }
 }

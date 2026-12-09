@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -16,7 +17,7 @@ set_option relaxedAutoImplicit false
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
-Standalone Palomar challenge specification exposing all 21 public definitions and all 42 compared
+Standalone Palomar challenge specification exposing all 27 public definitions and all 42 compared
 theorems of `DOCQuantumChannels` across Theorems 1-7 with zero proof-helper leakage and zero
 tactic blocks inside definitions.
 -/
@@ -106,6 +107,43 @@ def IsTCP2 {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ) : Prop :=
 /-- Off-diagonal `ℓ_1` envelope coherence row sum `S_i = ∑_{k ≠ i} max(‖B_{ik}‖, ‖C_{ik}‖)`. -/
 noncomputable def coherenceRowSum {d : ℕ} (B C : Matrix (Fin d) (Fin d) ℂ) (i : Fin d) : ℝ :=
   ∑ k ∈ Finset.univ.erase i, max ‖B i k‖ ‖C i k‖
+
+/-- Márquez González (2026, Eq. (39)) coherence Schur sum `S_H = B ⊙ E + C ⊙ Fᵀ`. -/
+def mgSH {d : ℕ} (B C E F : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=
+  Matrix.of fun i j => B i j * E i j + C i j * F j i
+
+/-- Márquez González (2026, Eq. (39)) transpose-coherence Schur sum `S_K = B ⊙ F + C ⊙ Eᵀ`. -/
+def mgSK {d : ℕ} (B C E F : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=
+  Matrix.of fun i j => B i j * F i j + C i j * E j i
+
+/-- Márquez González (2026, Eq. (42)) diagonal normalization weight `q_i = √(2 Re(A_{ii}) Re(D_{ii}))`. -/
+noncomputable def mgQ {d : ℕ} (A D : Matrix (Fin d) (Fin d) ℂ) (i : Fin d) : ℝ :=
+  Real.sqrt (2 * (A i i).re * (D i i).re)
+
+/-- Márquez González (2026, Eq. (43)) normalized correlation matrix `R`:
+`R_{ij} = (S_H)_{ij} / (q_i q_j)` on the nonzero support of `q`, extended by the identity block
+(`1` on the diagonal, `0` off-diagonal) wherever `q_i = 0` or `q_j = 0`. -/
+noncomputable def mgCorrR {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) :
+    Matrix (Fin d) (Fin d) ℂ :=
+  Matrix.of fun i j =>
+    if mgQ A D i ≠ 0 ∧ mgQ A D j ≠ 0 then
+      mgSH B C E F i j / ((mgQ A D i * mgQ A D j : ℝ) : ℂ)
+    else if i = j then 1 else 0
+
+/-- Márquez González (2026, Eq. (43)) normalized correlation matrix `S`:
+`S_{ij} = (S_K)_{ij} / (q_i q_j)` on the nonzero support of `q`, extended by the identity block
+(`1` on the diagonal, `0` off-diagonal) wherever `q_i = 0` or `q_j = 0`. -/
+noncomputable def mgCorrS {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) :
+    Matrix (Fin d) (Fin d) ℂ :=
+  Matrix.of fun i j =>
+    if mgQ A D i ≠ 0 ∧ mgQ A D j ≠ 0 then
+      mgSK B C E F i j / ((mgQ A D i * mgQ A D j : ℝ) : ℂ)
+    else if i = j then 1 else 0
+
+/-- Márquez González (2026, Corollary 2, Eq. (55)) rank-sensitive toroidalization factor
+`κ = min(⌊√d⌋, max(rank R, rank S))`. -/
+noncomputable def mgKappa {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) : ℕ :=
+  min (Nat.sqrt d) (max (mgCorrR A B C D E F).rank (mgCorrS A B C D E F).rank)
 
 /-- Explicit rational `5 × 5` circulant Horn matrix `A_5 = (1/11) circ(5, 3, 0, 0, 3)`. -/
 noncomputable def A_5 : Matrix (Fin 5) (Fin 5) ℂ :=
@@ -372,9 +410,17 @@ theorem cHorn5_not_eb :
 theorem cHorn5_sq_fails_gonzalez_and_nechitaPark :
     let G5 := A_5 * A_5
     let H5 := docComposeH A_5 A_5 A_5 A_5 A_5 A_5
+    let R5 := mgCorrR A_5 A_5 A_5 A_5 A_5 A_5
+    let S5 := mgCorrS A_5 A_5 A_5 A_5 A_5 A_5
+    let κ5 := mgKappa A_5 A_5 A_5 A_5 A_5 A_5
+    (∀ i : Fin 5, 0 < mgQ A_5 A_5 i) ∧
+    R5 = S5 ∧
+    R5.rank = 5 ∧
+    S5.rank = 5 ∧
+    κ5 = 2 ∧
     (G5 0 2).re = 9 / 121 ∧
-    4 * (A_5 0 0).re * (A_5 2 2).re = 100 / 121 ∧
-    (G5 0 2).re < 4 * (A_5 0 0).re * (A_5 2 2).re ∧
+    2 * (κ5 : ℝ) * (A_5 0 0).re * (A_5 2 2).re = 100 / 121 ∧
+    (G5 0 2).re < 2 * (κ5 : ℝ) * (A_5 0 0).re * (A_5 2 2).re ∧
     ((A_5 0 0).re * (A_5 0 0).re / 4 + (A_5 0 1).re * (A_5 1 0).re) ^ 2 = 3721 / 234256 ∧
     ‖H5 0 1‖ ^ 2 = 324 / 14641 ∧
     ((A_5 0 0).re * (A_5 0 0).re / 4 + (A_5 0 1).re * (A_5 1 0).re) ^ 2 < ‖H5 0 1‖ ^ 2 := by sorry
@@ -404,15 +450,23 @@ theorem c4_sq_not_tcp2_and_fails_prior :
     let G4 := A_4 * A_4
     let H4 := docComposeH A_4 B_4 B_4 A_4 B_4 B_4
     let K4 := docComposeK A_4 B_4 B_4 A_4 B_4 B_4
+    let R4 := mgCorrR A_4 B_4 B_4 A_4 B_4 B_4
+    let S4 := mgCorrS A_4 B_4 B_4 A_4 B_4 B_4
+    let κ4 := mgKappa A_4 B_4 B_4 A_4 B_4 B_4
     (∑ i : Fin 4, ∑ j : Fin 4, envelopeMatrix G4 H4 K4 i j) = -1 / 3 ∧
     ¬ (envelopeMatrix G4 H4 K4).PosSemidef ∧
     ¬ IsTCP2 G4 H4 K4 ∧
+    (∀ i : Fin 4, 0 < mgQ A_4 A_4 i) ∧
+    R4 = S4 ∧
+    R4.rank = 2 ∧
+    S4.rank = 2 ∧
+    κ4 = 2 ∧
     (G4 3 3).re = 7 / 27 ∧
-    4 * (A_4 3 3).re * (A_4 3 3).re = 4 / 9 ∧
-    (G4 3 3).re < 4 * (A_4 3 3).re * (A_4 3 3).re ∧
+    2 * (κ4 : ℝ) * (A_4 3 3).re * (A_4 3 3).re = 4 / 9 ∧
+    (G4 3 3).re < 2 * (κ4 : ℝ) * (A_4 3 3).re * (A_4 3 3).re ∧
     (G4 0 3).re = 20 / 81 ∧
-    4 * (A_4 0 0).re * (A_4 3 3).re = 24 / 81 ∧
-    (G4 0 3).re < 4 * (A_4 0 0).re * (A_4 3 3).re ∧
+    2 * (κ4 : ℝ) * (A_4 0 0).re * (A_4 3 3).re = 24 / 81 ∧
+    (G4 0 3).re < 2 * (κ4 : ℝ) * (A_4 0 0).re * (A_4 3 3).re ∧
     ((A_4 0 0).re * (A_4 0 0).re / 3 + (A_4 0 1).re * (A_4 1 0).re) *
       ((A_4 1 1).re * (A_4 1 1).re / 3 + (A_4 1 0).re * (A_4 0 1).re) = 256 / 59049 ∧
     ‖H4 0 1‖ ^ 2 = 64 / 6561 ∧

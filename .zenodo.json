@@ -6,7 +6,7 @@
     }
   ],
   "title": "Envelope Comparison Matrices and PPT-Squared Separability Criteria for Diagonal-Orthogonal Covariant Quantum Channels",
-  "description": "Lean 4 + Mathlib formalization (doc-quantum-channels-envelope-ppt-squared; 42 compared theorems across all 7 analytical theorems, 63 audited public declarations, zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (doc-quantum-channels-envelope-ppt-squared; 42 compared theorems covering all 29 of 29 main results and all 42 of 42 claims, including all 13 of 13 abstract-level claims, 69 audited public declarations, zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -33,6 +33,26 @@
       "resource_type": "other"
     },
     {
+      "identifier": "https://doi.org/10.1016/0024-3795(75)90075-0",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1103/PhysRevLett.77.1413",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/S0305004100036185",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/S0305004100036951",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://doi.org/10.1142/S0129055X03001709",
       "relation": "references",
       "resource_type": "publication-article"
@@ -53,9 +73,9 @@
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://arxiv.org/abs/2403.03667",
+      "identifier": "https://doi.org/10.1007/s00023-025-01558-y",
       "relation": "references",
-      "resource_type": "publication-preprint"
+      "resource_type": "publication-article"
     },
     {
       "identifier": "https://arxiv.org/abs/2609.32979",
@@ -64,11 +84,6 @@
     },
     {
       "identifier": "https://arxiv.org/abs/2612.02372",
-      "relation": "references",
-      "resource_type": "publication-preprint"
-    },
-    {
-      "identifier": "https://doi.org/10.5281/zenodo.23994843",
       "relation": "references",
       "resource_type": "publication-preprint"
     },

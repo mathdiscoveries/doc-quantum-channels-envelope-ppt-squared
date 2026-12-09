@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -21,7 +22,9 @@ Defines the Choi-matrix quantum channel predicates (`ChoiMatrix`, `partialTransp
 `IsEntanglementBreaking`), Diagonal-Orthogonal Covariant (DOC) channel embeddings and
 composition operators (`HasCommonDiag`, `docChoi`, `docComposeH`, `docComposeK`),
 the symmetric envelope comparison matrix and factor-width-2 triplewise completely positive
-cone (`envelopeMatrix`, `IsTCP2`, `coherenceRowSum`), and the explicit rational bound-entangled
+cone (`envelopeMatrix`, `IsTCP2`, `coherenceRowSum`), the Márquez González (2026) normalized
+correlation matrices and rank-sensitive toroidalization factor (`mgSH`, `mgSK`, `mgQ`,
+`mgCorrR`, `mgCorrS`, `mgKappa`), and the explicit rational bound-entangled
 DOC witnesses in dimensions `d = 5` (`A_5`, `C_Horn5`, `hornWitnessFunctional`) and
 `d = 4` (`A_4`, `B_4`, `C_4`).
 -/
@@ -109,6 +112,43 @@ def IsTCP2 {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ) : Prop :=
 /-- Off-diagonal `ℓ_1` envelope coherence row sum `S_i = ∑_{k ≠ i} max(‖B_{ik}‖, ‖C_{ik}‖)`. -/
 noncomputable def coherenceRowSum {d : ℕ} (B C : Matrix (Fin d) (Fin d) ℂ) (i : Fin d) : ℝ :=
   ∑ k ∈ Finset.univ.erase i, max ‖B i k‖ ‖C i k‖
+
+/-- Márquez González (2026, Eq. (39)) coherence Schur sum `S_H = B ⊙ E + C ⊙ Fᵀ`. -/
+def mgSH {d : ℕ} (B C E F : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=
+  Matrix.of fun i j => B i j * E i j + C i j * F j i
+
+/-- Márquez González (2026, Eq. (39)) transpose-coherence Schur sum `S_K = B ⊙ F + C ⊙ Eᵀ`. -/
+def mgSK {d : ℕ} (B C E F : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=
+  Matrix.of fun i j => B i j * F i j + C i j * E j i
+
+/-- Márquez González (2026, Eq. (42)) diagonal normalization weight `q_i = √(2 Re(A_{ii}) Re(D_{ii}))`. -/
+noncomputable def mgQ {d : ℕ} (A D : Matrix (Fin d) (Fin d) ℂ) (i : Fin d) : ℝ :=
+  Real.sqrt (2 * (A i i).re * (D i i).re)
+
+/-- Márquez González (2026, Eq. (43)) normalized correlation matrix `R`:
+`R_{ij} = (S_H)_{ij} / (q_i q_j)` on the nonzero support of `q`, extended by the identity block
+(`1` on the diagonal, `0` off-diagonal) wherever `q_i = 0` or `q_j = 0`. -/
+noncomputable def mgCorrR {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) :
+    Matrix (Fin d) (Fin d) ℂ :=
+  Matrix.of fun i j =>
+    if mgQ A D i ≠ 0 ∧ mgQ A D j ≠ 0 then
+      mgSH B C E F i j / ((mgQ A D i * mgQ A D j : ℝ) : ℂ)
+    else if i = j then 1 else 0
+
+/-- Márquez González (2026, Eq. (43)) normalized correlation matrix `S`:
+`S_{ij} = (S_K)_{ij} / (q_i q_j)` on the nonzero support of `q`, extended by the identity block
+(`1` on the diagonal, `0` off-diagonal) wherever `q_i = 0` or `q_j = 0`. -/
+noncomputable def mgCorrS {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) :
+    Matrix (Fin d) (Fin d) ℂ :=
+  Matrix.of fun i j =>
+    if mgQ A D i ≠ 0 ∧ mgQ A D j ≠ 0 then
+      mgSK B C E F i j / ((mgQ A D i * mgQ A D j : ℝ) : ℂ)
+    else if i = j then 1 else 0
+
+/-- Márquez González (2026, Corollary 2, Eq. (55)) rank-sensitive toroidalization factor
+`κ = min(⌊√d⌋, max(rank R, rank S))`. -/
+noncomputable def mgKappa {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) : ℕ :=
+  min (Nat.sqrt d) (max (mgCorrR A B C D E F).rank (mgCorrS A B C D E F).rank)
 
 /-- Explicit rational `5 × 5` circulant Horn matrix `A_5 = (1/11) circ(5, 3, 0, 0, 3)`. -/
 noncomputable def A_5 : Matrix (Fin 5) (Fin 5) ℂ :=

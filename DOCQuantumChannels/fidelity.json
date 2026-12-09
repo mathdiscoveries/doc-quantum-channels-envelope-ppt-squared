@@ -2,14 +2,8 @@
   "schema_version": 2,
   "target": "DOCQuantumChannels",
   "spec_module": "Challenge",
-  "sources_sha256": "8db2e1fad2ec1804c2ce29981311e4097694e9c8d29e44b9415c196e70e0f3c3",
-  "auditors": [
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0
-    }
-  ],
-  "scope": "All 42 compared pure-kernel theorems of DOCQuantumChannels (C01-C42, 29 main + 13 supporting) covering all 7 named theorems across 10 .lean files; 63 #print axioms-verified public library declarations in Verify.lean; 21 specification definitions; 76 public Sanity.lean theorems (42 affirmative/negative definition tests + 34 non-vacuity witnesses for the 34 binder-bearing theorems; the remaining 8 compared theorems are zero-binder closed statements); 0 open-problem exemptions; 0 outside-Lean barriers. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "sources_sha256": "84bc85441fd067181db9ee072768fb6d37526d6044662035805b7a4af679361b",
+  "scope": "All 42 compared pure-kernel theorems of DOCQuantumChannels (C01-C42, 29 main + 13 supporting) covering all 7 named theorems across 10 .lean files; 69 #print axioms-verified public library declarations in Verify.lean; 27 specification definitions; 88 public Sanity.lean theorems (54 affirmative/negative definition tests + 34 non-vacuity witnesses for the 34 binder-bearing theorems; the remaining 8 compared theorems are zero-binder closed statements); 0 open-problem exemptions; 0 outside-Lean barriers. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "open_problems": [],
   "external_hypotheses": [],
   "claims": [
@@ -20,7 +14,7 @@
       "informal_statement": "For every natural number d and Choi matrix C : ChoiMatrix d, partialTranspose (partialTranspose C) = C.",
       "lean_theorem": "DOCQuantumChannels.partialTranspose_involutive",
       "lean_statement_sha256": "b4aa59f868a797c4cce86cf460a0c1dc15b0c58736162ec0d91b9c96c17f53d0",
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.partialTranspose_involutive_nonvacuous",
+      "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_id_left_and_right_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true
     },
@@ -42,7 +36,7 @@
       "informal_statement": "For every natural number d, choiId d is positive semidefinite: (choiId d).PosSemidef.",
       "lean_theorem": "DOCQuantumChannels.choiId_posSemidef",
       "lean_statement_sha256": "e88ac19a8011055bb48aa70470085dee03f2deade387373002c3f5ef779b02e4",
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiId_posSemidef_nonvacuous",
+      "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiId_isChoiChannel_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true
     },
@@ -163,7 +157,7 @@
       "informal_statement": "For every natural number d and d x d complex matrices A, B, C, D, E, F, HasCommonDiag (A * D) (docComposeH A B C D E F) (docComposeK A B C D E F) holds.",
       "lean_theorem": "DOCQuantumChannels.docCompose_hasCommonDiag",
       "lean_statement_sha256": "b51a6f5ea04aec07148cecd0154cb530ba532631a327e9f83b82c5c49a1171c7",
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.docCompose_hasCommonDiag_nonvacuous",
+      "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_add_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true
     },
@@ -174,7 +168,7 @@
       "informal_statement": "For every natural number d and d x d complex matrices A, B, C, partialTranspose (docChoi A B C) = docChoi A C B.",
       "lean_theorem": "DOCQuantumChannels.docChoi_partialTranspose",
       "lean_statement_sha256": "6ff915f28ccb89c5c10eeeef6329abdebf227d58386e0acf4177bec4909a0161",
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_partialTranspose_nonvacuous",
+      "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_isTracePreserving_iff_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true
     },
@@ -207,7 +201,7 @@
       "informal_statement": "For every natural number d and common-diagonal triple HasCommonDiag A B C in Matrix (Fin d) (Fin d) C, (docChoi A B C).PosSemidef holds if and only if 0 <= A j i for all i, j, B.PosSemidef holds, C.IsHermitian holds, and ||C i k||^2 <= (A i k).re * (A k i).re for all i != k.",
       "lean_theorem": "DOCQuantumChannels.docChoi_posSemidef_iff",
       "lean_statement_sha256": "984bb70dcb18acf3ac8f807eedc86222ab079fa619b4748104723dc7b1717a6c",
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_posSemidef_iff_nonvacuous",
+      "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_isPPTChannel_iff_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true
     },
@@ -240,7 +234,7 @@
       "informal_statement": "For every natural number d and d x d complex matrices A, B, C, if IsTCP2 A B C holds, then HasCommonDiag A B C, entrywise 0 <= A i j, B.IsHermitian, C.IsHermitian, pairwise bounds max(||B i j||^2, ||C i j||^2) <= (A i j).re * (A j i).re for i != j, and (envelopeMatrix A B C).PosSemidef all hold.",
       "lean_theorem": "DOCQuantumChannels.tcp2_implies_envelope_psd_and_props",
       "lean_statement_sha256": "64dc206495c4abec341f9a9a77eb7be8e2d9269bf5293a047c57ae7dbc8776e0",
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.tcp2_implies_envelope_psd_and_props_nonvacuous",
+      "nonvacuous_witness": "DOCQuantumChannels.Sanity.tcp2_implies_docChoi_eb_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true
     },
@@ -262,7 +256,7 @@
       "informal_statement": "For every natural number d and d x d complex matrices A, B, C with B.IsHermitian and C.IsHermitian, existence of u : Fin d -> R with 0 < u i and 0 <= (envelopeMatrix A B C *v u) i is equivalent to existence of W : Matrix (Fin d) (Fin d) R with 0 <= W i j, W i i = 0, sum_{j != i} W i j <= (A i i).re, and max(||B i j||^2, ||C i j||^2) <= W i j * W j i for all i != j.",
       "lean_theorem": "DOCQuantumChannels.pos_scaling_iff_weighted_split",
       "lean_statement_sha256": "480dcbb47007784d2c4996dc0db4f8fa82ee18d6025572d4bb1b60988a374d8a",
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.pos_scaling_iff_weighted_split_nonvacuous",
+      "nonvacuous_witness": "DOCQuantumChannels.Sanity.envelope_psd_iff_pos_scaling_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true
     },
@@ -273,7 +267,7 @@
       "informal_statement": "For every natural number d and common-diagonal triple HasCommonDiag A B C with entrywise 0 <= A i j and Hermitian B, C, IsTCP2 A B C holds if and only if max(||B i j||^2, ||C i j||^2) <= (A i j).re * (A j i).re for all i != j and (envelopeMatrix A B C).PosSemidef holds.",
       "lean_theorem": "DOCQuantumChannels.tcp2_iff_envelope_psd",
       "lean_statement_sha256": "373bde51bc6fcf452c2e8d0dbbf35e3e69ee5f6a66d9c0a3ccbc637cce98dc38",
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.tcp2_iff_envelope_psd_nonvacuous",
+      "nonvacuous_witness": "DOCQuantumChannels.Sanity.tcp2_four_way_equiv_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true
     },
@@ -402,7 +396,7 @@
       "claim_id": "C36",
       "is_main": true,
       "role": "main",
-      "informal_statement": "C36: Theorem 6(2b): hornWitnessFunctional C_Horn5 = -5/11 and C_Horn5 is not entanglement-breaking.",
+      "informal_statement": "C36: Part 6 (d = 5 Horn witness): hornWitnessFunctional C_Horn5 = -5/11 and C_Horn5 is not entanglement-breaking.",
       "lean_theorem": "DOCQuantumChannels.cHorn5_not_eb",
       "lean_statement_sha256": "c62d465cae4f2f96cbf05e766074787ab93b7c3dd4becf21fe19c168076f3132",
       "nonvacuous_witness": "",
@@ -413,9 +407,9 @@
       "claim_id": "C37",
       "is_main": true,
       "role": "main",
-      "informal_statement": "For G5 = A_5 * A_5 and H5 = docComposeH A_5 A_5 A_5 A_5 A_5 A_5, (G5 0 2).re = 9 / 121 < 100 / 121 = 4 * (A_5 0 0).re * (A_5 2 2).re and ((A_5 0 0).re^2 / 4 + (A_5 0 1).re * (A_5 1 0).re)^2 = 3721 / 234256 < 324 / 14641 = ||H5 0 1||^2.",
+      "informal_statement": "For G5 = A_5 * A_5, H5 = docComposeH A_5 A_5 A_5 A_5 A_5 A_5, R5 = mgCorrR A_5 A_5 A_5 A_5 A_5 A_5, S5 = mgCorrS A_5 A_5 A_5 A_5 A_5 A_5, and kappa5 = mgKappa A_5 A_5 A_5 A_5 A_5 A_5, every i : Fin 5 satisfies 0 < mgQ A_5 A_5 i, R5 = S5, R5.rank = 5, S5.rank = 5, kappa5 = 2, (G5 0 2).re = 9 / 121 < 100 / 121 = 2 * kappa5 * (A_5 0 0).re * (A_5 2 2).re, and ((A_5 0 0).re^2 / 4 + (A_5 0 1).re * (A_5 1 0).re)^2 = 3721 / 234256 < 324 / 14641 = ||H5 0 1||^2.",
       "lean_theorem": "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark",
-      "lean_statement_sha256": "9f1d4a752e5df475a8be594d429b2d18df314b72e42bbfc2a39eb03974b2c302",
+      "lean_statement_sha256": "ec3d19a23d446806bab1324df0b3d1f5f14f174bd84cf3bd6c88a22701c39122",
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true
@@ -457,9 +451,9 @@
       "claim_id": "C41",
       "is_main": true,
       "role": "main",
-      "informal_statement": "For G4 = A_4 * A_4, H4 = docComposeH A_4 B_4 B_4 A_4 B_4 B_4, and K4 = docComposeK A_4 B_4 B_4 A_4 B_4 B_4, sum_{i, j : Fin 4} envelopeMatrix G4 H4 K4 i j = -1 / 3, ¬ (envelopeMatrix G4 H4 K4).PosSemidef, ¬ IsTCP2 G4 H4 K4, (G4 3 3).re = 7 / 27 < 4 / 9 = 4 * (A_4 3 3).re^2, (G4 0 3).re = 20 / 81 < 24 / 81 = 4 * (A_4 0 0).re * (A_4 3 3).re, and ((A_4 0 0).re^2 / 3 + (A_4 0 1).re * (A_4 1 0).re) * ((A_4 1 1).re^2 / 3 + (A_4 1 0).re * (A_4 0 1).re) = 256 / 59049 < 64 / 6561 = ||H4 0 1||^2.",
+      "informal_statement": "For G4 = A_4 * A_4, H4 = docComposeH A_4 B_4 B_4 A_4 B_4 B_4, K4 = docComposeK A_4 B_4 B_4 A_4 B_4 B_4, R4 = mgCorrR A_4 B_4 B_4 A_4 B_4 B_4, S4 = mgCorrS A_4 B_4 B_4 A_4 B_4 B_4, and kappa4 = mgKappa A_4 B_4 B_4 A_4 B_4 B_4, sum_{i, j : Fin 4} envelopeMatrix G4 H4 K4 i j = -1 / 3, ¬ (envelopeMatrix G4 H4 K4).PosSemidef, ¬ IsTCP2 G4 H4 K4, every i : Fin 4 satisfies 0 < mgQ A_4 A_4 i, R4 = S4, R4.rank = 2, S4.rank = 2, kappa4 = 2, (G4 3 3).re = 7 / 27 < 4 / 9 = 2 * kappa4 * (A_4 3 3).re^2, (G4 0 3).re = 20 / 81 < 24 / 81 = 2 * kappa4 * (A_4 0 0).re * (A_4 3 3).re, and ((A_4 0 0).re^2 / 3 + (A_4 0 1).re * (A_4 1 0).re) * ((A_4 1 1).re^2 / 3 + (A_4 1 0).re * (A_4 0 1).re) = 256 / 59049 < 64 / 6561 = ||H4 0 1||^2.",
       "lean_theorem": "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior",
-      "lean_statement_sha256": "8189878776e611c7354089596db5b602eae33304415544bf0bb9d34d4e22c681",
+      "lean_statement_sha256": "df885d81283739e159a0121d8e77cae3db69d6a98c45d03846aae896bd5e9def",
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true
@@ -480,58 +474,77 @@
     {
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.A_4",
-      "justification": "Complex literals 3/9, 4/9, 1/9, 2/9 with the constant nonzero denominator 9; exact field values (3/9 = 1/3), no division-by-zero junk."
+      "justification": "Division of numeral literals 3/9, 4/9, 1/9, 2/9 in the complex numbers; every denominator is the nonzero numeral 9, so each entry is the intended exact rational. No junk value can arise."
     },
     {
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.A_5",
-      "justification": "Complex literals 5/11 and 3/11 with the constant nonzero denominator 11; exact values."
+      "justification": "Division of numeral literals 5/11 and 3/11 in the complex numbers with nonzero denominator 11; entries are the intended exact rationals of the circulant (1/11) circ(5, 3, 0, 0, 3)."
     },
     {
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.B_4",
-      "justification": "Complex literals 3/9 and 2/9 with the constant nonzero denominator 9; 9 B_4 = 2 J_4 + E_33."
+      "justification": "Division of numeral literals 3/9 and 2/9 in the complex numbers with nonzero denominator 9; entries equal (2 J_4 + E_33)/9 exactly as intended."
     },
     {
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior",
-      "justification": "Real divisions with constant nonzero denominators 3, 9, 27, 81, 6561, 59049 (-1/3, 4/9, 7/27, 20/81, 24/81, 64/6561, 256/59049, and x * y / 3 parsed as (x * y) / 3); all values recomputed exactly."
+      "justification": "Every division is by a nonzero real numeral (3, 9, 27, 81, 6561, 59049). The /3 factors are the Nechita-Park divisor d - 1 at d = 4, written as a literal. All stated values were re-computed exactly in rational arithmetic and agree."
     },
     {
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.cHorn5_not_eb",
-      "justification": "Complex literal (-5 / 11 : C) with constant nonzero denominator 11; (-5)/11 and -(5/11) coincide."
+      "justification": "The only division is the complex numeral -5/11 with nonzero denominator; it is the exact value of the Horn witness on C_Horn5, re-computed in rational arithmetic."
     },
     {
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.cHorn5_sq_eb_35_terms",
-      "justification": "Real literals 36/121 and 43/121 with constant nonzero denominator 121."
+      "justification": "Divisions are the real numerals 36/121 and 43/121 with nonzero denominator 121; both are the exact row sums and diagonal values of the composed triple, re-computed in rational arithmetic."
     },
     {
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark",
-      "justification": "Real divisions with constant nonzero denominators 121, 14641, 234256 and 4 (x * y / 4 parsed as (x * y) / 4); all values recomputed exactly."
+      "justification": "All divisions are by nonzero real numerals (4, 121, 14641, 234256). The /4 is the Nechita-Park divisor d - 1 at d = 5, written as a literal. Every stated value was re-computed exactly and matches."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "DOCQuantumChannels.envelopeMatrix",
-      "justification": "Static false positive: -max ||B i j|| ||C i j|| is unary negation in R; no natural-number subtraction occurs."
+      "justification": "False positive: the minus sign is unary negation of a real number (the max of two norms) inside a real-valued matrix. There is no natural-number subtraction and no index arithmetic, so truncation cannot occur."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "DOCQuantumChannels.hornWitnessFunctional",
-      "justification": "Static false positive: the two subtractions are ring subtraction in C on entries of a ChoiMatrix 5; indices i + 1, i + 2 are Fin 5 additions (wrap mod 5), not truncated subtraction."
+      "justification": "False positive: the subtractions act on complex matrix entries, not on naturals. Index arithmetic uses only addition i + 1 and i + 2 in Fin 5, which wraps modulo 5 as the cyclic Horn witness requires."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "DOCQuantumChannels.mgCorrR",
+      "justification": "The quotient by q_i q_j is taken only in the branch guarded by q_i != 0 and q_j != 0, so the denominator is never zero there. Outside the support the entry is the identity block (1 on the diagonal, 0 off it), which is the extension described after Eq. (43) of the source. Both compared uses (C37, C41) also prove q_i > 0 for every i, so the guarded branch is the only one used."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "DOCQuantumChannels.mgCorrS",
+      "justification": "Same guard as for R: division by q_i q_j occurs only when both are nonzero, and the identity block is used on the zero support, as in the extension after Eq. (43) of the source. The compared uses prove q_i > 0 for every index."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "DOCQuantumChannels.mgKappa",
+      "justification": "Nat.sqrt is the floor square root, which is exactly the floor of sqrt(d) in Eq. (55) of the source; floor is the intended value, not a junk value. Here Nat.sqrt 5 = 2 and Nat.sqrt 4 = 2, so kappa = min(2, max rank) = 2 in both compared uses."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "DOCQuantumChannels.mgQ",
+      "justification": "Real.sqrt returns 0 on negative input. The argument 2 Re(A_ii) Re(D_ii) is nonnegative whenever A and D have nonnegative diagonals, which every PPT DOC triple has, so the junk branch is unreachable in the intended domain; a zero value routes the index to the identity-block branch of R and S as the source prescribes. For the compared data the argument is strictly positive (2 (5/11)^2, 2 (2/9)^2, 2 (3/9)^2)."
     },
     {
       "kind": "division_operator",
       "declaration": "DOCQuantumChannels.nechita_park_implies_envelope_psd",
-      "justification": "The only variable denominator, ((d : R) - 1), occurs twice in hypothesis h_np; the explicit hypothesis hd : 2 <= d gives (d : R) - 1 >= 1 > 0, so the Lean convention x / 0 = 0 never applies."
+      "justification": "The divisor is (d : R) - 1 and the theorem assumes 2 <= d, so the divisor is at least 1 and never zero. This is the 1/(d - 1) weighting of the Nechita-Park criterion."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "DOCQuantumChannels.nechita_park_implies_envelope_psd",
-      "justification": "Static false positive: (d : R) - 1 casts d to R before subtracting, so it is real subtraction, not truncated natural subtraction; with hd : 2 <= d it is at least 1."
+      "justification": "False positive for truncation: d is cast to the reals before subtracting 1, so the subtraction is real-valued. With the hypothesis 2 <= d the value d - 1 is at least 1, the same as the source quantity."
     }
-  ],
-  "shipped_source_files": 8
+  ]
 }

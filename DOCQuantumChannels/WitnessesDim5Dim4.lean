@@ -339,18 +339,82 @@ private lemma K5_eq_H5 :
   ext i j
   simp [docComposeK, docComposeH]
 
-/-- Theorem 6(3): Both the Márquez González (2026) toroidal-core bound and the Nechita-Park (2025,
-Proposition 6.2) uniform-split bound fail strictly on `C_Horn5 ∘ C_Horn5`. -/
+/-- Theorem 6(3): Both the Márquez González (2026, Corollary 2) rank-sensitive toroidal-core bound
+(`rank R_5 = rank S_5 = 5`, `κ = 2`) and the Nechita-Park (2025, Proposition 6.2) uniform-split
+bound fail strictly on `C_Horn5 ∘ C_Horn5`. -/
 theorem cHorn5_sq_fails_gonzalez_and_nechitaPark :
     let G5 := A_5 * A_5
     let H5 := docComposeH A_5 A_5 A_5 A_5 A_5 A_5
+    let R5 := mgCorrR A_5 A_5 A_5 A_5 A_5 A_5
+    let S5 := mgCorrS A_5 A_5 A_5 A_5 A_5 A_5
+    let κ5 := mgKappa A_5 A_5 A_5 A_5 A_5 A_5
+    (∀ i : Fin 5, 0 < mgQ A_5 A_5 i) ∧
+    R5 = S5 ∧
+    R5.rank = 5 ∧
+    S5.rank = 5 ∧
+    κ5 = 2 ∧
     (G5 0 2).re = 9 / 121 ∧
-    4 * (A_5 0 0).re * (A_5 2 2).re = 100 / 121 ∧
-    (G5 0 2).re < 4 * (A_5 0 0).re * (A_5 2 2).re ∧
+    2 * (κ5 : ℝ) * (A_5 0 0).re * (A_5 2 2).re = 100 / 121 ∧
+    (G5 0 2).re < 2 * (κ5 : ℝ) * (A_5 0 0).re * (A_5 2 2).re ∧
     ((A_5 0 0).re * (A_5 0 0).re / 4 + (A_5 0 1).re * (A_5 1 0).re) ^ 2 = 3721 / 234256 ∧
     ‖H5 0 1‖ ^ 2 = 324 / 14641 ∧
     ((A_5 0 0).re * (A_5 0 0).re / 4 + (A_5 0 1).re * (A_5 1 0).re) ^ 2 < ‖H5 0 1‖ ^ 2 := by
-  intro G5 H5
+  intro G5 H5 R5 S5 κ5
+  have hq5_pos : ∀ i : Fin 5, 0 < mgQ A_5 A_5 i := by
+    intro i
+    dsimp [mgQ]
+    have hai : (A_5 i i).re = 5 / 11 := by fin_cases i <;> simp [A_5] <;> norm_num
+    rw [hai]
+    positivity
+  have hq5_mul : ∀ i j : Fin 5,
+      mgQ A_5 A_5 i * mgQ A_5 A_5 j = 2 * (A_5 i i).re * (A_5 j j).re := by
+    intro i j
+    have hi : 0 ≤ (A_5 i i).re := by fin_cases i <;> simp [A_5] <;> norm_num
+    have hj : 0 ≤ (A_5 j j).re := by fin_cases j <;> simp [A_5] <;> norm_num
+    dsimp [mgQ]
+    rw [← Real.sqrt_mul (by positivity)]
+    have hsq : 2 * (A_5 i i).re * (A_5 i i).re * (2 * (A_5 j j).re * (A_5 j j).re) =
+        (2 * (A_5 i i).re * (A_5 j j).re) ^ 2 := by ring
+    rw [hsq, Real.sqrt_sq (by positivity)]
+  have hR5_eq_S5 : R5 = S5 := by
+    ext i j
+    simp [R5, S5, mgCorrR, mgCorrS, mgSH, mgSK]
+  have hR5_apply : ∀ i j : Fin 5,
+      R5 i j = if i = j then (1 : ℂ) else if j = i + 1 ∨ i = j + 1 then (9 / 25 : ℂ) else 0 := by
+    intro i j
+    dsimp only [R5, mgCorrR, Matrix.of_apply]
+    rw [ite_eq_left ⟨ne_of_gt (hq5_pos i), ne_of_gt (hq5_pos j)⟩, hq5_mul i j]
+    dsimp only [mgSH, Matrix.of_apply]
+    fin_cases i <;> fin_cases j <;> simp [A_5] <;> norm_num
+  let R5_inv : Matrix (Fin 5) (Fin 5) ℂ :=
+    Matrix.of fun i j =>
+      if i = j then (19225 / 13717 : ℂ)
+      else if j = i + 1 ∨ i = j + 1 then (-7650 / 13717 : ℂ)
+      else (2025 / 13717 : ℂ)
+  have hR5_left_inv : R5_inv * R5 = (1 : Matrix (Fin 5) (Fin 5) ℂ) := by
+    ext i j
+    rw [Matrix.mul_apply, Fin.sum_univ_five]
+    simp_rw [hR5_apply]
+    fin_cases i <;> fin_cases j <;> simp [R5_inv] <;> norm_num
+  have hR5_rank : R5.rank = 5 := by
+    apply le_antisymm
+    · exact Matrix.rank_le_width R5
+    · calc (5 : ℕ) = Fintype.card (Fin 5) := (Fintype.card_fin 5).symm
+        _ = (1 : Matrix (Fin 5) (Fin 5) ℂ).rank := Matrix.rank_one.symm
+        _ = (R5_inv * R5).rank := by rw [hR5_left_inv]
+        _ ≤ R5.rank := Matrix.rank_mul_le_right R5_inv R5
+  have hS5_rank : S5.rank = 5 := by
+    rw [← hR5_eq_S5]
+    exact hR5_rank
+  have hsqrt5 : Nat.sqrt 5 = 2 := by
+    symm
+    rw [Nat.eq_sqrt]
+    omega
+  have hκ5 : κ5 = 2 := by
+    dsimp only [κ5, mgKappa]
+    change min (Nat.sqrt 5) (max R5.rank S5.rank) = 2
+    rw [hsqrt5, hR5_rank, hS5_rank]
+    decide
   have hg02 : (G5 0 2).re = 9 / 121 := by
     have h1 : G5 0 2 = (9 / 121 : ℂ) := by
       dsimp [G5]; rw [A5_sq_apply, ite_eq_right (by decide), ite_eq_right (by decide)]
@@ -365,9 +429,9 @@ theorem cHorn5_sq_fails_gonzalez_and_nechitaPark :
       norm_num
     rw [h1, Complex.norm_of_nonneg (by norm_num)]
     norm_num
-  refine ⟨hg02, ?_, ?_, ?_, hh01, ?_⟩
-  · rw [ha00, ha22]; norm_num
-  · rw [hg02, ha00, ha22]; norm_num
+  refine ⟨hq5_pos, hR5_eq_S5, hR5_rank, hS5_rank, hκ5, hg02, ?_, ?_, ?_, hh01, ?_⟩
+  · rw [hκ5, ha00, ha22]; norm_num
+  · rw [hg02, hκ5, ha00, ha22]; norm_num
   · rw [ha00, ha01, ha10]; norm_num
   · rw [ha00, ha01, ha10, hh01]; norm_num
 
@@ -756,27 +820,36 @@ private lemma K4_eq_H4 :
   simp [docComposeK, docComposeH]
 
 /-- Theorem 7(3): The composed DOC triple `(A_4^2, H_4, K_4)` of `C_4 ∘ C_4` escapes `TCP_4^2`
-(`e^T M_env e = -1 / 3 < 0`), and violates both Márquez González (2026) and Nechita-Park (2025,
+(`e^T M_env e = -1 / 3 < 0`), and violates both Márquez González (2026, Corollary 2) with exact
+normalized correlation rank `rank R_4 = rank S_4 = 2` (`κ = 2`) and Nechita-Park (2025,
 Proposition 6.2). -/
 theorem c4_sq_not_tcp2_and_fails_prior :
     let G4 := A_4 * A_4
     let H4 := docComposeH A_4 B_4 B_4 A_4 B_4 B_4
     let K4 := docComposeK A_4 B_4 B_4 A_4 B_4 B_4
+    let R4 := mgCorrR A_4 B_4 B_4 A_4 B_4 B_4
+    let S4 := mgCorrS A_4 B_4 B_4 A_4 B_4 B_4
+    let κ4 := mgKappa A_4 B_4 B_4 A_4 B_4 B_4
     (∑ i : Fin 4, ∑ j : Fin 4, envelopeMatrix G4 H4 K4 i j) = -1 / 3 ∧
     ¬ (envelopeMatrix G4 H4 K4).PosSemidef ∧
     ¬ IsTCP2 G4 H4 K4 ∧
+    (∀ i : Fin 4, 0 < mgQ A_4 A_4 i) ∧
+    R4 = S4 ∧
+    R4.rank = 2 ∧
+    S4.rank = 2 ∧
+    κ4 = 2 ∧
     (G4 3 3).re = 7 / 27 ∧
-    4 * (A_4 3 3).re * (A_4 3 3).re = 4 / 9 ∧
-    (G4 3 3).re < 4 * (A_4 3 3).re * (A_4 3 3).re ∧
+    2 * (κ4 : ℝ) * (A_4 3 3).re * (A_4 3 3).re = 4 / 9 ∧
+    (G4 3 3).re < 2 * (κ4 : ℝ) * (A_4 3 3).re * (A_4 3 3).re ∧
     (G4 0 3).re = 20 / 81 ∧
-    4 * (A_4 0 0).re * (A_4 3 3).re = 24 / 81 ∧
-    (G4 0 3).re < 4 * (A_4 0 0).re * (A_4 3 3).re ∧
+    2 * (κ4 : ℝ) * (A_4 0 0).re * (A_4 3 3).re = 24 / 81 ∧
+    (G4 0 3).re < 2 * (κ4 : ℝ) * (A_4 0 0).re * (A_4 3 3).re ∧
     ((A_4 0 0).re * (A_4 0 0).re / 3 + (A_4 0 1).re * (A_4 1 0).re) *
       ((A_4 1 1).re * (A_4 1 1).re / 3 + (A_4 1 0).re * (A_4 0 1).re) = 256 / 59049 ∧
     ‖H4 0 1‖ ^ 2 = 64 / 6561 ∧
     ((A_4 0 0).re * (A_4 0 0).re / 3 + (A_4 0 1).re * (A_4 1 0).re) *
       ((A_4 1 1).re * (A_4 1 1).re / 3 + (A_4 1 0).re * (A_4 0 1).re) < ‖H4 0 1‖ ^ 2 := by
-  intro G4 H4 K4
+  intro G4 H4 K4 R4 S4 κ4
   have hK_eq : K4 = H4 := K4_eq_H4
   have hH_off : ∀ i j : Fin 4, i ≠ j → ‖H4 i j‖ = 8 / 81 := by
     intro i j hij
@@ -809,6 +882,77 @@ theorem c4_sq_not_tcp2_and_fails_prior :
     norm_num at hq
   have h_not_tcp2 : ¬ IsTCP2 G4 H4 K4 :=
     fun htcp => h_not_psd (tcp2_implies_envelope_psd_and_props htcp).2.2.2.2.2
+  have hq4_pos : ∀ i : Fin 4, 0 < mgQ A_4 A_4 i := by
+    intro i
+    dsimp [mgQ]
+    fin_cases i <;> simp [A_4]
+  have hq4_mul : ∀ i j : Fin 4,
+      mgQ A_4 A_4 i * mgQ A_4 A_4 j = 2 * (A_4 i i).re * (A_4 j j).re := by
+    intro i j
+    have hi : 0 ≤ (A_4 i i).re := by fin_cases i <;> simp [A_4] <;> norm_num
+    have hj : 0 ≤ (A_4 j j).re := by fin_cases j <;> simp [A_4] <;> norm_num
+    dsimp [mgQ]
+    rw [← Real.sqrt_mul (by positivity)]
+    have hsq : 2 * (A_4 i i).re * (A_4 i i).re * (2 * (A_4 j j).re * (A_4 j j).re) =
+        (2 * (A_4 i i).re * (A_4 j j).re) ^ 2 := by ring
+    rw [hsq, Real.sqrt_sq (by positivity)]
+  have hR4_eq_S4 : R4 = S4 := by
+    ext i j
+    simp [R4, S4, mgCorrR, mgCorrS, mgSH, mgSK]
+  have hR4_apply : ∀ i j : Fin 4,
+      R4 i j = if i = 3 ∧ j = 3 then (1 : ℂ)
+        else if i = 3 ∨ j = 3 then (2 / 3 : ℂ)
+        else (1 : ℂ) := by
+    intro i j
+    dsimp only [R4, mgCorrR, Matrix.of_apply]
+    rw [ite_eq_left ⟨ne_of_gt (hq4_pos i), ne_of_gt (hq4_pos j)⟩, hq4_mul i j]
+    dsimp only [mgSH, Matrix.of_apply]
+    fin_cases i <;> fin_cases j <;> simp [A_4, B_4] <;> norm_num
+  let U4 : Matrix (Fin 4) (Fin 2) ℂ :=
+    Matrix.of fun i k =>
+      if k = 0 then (if i = 3 then 0 else 1) else (if i = 3 then 1 else 0)
+  let V4 : Matrix (Fin 2) (Fin 4) ℂ :=
+    Matrix.of fun k j =>
+      if k = 0 then (if j = 3 then (2 / 3 : ℂ) else 1)
+      else (if j = 3 then 1 else (2 / 3 : ℂ))
+  have hR4_fac : R4 = U4 * V4 := by
+    ext i j
+    rw [hR4_apply, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [U4, V4]
+  let WQ4 : Matrix (Fin 2) (Fin 4) ℂ :=
+    Matrix.of fun k i =>
+      if k = 0 then (if i = 0 then (9 / 5 : ℂ) else if i = 3 then (-6 / 5 : ℂ) else 0)
+      else (if i = 0 then (-6 / 5 : ℂ) else if i = 3 then (9 / 5 : ℂ) else 0)
+  let P4 : Matrix (Fin 4) (Fin 2) ℂ :=
+    Matrix.of fun j k =>
+      if k = 0 then (if j = 0 then 1 else 0) else (if j = 3 then 1 else 0)
+  have hR4_sub_inv : WQ4 * (R4 * P4) = (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+    ext k l
+    rw [Matrix.mul_apply, Fin.sum_univ_four]
+    simp_rw [Matrix.mul_apply, Fin.sum_univ_four, hR4_apply]
+    fin_cases k <;> fin_cases l <;> simp [WQ4, P4] <;> norm_num
+  have hR4_rank : R4.rank = 2 := by
+    apply le_antisymm
+    · calc R4.rank = (U4 * V4).rank := by rw [hR4_fac]
+        _ ≤ U4.rank := Matrix.rank_mul_le_left U4 V4
+        _ ≤ 2 := Matrix.rank_le_width U4
+    · calc (2 : ℕ) = Fintype.card (Fin 2) := (Fintype.card_fin 2).symm
+        _ = (1 : Matrix (Fin 2) (Fin 2) ℂ).rank := Matrix.rank_one.symm
+        _ = (WQ4 * (R4 * P4)).rank := by rw [hR4_sub_inv]
+        _ ≤ (R4 * P4).rank := Matrix.rank_mul_le_right WQ4 (R4 * P4)
+        _ ≤ R4.rank := Matrix.rank_mul_le_left R4 P4
+  have hS4_rank : S4.rank = 2 := by
+    rw [← hR4_eq_S4]
+    exact hR4_rank
+  have hsqrt4 : Nat.sqrt 4 = 2 := by
+    symm
+    rw [Nat.eq_sqrt]
+    omega
+  have hκ4 : κ4 = 2 := by
+    dsimp only [κ4, mgKappa]
+    change min (Nat.sqrt 4) (max R4.rank S4.rank) = 2
+    rw [hsqrt4, hR4_rank, hS4_rank]
+    decide
   have hg33 : (G4 3 3).re = 7 / 27 := by dsimp [G4]; rw [A4_sq_apply]; norm_num [G4_num]
   have hg03 : (G4 0 3).re = 20 / 81 := by dsimp [G4]; rw [A4_sq_apply]; norm_num [G4_num]
   have ha00 : (A_4 0 0).re = 2 / 9 := by simp [A_4]
@@ -818,11 +962,12 @@ theorem c4_sq_not_tcp2_and_fails_prior :
   have ha10 : (A_4 1 0).re = 1 / 9 := by simp [A_4]
   have hh01 : ‖H4 0 1‖ ^ 2 = 64 / 6561 := by
     rw [hH_off 0 1 (by decide)]; norm_num
-  refine ⟨h_sum_env, h_not_psd, h_not_tcp2, hg33, ?_, ?_, hg03, ?_, ?_, ?_, hh01, ?_⟩
-  · rw [ha33]; norm_num
-  · rw [hg33, ha33]; norm_num
-  · rw [ha00, ha33]; norm_num
-  · rw [hg03, ha00, ha33]; norm_num
+  refine ⟨h_sum_env, h_not_psd, h_not_tcp2, hq4_pos, hR4_eq_S4, hR4_rank, hS4_rank, hκ4,
+    hg33, ?_, ?_, hg03, ?_, ?_, ?_, hh01, ?_⟩
+  · rw [hκ4, ha33]; norm_num
+  · rw [hg33, hκ4, ha33]; norm_num
+  · rw [hκ4, ha00, ha33]; norm_num
+  · rw [hg03, hκ4, ha00, ha33]; norm_num
   · rw [ha00, ha11, ha01, ha10]; norm_num
   · rw [ha00, ha11, ha01, ha10, hh01]; norm_num
 
