@@ -28,7 +28,7 @@ project:
 
 classification:
   arxiv: ["quant-ph", "math-ph", "math.OA"]
-  msc2020: ["81P45", "81P40", "46L07", "15B48", "68V20"]
+  msc2020: ["81P45", "81P40", "46L07", "15B48"]
 
 sources:
   - title: "Envelope Comparison Matrices and PPT-Squared Separability Criteria for Diagonal-Orthogonal Covariant Quantum Channels"
@@ -101,7 +101,7 @@ sources:
     type: paper
     location: "Quantum 5 (2021), 519 (arXiv:2010.07898v2)"
     relationship: independently-proves
-    note: "Full text consulted (arXiv:2010.07898v2). Lemma 2.12 (positive-semidefinite and partial-transpose characterizations of X(A,B,C)), Lemma 6.14 (DOC quantum-channel characterization), Lemmas 9.3 and 9.7 (DOC composition law), and Theorem 2.9 (X(A,B,C) separable iff (A,B,C) is TCP) are re-proved from first principles by compared theorems docChoi_partialTranspose (C15), docChoi_compose (C16), docChoi_isTracePreserving_iff (C17), docChoi_posSemidef_iff (C18), docChoi_isPPTChannel_iff (C19), and, restricted to TCP_d^2, tcp2_implies_docChoi_eb (C26); also introduces the DOC and TCP frameworks used throughout."
+    note: "Full text consulted (arXiv:2010.07898v2). Lemma 2.12 (positive-semidefinite and partial-transpose characterizations of X(A,B,C)), Lemma 6.14 (DOC quantum-channel characterization), and Lemmas 9.3 and 9.7 (DOC composition law) are re-proved from first principles by compared theorems docChoi_partialTranspose (C15), docChoi_compose (C16), docChoi_isTracePreserving_iff (C17), docChoi_posSemidef_iff (C18), and docChoi_isPPTChannel_iff (C19), while tcp2_implies_docChoi_eb (C26) re-proves only the forward TCP_d^2-to-separability implication of Theorem 2.9 on the factor-width-two subcone (the reverse implication with TCP_d^2 fails, as shown by C41-C42); also introduces the DOC and TCP frameworks used throughout."
   - title: "The PPT2 conjecture holds for all Choi-type maps"
     authors:
       - "Satvik Singh"
@@ -119,7 +119,7 @@ sources:
     type: paper
     location: "Ann. Henri Poincaré 27(3) (2025), 847-907 (arXiv:2403.03667v2)"
     relationship: independently-proves
-    note: "Full text consulted (arXiv:2403.03667v2). Proposition 6.2 (for completely positive DOC pairs satisfying its conditions (19)-(20), the composed triple is TCP) is re-proved from first principles on pairs of PPT DOC channels by compared theorem nechita_park_implies_envelope_psd (C29), which also places it strictly inside TCP_d^2 there; the rational witnesses in Parts 6-7 (C34-C42) separate it over Q."
+    note: "Full text consulted (arXiv:2403.03667v2). Proposition 6.2 (for completely positive DOC pairs satisfying its conditions (19)-(20), the composed triple is TCP) is re-proved from first principles on pairs of PPT DOC channels by compared theorem nechita_park_implies_envelope_psd (C29), which places it inside TCP_d^2 there; the d = 5 Horn square in Part 6 (C37-C38) separates Proposition 6.2 from TCP_d^2 over Q (violating Proposition 6.2 while lying in TCP_5^2), whereas the d = 4 square in Part 7 (C41-C42) lies outside TCP_4^2 and separates both Proposition 6.2 and Marquez Gonzalez (2026, Corollary 2) from entanglement breaking over Q."
   - title: "Toroidal-Core Certificates for PPT-Squared Diagonal Orthogonal Covariant Channels"
     authors:
       - "Samuel Marquez Gonzalez"
@@ -127,7 +127,7 @@ sources:
     type: paper
     location: "arXiv:2609.32979v1 (2026)"
     relationship: background
-    note: "Full text consulted (arXiv:2609.32979v1). Introduces toroidal-core sufficient conditions for DOC PPT-squared (Theorem 1, Eqs. (39), (42)-(43), and Corollary 2, Eqs. (55)-(56)), unified with envelope-PSD residuals in Part 5 (C31) and separated by rational witnesses with exact normalized correlation ranks and kappa = 2 in Parts 6-7 (C34-C42)."
+    note: "Full text consulted (arXiv:2609.32979v1). Introduces toroidal-core sufficient conditions for DOC PPT-squared (Theorem 1, Eqs. (39), (42)-(43), and Corollary 2, Eqs. (55)-(56)), separated from entanglement breaking by rational witnesses with exact normalized correlation ranks and kappa = 2 in Parts 6-7 (C34-C42); Part 5 (C31) provides a combination rule adding to any already certified entanglement-breaking DOC core a common-diagonal residual with entrywise nonnegative real classical matrix, Hermitian coherence matrices, off-diagonal pairwise norm bounds, and PSD envelope matrix (without formalizing a derivation from the cited toroidal-core hypotheses to core entanglement breaking)."
   - title: "The composition of any two PPT channels is key breaking"
     authors:
       - "Siddhartha Das"
@@ -146,11 +146,122 @@ sources:
     location: "Zenodo 10.5281/zenodo.23715651 (2026)"
     relationship: background
     note: "Abstract and bibliographic metadata read. Rules out range-criterion counterexamples to PPT-squared on M_4 and M_5."
+  - title: "Separability of mixed states: necessary and sufficient conditions"
+    authors:
+      - "Michał Horodecki"
+      - "Paweł Horodecki"
+      - "Ryszard Horodecki"
+    id: "https://doi.org/10.1016/S0375-9601(96)00706-2"
+    type: paper
+    location: "Phys. Lett. A 223(1-2) (1996), 1-8"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified via Crossref. Background context on entanglement witness duality and PPT separability."
+  - title: "Composition of PPT maps"
+    authors:
+      - "Matthew Kennedy"
+      - "Nicholas A. Manor"
+      - "Vern I. Paulsen"
+    id: "https://arxiv.org/abs/1710.08475"
+    type: paper
+    location: "Quantum Inf. Comput. 18 (2018), 472-480 (arXiv:1710.08475v2)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified via arXiv. Background context on asymptotic entanglement breaking under iterated PPT maps."
+  - title: "Eventually entanglement breaking maps"
+    authors:
+      - "Mizanur Rahaman"
+      - "Samuel Jaques"
+      - "Vern I. Paulsen"
+    id: "https://doi.org/10.1063/1.5024385"
+    type: paper
+    location: "J. Math. Phys. 59(6) (2018), 062201"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified via Crossref. Background context on eventual entanglement breaking under finite channel iteration."
+  - title: "Positive-partial-transpose square conjecture for n = 3"
+    authors:
+      - "Lin Chen"
+      - "Yu Yang"
+      - "Wai-Shing Tang"
+    id: "https://doi.org/10.1103/PhysRevA.99.012337"
+    type: paper
+    location: "Phys. Rev. A 99(1) (2019), 012337"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified via Crossref. Independent proof of the PPT-squared property on M_3(C); background only."
+  - title: "Ergodic theory of diagonal orthogonal covariant quantum channels"
+    authors:
+      - "Satvik Singh"
+      - "Nilanjana Datta"
+      - "Ion Nechita"
+    id: "https://doi.org/10.1007/s11005-024-01864-2"
+    type: paper
+    location: "Lett. Math. Phys. 114(5) (2024), 121 (arXiv:2206.01145v1)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified via Crossref and arXiv. Background context on the classical transition matrix A and ergodic dynamics of DOC channels."
+  - title: "Entanglement Breaking Structure of Cartan-Covariant Quantum Channels"
+    authors:
+      - "Sean Prudhoe"
+    id: "https://arxiv.org/abs/2501.03959"
+    type: paper
+    location: "arXiv:2501.03959v3 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified via arXiv. Background context on PPT-squared resolution for Cartan-covariant quantum channels."
+  - title: "Every PPT channel has finite entanglement breaking index"
+    authors:
+      - "Sang-Jun Park"
+    id: "https://arxiv.org/abs/2608.13551"
+    type: paper
+    location: "arXiv:2608.13551v2 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified via arXiv. Background context proving a finite entanglement-breaking index for every finite-dimensional PPT linear map."
+  - title: "An Exact Entanglement-Breaking Index for the Explicit 21-Dimensional PPT-Square Counterexample"
+    authors:
+      - "K. Henry"
+    id: "Zenodo (2026; record withdrawn 2026-11-07)"
+    type: paper
+    location: "Zenodo (2026; record withdrawn 2026-11-07, original unverified)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Withdrawn Zenodo preprint (record withdrawn 2026-11-07; successor search logged with 0 records). Background context only; zero claims depend on it."
+  - title: "Trace-preserving PPT channels in dimensions 17 and 16 from the dimension-ten pair of OpenAI, with squares that are not entanglement breaking if OpenAI's Theorem 1.2 holds"
+    authors:
+      - "A. R. Pullagurla"
+    id: "https://doi.org/10.5281/zenodo.24610879"
+    type: paper
+    location: "Zenodo 10.5281/zenodo.24610879 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified via DataCite. Background context on conditional counterexample reductions to dimensions 17 (flagged) and 16 (flag-free)."
+  - title: "Can entanglement hide behind triangle-free graphs?"
+    authors:
+      - "Satvik Singh"
+    id: "https://arxiv.org/abs/2010.11891"
+    type: paper
+    location: "arXiv:2010.11891v3 (2020)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified via arXiv. Recorded in the companion prior-work search log (C12); characterizes triangle-free diagonal-zero patterns rather than general TCP_d^2 or DOC channel compositions."
+  - title: "Entanglement in cyclic sign invariant quantum states"
+    authors:
+      - "Aabhas Gulati"
+      - "Ion Nechita"
+      - "Satvik Singh"
+    id: "https://arxiv.org/abs/2501.04786"
+    type: paper
+    location: "arXiv:2501.04786v2 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified via arXiv. Recorded in the companion prior-work search log (C13); studies cyclic-sign-invariant bipartite states without characterizing TCP_d^2 or DOC PPT^2 channel compositions."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization comparing 42 theorems in Solution.lean against Challenge.lean (69 public library declarations explicitly listed in DOCQuantumChannels/Verify.lean across 5 library .lean files; 27 specification definitions; Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders against which Palomar Comparator checks Solution.lean; Palomar submission is pending). Proves all 42 of the companion paper's 42 claims (all 29 of 29 main results, including all 13 of 13 abstract-level claims, plus 13 supporting lemmas, 100%) in pure-kernel Lean 4 with zero external compute certificates."
+  scope: "Lean 4 + Mathlib formalization comparing 42 theorems in Solution.lean against Challenge.lean (DOCQuantumChannels/Verify.lean runs 69 explicit axiom queries for the core library's 27 definitions and 42 core theorems across 5 core library .lean files, while DOCQuantumChannels/Sanity.lean contains 88 additional public theorems with a separate verification record in DOCQuantumChannels/receipt.json; Solution.lean and the proved implementation contain zero sorry, zero native_decide, and standard axioms only, whereas Challenge.lean holds the 42 intentional Palomar Comparator sorry placeholders against which Palomar Comparator checks Solution.lean; Palomar submission is pending). Proves all 42 of the companion paper's 42 claims (all 29 of 29 main results, including all 13 of 13 abstract-level claims, plus 13 supporting lemmas, 100%) in pure-kernel Lean 4 with zero external compute certificates."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -160,14 +271,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and local specification-comparison checks; independent Palomar Comparator verification and automated editorial review are pending in the Palomar submission pipeline. Individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) and local specification comparisons. Independent Palomar Comparator verification is pending submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and local specification-comparison checks recorded in DOCQuantumChannels/receipt.json performed local mechanical checking (independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None across all 42 compared claims (all 29 of 29 main results, including all 13 of 13 abstract-level claims, plus 13 supporting lemmas); zero external compute certificates and zero unformalized claims remain (BARRIERS.md)."
@@ -176,7 +287,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Locally checked via lake build, DOCQuantumChannels/Verify.lean (69 public library declarations explicitly listed, plus all 42 compared theorems proved in Solution.lean with zero sorry, zero native_decide, and standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders), and local specification-comparison checks recorded in DOCQuantumChannels/receipt.json. Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 42 formal Lean theorem statements against their informal mathematical statements; the pinned DOCQuantumChannels/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Locally checked via lake build, DOCQuantumChannels/Verify.lean (69 explicit #check/#print axioms queries for the core library's 27 definitions and 42 core theorems; DOCQuantumChannels/Sanity.lean contains 88 additional public theorems with a separate verification record in DOCQuantumChannels/receipt.json; Solution.lean and the proved implementation contain zero sorry, zero native_decide, and standard axioms only, whereas Challenge.lean holds the 42 intentional Palomar Comparator sorry placeholders), and local specification-comparison checks recorded in DOCQuantumChannels/receipt.json. Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 42 formal Lean theorem statements against their informal mathematical statements; the pinned DOCQuantumChannels/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "DOCQuantumChannels"
@@ -224,17 +335,17 @@ alignment:
     - name: "tcp2_implies_envelope_psd_and_props"
       informal: "C21: Part 3 (TCP_d^2 envelope equivalence): Forward direction: IsTCP2 A B C implies common diagonal, nonnegative real A, Hermitian B and C, pairwise bounds, and PSD envelopeMatrix A B C."
     - name: "envelope_psd_iff_pos_scaling"
-      informal: "C22: Part 3 (TCP_d^2 envelope equivalence): PSD envelopeMatrix A B C is equivalent to existence of u > 0 with envelopeMatrix A B C *v u >= 0."
+      informal: "C22: Part 3 (TCP_d^2 envelope equivalence): For Hermitian B, C, (envelopeMatrix A B C).PosSemidef is equivalent to existence of u > 0 with envelopeMatrix A B C *v u >= 0."
     - name: "pos_scaling_iff_weighted_split"
-      informal: "C23: Part 3 (TCP_d^2 envelope equivalence): Positive scaling u > 0 is equivalent to existence of a nonnegative off-diagonal weight matrix W."
+      informal: "C23: Part 3 (TCP_d^2 envelope equivalence): For Hermitian B, C, existence of u > 0 with envelopeMatrix A B C *v u >= 0 is equivalent to existence of entrywise W >= 0 with W_{ii} = 0, row budgets sum_{j != i} W_{ij} <= Re(A_{ii}), and pairwise product bounds max(||B_{ij}||^2, ||C_{ij}||^2) <= W_{ij} W_{ji} for i != j."
     - name: "tcp2_iff_envelope_psd"
-      informal: "C24: Part 3 (TCP_d^2 envelope equivalence): IsTCP2 A B C holds iff pairwise norm bounds and (envelopeMatrix A B C).PosSemidef hold."
+      informal: "C24: Part 3 (TCP_d^2 envelope equivalence): For common-diagonal triples with entrywise nonnegative real A >= 0 and Hermitian B, C, IsTCP2 A B C holds iff off-diagonal pairwise norm bounds max(||B_{ij}||^2, ||C_{ij}||^2) <= Re(A_{ij}) Re(A_{ji}) and (envelopeMatrix A B C).PosSemidef hold."
     - name: "tcp2_four_way_equiv"
-      informal: "C25: Part 3 (TCP_d^2 envelope equivalence): Unified 4-way equivalence characterizing IsTCP2 A B C."
+      informal: "C25: Part 3 (TCP_d^2 envelope equivalence): For common-diagonal triples with entrywise nonnegative real A >= 0 and Hermitian B, C, 4-way equivalence among (1) IsTCP2 A B C, (2) off-diagonal pairwise norm bounds max(||B_{ij}||^2, ||C_{ij}||^2) <= Re(A_{ij}) Re(A_{ji}) plus (envelopeMatrix A B C).PosSemidef, (3) those pairwise norm bounds plus u > 0 with envelopeMatrix A B C *v u >= 0, and (4) those pairwise norm bounds plus entrywise W >= 0 with W_{ii} = 0, row budgets sum_{j != i} W_{ij} <= Re(A_{ii}), and max(||B_{ij}||^2, ||C_{ij}||^2) <= W_{ij} W_{ji} for i != j."
     - name: "tcp2_implies_docChoi_eb"
-      informal: "C26: Part 3 (TCP_d^2 envelope equivalence): Constructive separability corollary (re-proving, for TCP_d^2, Singh-Nechita 2021, Theorem 2.9): IsTCP2 A B C implies IsEntanglementBreaking (docChoi A B C)."
+      informal: "C26: Part 3 (TCP_d^2 envelope equivalence): Forward TCP_d^2-to-separability implication (re-proving the sufficiency direction of Singh-Nechita 2021, Theorem 2.9, on the factor-width-two subcone; the reverse implication with TCP_d^2 fails by C41-C42): IsTCP2 A B C implies IsEntanglementBreaking (docChoi A B C)."
     - name: "doc_compose_tcp2_iff_envelope_psd"
-      informal: "C27: Part 4 (Composed PPT DOC criteria): Exact envelope-PSD characterization of TCP_d^2 membership and entanglement-breaking composition for PPT DOC channels."
+      informal: "C27: Part 4 (Composed PPT DOC criteria): For compositions of two PPT DOC channels, pairwise norm bounds plus envelope PSD characterize TCP_d^2 membership (equivalence) and are sufficient for entanglement-breaking composition (one-way implication; non-necessary for entanglement breaking by C41-C42)."
     - name: "doc_compose_l1_coherence_eb"
       informal: "C28: Part 4 (Composed PPT DOC criteria): Closed-form l1-coherence row-sum test S_i S_k <= Re(G_{ii}) Re(G_{kk}) implying TCP_d^2 membership and entanglement-breaking composition."
     - name: "nechita_park_implies_envelope_psd"
@@ -242,7 +353,7 @@ alignment:
     - name: "isEntanglementBreaking_add"
       informal: "C30: Part 5 (Hybrid core-plus-envelope): Closure of IsEntanglementBreaking under matrix addition."
     - name: "doc_core_plus_envelope_eb"
-      informal: "C31: Part 5 (Hybrid core-plus-envelope): Hybrid Core-Plus-Envelope Separability Theorem."
+      informal: "C31: Part 5 (Hybrid core-plus-envelope): Combination rule certifying IsEntanglementBreaking (docChoi G H K) for G = G0 + G1, H = H0 + H1, K = K0 + K1 when an already certified entanglement-breaking DOC core docChoi G0 H0 K0 is added to a residual (G1, H1, K1) satisfying HasCommonDiag G1 H1 K1, entrywise nonnegative real 0 <= G1 i j, H1.IsHermitian, K1.IsHermitian, off-diagonal pairwise norm bounds max(||H1_{ik}||^2, ||K1_{ik}||^2) <= Re(G1_{ik}) Re(G1_{ki}), and (envelopeMatrix G1 H1 K1).PosSemidef."
     - name: "horn_diananda_identity"
       informal: "C32: Part 6 (d = 5 Horn witness): Diananda's (1962) polynomial sum-of-squares identity for the 5x5 Horn copositive form."
     - name: "horn_copositive"

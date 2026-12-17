@@ -6,7 +6,7 @@
     }
   ],
   "title": "Envelope Comparison Matrices and PPT-Squared Separability Criteria for Diagonal-Orthogonal Covariant Quantum Channels",
-  "description": "Lean 4 + Mathlib formalization (doc-quantum-channels-envelope-ppt-squared; 42 compared theorems covering all 42 of 42 claims — all 29 of 29 main results, including all 13 of 13 abstract-level claims, plus 13 supporting lemmas — 69 audited public declarations, zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (doc-quantum-channels-envelope-ppt-squared; 42 compared theorems covering all 42 of 42 claims — all 29 of 29 main results, including all 13 of 13 abstract-level claims, plus 13 supporting lemmas — with 69 explicit core-library axiom queries in Verify.lean covering 27 definitions and 42 core theorems, plus 88 additional public Sanity.lean theorems with a separate verification record in receipt.json; Solution.lean and the proved library are pure-kernel with zero sorry, zero native_decide, and standard axioms {propext, Classical.choice, Quot.sound} only, whereas Challenge.lean holds the 42 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -89,6 +89,46 @@
     },
     {
       "identifier": "https://doi.org/10.5281/zenodo.23715651",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0375-9601(96)00706-2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1710.08475",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1063/1.5024385",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1103/PhysRevA.99.012337",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s11005-024-01864-2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2501.03959",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.13551",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24610879",
       "relation": "references",
       "resource_type": "publication-preprint"
     }

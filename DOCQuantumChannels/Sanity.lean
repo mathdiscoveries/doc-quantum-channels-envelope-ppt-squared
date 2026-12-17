@@ -17,12 +17,12 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Sanity Tests and Non-Vacuity Witnesses (`DOCQuantumChannels.Sanity`)
+# Sanity Tests and Hypothesis-Satisfiability Witnesses (`DOCQuantumChannels.Sanity`)
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
 Exercises all `27` public definitions of `Challenge.lean` (`Defs.lean`) with both affirmative
-and negative kernel-checked theorems, and supplies exact kernel-bound non-vacuity witnesses
+and negative kernel-checked theorems, and supplies exact kernel-bound hypothesis-satisfiability witnesses
 (`∃ ..., True`) for all `34` binder-bearing compared theorems (`8` compared theorems on `C_Horn5`
 and `C_4` are `0`-binder closed statements).
 -/
@@ -380,7 +380,7 @@ private lemma docChoi_one_fin2_isPPTChannel :
   · intro i k hik
     fin_cases i <;> fin_cases k <;> simp at hik ⊢
 
-/-! ## 3. Exact Kernel-Bound Non-Vacuity Witnesses (34 / 34 Binder-Bearing Theorems) -/
+/-! ## 3. Exact Kernel-Bound Hypothesis-Satisfiability Witnesses (34 / 34 Binder-Bearing Theorems) -/
 
 set_option linter.unusedVariables false
 

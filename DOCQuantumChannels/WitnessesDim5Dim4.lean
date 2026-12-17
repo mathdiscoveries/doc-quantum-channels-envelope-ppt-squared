@@ -35,8 +35,9 @@ Establishes:
   Explicit rational `d = 4` bistochastic DOC channel `C_4 : ChoiMatrix 4` that is PPT
   bound-entangled (proved via 3-cycle Cauchy-Schwarz equality rigidity), escapes `TCP_4^2`
   upon squaring (`e^T M_env e = -1/3 < 0`), defeats both Márquez González (2026) and
-  Nechita-Park (2025), yet satisfies `IsEntanglementBreaking (choiCompose C_4 C_4)` via
-  Theorem 5 with an explicit 24-term rational rank-one product PSD decomposition.
+  Nechita-Park (2025), yet satisfies `IsEntanglementBreaking (choiCompose C_4 C_4)`, proved
+  directly from an explicit 24-term rational rank-one product PSD certificate with the same
+  core-plus-residual structure (8 sign-twirled core terms plus 16 computational-basis residual terms).
 -/
 
 @[expose] public section
@@ -972,8 +973,9 @@ theorem c4_sq_not_tcp2_and_fails_prior :
   · rw [ha00, ha11, ha01, ha10, hh01]; norm_num
 
 /-- Theorem 7(4): Despite escaping `TCP_4^2`, `choiCompose C_4 C_4` is entanglement-breaking and
-admits an explicit 24-term rational rank-one product PSD decomposition over `ℚ` (8 sign-twirled
-all-ones core terms + 16 computational-basis residual terms, instantiating Theorem 5). -/
+admits an explicit 24-term rational rank-one product PSD decomposition over `ℚ`, proved directly
+from that 24-term certificate with the same core-plus-residual structure (8 sign-twirled
+all-ones core terms + 16 computational-basis residual terms). -/
 theorem c4_sq_eb_24_terms :
     IsEntanglementBreaking (choiCompose C_4 C_4) ∧
     ∃ (w : Fin 24 → ℚ) (u v : Fin 24 → Fin 4 → ℚ),
