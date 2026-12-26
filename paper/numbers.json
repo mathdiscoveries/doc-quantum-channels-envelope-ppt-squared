@@ -1,0 +1,1168 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "d5_box1_snippet",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_a5_pivots_positive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_a5_exact_pivots",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_pt_self_dual",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_horn_witness_eq_minus_5_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_compose_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_row_l1_36_121",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_g5_diag_43_121",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_g5_01_30_121",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_g5_02_9_121",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_h5_01_18_121",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_mg_fails",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_np_fails",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_35_slot_exact_recon",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d5_schur_sdd_rank5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d4_pt_self_dual",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d4_bistochastic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d4_compose_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d4_menv_quad_minus_one_third",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d4_mg_33_fails",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d4_mg_03_fails",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d4_np_fails",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d4_24_slot_exact_recon",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d4_b4_psd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d4_schur_rank2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mg_cex_bistochastic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mg_cex_ppt_pair",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mg_cex_passes_mg_escapes_env",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bench_aggregate_counts_ordered",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "bench_per_dim",
+      "note": "input_param: Pairs sampled per dimension d=4..8",
+      "raw": "300"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "bench_d4_env": {
+      "auxiliary": false,
+      "key": "bench_d4_env",
+      "note": "Theorem 4(1) M_env pass count at d=4",
+      "ratio": null,
+      "raw": "298",
+      "tex": "298",
+      "word": "two hundred ninety-eight"
+    },
+    "bench_d4_hyb": {
+      "auxiliary": false,
+      "key": "bench_d4_hyb",
+      "note": "Theorem 5 hybrid pass count at d=4",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_d4_l1": {
+      "auxiliary": false,
+      "key": "bench_d4_l1",
+      "note": "Theorem 4(2) l1 pass count at d=4",
+      "ratio": null,
+      "raw": "294",
+      "tex": "294",
+      "word": "two hundred ninety-four"
+    },
+    "bench_d4_mg": {
+      "auxiliary": false,
+      "key": "bench_d4_mg",
+      "note": "MG Theorem 1 pass count at d=4",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "bench_d4_np": {
+      "auxiliary": false,
+      "key": "bench_d4_np",
+      "note": "Nechita-Park Prop 6.2 pass count at d=4",
+      "ratio": null,
+      "raw": "209",
+      "tex": "209",
+      "word": "two hundred nine"
+    },
+    "bench_d5_env": {
+      "auxiliary": false,
+      "key": "bench_d5_env",
+      "note": "Theorem 4(1) M_env pass count at d=5",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_d5_hyb": {
+      "auxiliary": false,
+      "key": "bench_d5_hyb",
+      "note": "Theorem 5 hybrid pass count at d=5",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_d5_l1": {
+      "auxiliary": false,
+      "key": "bench_d5_l1",
+      "note": "Theorem 4(2) l1 pass count at d=5",
+      "ratio": null,
+      "raw": "292",
+      "tex": "292",
+      "word": "two hundred ninety-two"
+    },
+    "bench_d5_mg": {
+      "auxiliary": false,
+      "key": "bench_d5_mg",
+      "note": "MG Theorem 1 pass count at d=5",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "bench_d5_np": {
+      "auxiliary": false,
+      "key": "bench_d5_np",
+      "note": "Nechita-Park Prop 6.2 pass count at d=5",
+      "ratio": null,
+      "raw": "142",
+      "tex": "142",
+      "word": "one hundred forty-two"
+    },
+    "bench_d6_env": {
+      "auxiliary": false,
+      "key": "bench_d6_env",
+      "note": "Theorem 4(1) M_env pass count at d=6",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_d6_hyb": {
+      "auxiliary": false,
+      "key": "bench_d6_hyb",
+      "note": "Theorem 5 hybrid pass count at d=6",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_d6_l1": {
+      "auxiliary": false,
+      "key": "bench_d6_l1",
+      "note": "Theorem 4(2) l1 pass count at d=6",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_d6_mg": {
+      "auxiliary": false,
+      "key": "bench_d6_mg",
+      "note": "MG Theorem 1 pass count at d=6",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "bench_d6_np": {
+      "auxiliary": false,
+      "key": "bench_d6_np",
+      "note": "Nechita-Park Prop 6.2 pass count at d=6",
+      "ratio": null,
+      "raw": "184",
+      "tex": "184",
+      "word": "one hundred eighty-four"
+    },
+    "bench_d7_env": {
+      "auxiliary": false,
+      "key": "bench_d7_env",
+      "note": "Theorem 4(1) M_env pass count at d=7",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_d7_hyb": {
+      "auxiliary": false,
+      "key": "bench_d7_hyb",
+      "note": "Theorem 5 hybrid pass count at d=7",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_d7_l1": {
+      "auxiliary": false,
+      "key": "bench_d7_l1",
+      "note": "Theorem 4(2) l1 pass count at d=7",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_d7_mg": {
+      "auxiliary": false,
+      "key": "bench_d7_mg",
+      "note": "MG Theorem 1 pass count at d=7",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "bench_d7_np": {
+      "auxiliary": false,
+      "key": "bench_d7_np",
+      "note": "Nechita-Park Prop 6.2 pass count at d=7",
+      "ratio": null,
+      "raw": "104",
+      "tex": "104",
+      "word": "one hundred four"
+    },
+    "bench_d8_env": {
+      "auxiliary": false,
+      "key": "bench_d8_env",
+      "note": "Theorem 4(1) M_env pass count at d=8",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_d8_hyb": {
+      "auxiliary": false,
+      "key": "bench_d8_hyb",
+      "note": "Theorem 5 hybrid pass count at d=8",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_d8_l1": {
+      "auxiliary": false,
+      "key": "bench_d8_l1",
+      "note": "Theorem 4(2) l1 pass count at d=8",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_d8_mg": {
+      "auxiliary": false,
+      "key": "bench_d8_mg",
+      "note": "MG Theorem 1 pass count at d=8",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "bench_d8_np": {
+      "auxiliary": false,
+      "key": "bench_d8_np",
+      "note": "Nechita-Park Prop 6.2 pass count at d=8",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "bench_env": {
+      "auxiliary": false,
+      "key": "bench_env",
+      "note": "Total Theorem 4(1) M_env passes across 1500 pairs",
+      "ratio": null,
+      "raw": "1498",
+      "tex": "1498",
+      "word": "one thousand four hundred ninety-eight"
+    },
+    "bench_env_pct": {
+      "auxiliary": false,
+      "key": "bench_env_pct",
+      "note": "M_env detection rate %",
+      "ratio": null,
+      "raw": "99.9",
+      "tex": "99.9",
+      "word": null
+    },
+    "bench_hyb": {
+      "auxiliary": false,
+      "key": "bench_hyb",
+      "note": "Total Theorem 5 hybrid passes across 1500 pairs",
+      "ratio": null,
+      "raw": "1500",
+      "tex": "1500",
+      "word": "one thousand five hundred"
+    },
+    "bench_hyb_pct": {
+      "auxiliary": false,
+      "key": "bench_hyb_pct",
+      "note": "Hybrid Thm 5 detection rate %",
+      "ratio": null,
+      "raw": "100.0",
+      "tex": "100.0",
+      "word": null
+    },
+    "bench_l1": {
+      "auxiliary": false,
+      "key": "bench_l1",
+      "note": "Total Theorem 4(2) l1 passes across 1500 pairs",
+      "ratio": null,
+      "raw": "1486",
+      "tex": "1486",
+      "word": "one thousand four hundred eighty-six"
+    },
+    "bench_l1_pct": {
+      "auxiliary": false,
+      "key": "bench_l1_pct",
+      "note": "l1 detection rate %",
+      "ratio": null,
+      "raw": "99.1",
+      "tex": "99.1",
+      "word": null
+    },
+    "bench_mg": {
+      "auxiliary": false,
+      "key": "bench_mg",
+      "note": "Total MG Theorem 1 passes across 1500 pairs",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "bench_np": {
+      "auxiliary": false,
+      "key": "bench_np",
+      "note": "Total Nechita-Park Prop 6.2 passes across 1500 pairs",
+      "ratio": null,
+      "raw": "703",
+      "tex": "703",
+      "word": "seven hundred three"
+    },
+    "bench_np_pct": {
+      "auxiliary": false,
+      "key": "bench_np_pct",
+      "note": "NP detection rate %",
+      "ratio": null,
+      "raw": "46.9",
+      "tex": "46.9",
+      "word": null
+    },
+    "bench_per_dim": {
+      "auxiliary": false,
+      "key": "bench_per_dim",
+      "note": "input_param: Pairs sampled per dimension d=4..8",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "bench_total": {
+      "auxiliary": false,
+      "key": "bench_total",
+      "note": "Total saturated-PPT DOC pairs tested across d=4..8",
+      "ratio": null,
+      "raw": "1500",
+      "tex": "1500",
+      "word": "one thousand five hundred"
+    },
+    "d4_a4_den": {
+      "auxiliary": false,
+      "key": "d4_a4_den",
+      "note": "Common denominator of A_4 and B_4",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "d4_a4_diag33": {
+      "auxiliary": false,
+      "key": "d4_a4_diag33",
+      "note": "Numerator of A_4(3,3)=B_4(3,3)=3/9",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "d4_a4_off_hi": {
+      "auxiliary": false,
+      "key": "d4_a4_off_hi",
+      "note": "Numerator of 3-cycle A_4 forward edge 4/9",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "d4_a4_off_lo": {
+      "auxiliary": false,
+      "key": "d4_a4_off_lo",
+      "note": "Numerator of 3-cycle A_4 reverse edge 1/9",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "d4_a4_off_mid": {
+      "auxiliary": false,
+      "key": "d4_a4_off_mid",
+      "note": "Numerator of B_4 uniform off-diagonal 2/9",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "d4_b4_max_eig": {
+      "auxiliary": false,
+      "key": "d4_b4_max_eig",
+      "note": "Largest eigenvalue of B_4",
+      "ratio": null,
+      "raw": "0.9194",
+      "tex": "0.9194",
+      "word": null
+    },
+    "d4_b4_min_pos_eig": {
+      "auxiliary": false,
+      "key": "d4_b4_min_pos_eig",
+      "note": "Smallest nonzero eigenvalue of B_4",
+      "ratio": null,
+      "raw": "0.0806",
+      "tex": "0.0806",
+      "word": null
+    },
+    "d4_core_slots": {
+      "auxiliary": false,
+      "key": "d4_core_slots",
+      "note": "Sign-twirled all-ones core slots for C_4^2",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "d4_den": {
+      "auxiliary": false,
+      "key": "d4_den",
+      "note": "Common denominator of G_4 and H_4",
+      "ratio": null,
+      "raw": "81",
+      "tex": "81",
+      "word": "eighty-one"
+    },
+    "d4_dim": {
+      "auxiliary": false,
+      "key": "d4_dim",
+      "note": "Dimension of witness C_4",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "d4_g_20_num": {
+      "auxiliary": false,
+      "key": "d4_g_20_num",
+      "note": "Entry of 81 G_4 at (0,3)",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "d4_g_21_num": {
+      "auxiliary": false,
+      "key": "d4_g_21_num",
+      "note": "Entry of 81 G_4 at (0,1)",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "d4_g_24_num": {
+      "auxiliary": false,
+      "key": "d4_g_24_num",
+      "note": "Entry of 81 G_4 at (0,2)",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "d4_g_33_81_num": {
+      "auxiliary": false,
+      "key": "d4_g_33_81_num",
+      "note": "Entry of 81 G_4 at (3,3)",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "d4_g_33_den": {
+      "auxiliary": false,
+      "key": "d4_g_33_den",
+      "note": "Denominator of (G_4)_{33}",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "d4_g_33_num": {
+      "auxiliary": false,
+      "key": "d4_g_33_num",
+      "note": "Numerator of (G_4)_{33}",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "d4_g_diag_00_num": {
+      "auxiliary": false,
+      "key": "d4_g_diag_00_num",
+      "note": "Entry of 81 G_4 at (0,0)",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "d4_h_off_81_num": {
+      "auxiliary": false,
+      "key": "d4_h_off_81_num",
+      "note": "Off-diagonal entry of 81 H_4",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "d4_menv_min_eig": {
+      "auxiliary": false,
+      "key": "d4_menv_min_eig",
+      "note": "Minimum eigenvalue of M_env(C_4^2)",
+      "ratio": null,
+      "raw": "-0.085",
+      "tex": "-0.0850",
+      "word": null
+    },
+    "d4_mg_03_rhs_81_num": {
+      "auxiliary": false,
+      "key": "d4_mg_03_rhs_81_num",
+      "note": "Numerator over 81 of 4 (A_4)_{00}(A_4)_{33}",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "d4_mg_33_rhs_den": {
+      "auxiliary": false,
+      "key": "d4_mg_33_rhs_den",
+      "note": "Denominator of 4 (A_4)_{33}^2",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "d4_mg_33_rhs_num": {
+      "auxiliary": false,
+      "key": "d4_mg_33_rhs_num",
+      "note": "Numerator of 4 (A_4)_{33}^2",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "d4_np_base_den": {
+      "auxiliary": false,
+      "key": "d4_np_base_den",
+      "note": "Denominator of d=4 NP split W_01 = 16/243",
+      "ratio": null,
+      "raw": "243",
+      "tex": "243",
+      "word": "two hundred forty-three"
+    },
+    "d4_np_base_num": {
+      "auxiliary": false,
+      "key": "d4_np_base_num",
+      "note": "Numerator of d=4 NP split W_01 = 16/243",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "d4_np_lhs_den": {
+      "auxiliary": false,
+      "key": "d4_np_lhs_den",
+      "note": "Denominator of d=4 Nechita-Park LHS",
+      "ratio": null,
+      "raw": "59049",
+      "tex": "59{,}049",
+      "word": "fifty-nine thousand forty-nine"
+    },
+    "d4_np_lhs_num": {
+      "auxiliary": false,
+      "key": "d4_np_lhs_num",
+      "note": "Numerator of d=4 Nechita-Park LHS",
+      "ratio": null,
+      "raw": "256",
+      "tex": "256",
+      "word": "two hundred fifty-six"
+    },
+    "d4_np_rhs_den": {
+      "auxiliary": false,
+      "key": "d4_np_rhs_den",
+      "note": "Denominator of d=4 Nechita-Park RHS",
+      "ratio": null,
+      "raw": "6561",
+      "tex": "6561",
+      "word": "six thousand five hundred sixty-one"
+    },
+    "d4_np_rhs_num": {
+      "auxiliary": false,
+      "key": "d4_np_rhs_num",
+      "note": "Numerator of d=4 Nechita-Park RHS",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "d4_off_pairs": {
+      "auxiliary": false,
+      "key": "d4_off_pairs",
+      "note": "Count of off-diagonal pairs in d=4",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "d4_quad_81_num": {
+      "auxiliary": false,
+      "key": "d4_quad_81_num",
+      "note": "Magnitude over 81 of e^T M_env(C_4^2) e",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "d4_quad_neg_den": {
+      "auxiliary": false,
+      "key": "d4_quad_neg_den",
+      "note": "Denominator of e^T M_env(C_4^2) e = -1/3",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "d4_res_slots": {
+      "auxiliary": false,
+      "key": "d4_res_slots",
+      "note": "Classical diagonal residual slots for C_4^2",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "d4_rigid_lhs_num": {
+      "auxiliary": false,
+      "key": "d4_rigid_lhs_num",
+      "note": "Numerator over 9 of rigidity lower bound 6/9",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "d4_rigid_rhs_num": {
+      "auxiliary": false,
+      "key": "d4_rigid_rhs_num",
+      "note": "Numerator over 9 of rigidity upper bound 3/9",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "d4_slots": {
+      "auxiliary": false,
+      "key": "d4_slots",
+      "note": "Rank-one product decomposition slot count for C_4^2",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "d5_a5_diag_sq_num": {
+      "auxiliary": false,
+      "key": "d5_a5_diag_sq_num",
+      "note": "Numerator of (5^2) in (A_5)_{0,0}^2",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "d5_a5_min_eig": {
+      "auxiliary": false,
+      "key": "d5_a5_min_eig",
+      "note": "Minimum eigenvalue of A_5",
+      "ratio": null,
+      "raw": "0.0133",
+      "tex": "0.0133",
+      "word": null
+    },
+    "d5_a5_off_num": {
+      "auxiliary": false,
+      "key": "d5_a5_off_num",
+      "note": "Numerator of off-diagonal (A_5)_{0,1}",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "d5_a5_twice_off_num": {
+      "auxiliary": false,
+      "key": "d5_a5_twice_off_num",
+      "note": "Numerator of 2 (A_5)_{0,1}",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "d5_den": {
+      "auxiliary": false,
+      "key": "d5_den",
+      "note": "Common denominator of G_5 and H_5",
+      "ratio": null,
+      "raw": "121",
+      "tex": "121",
+      "word": "one hundred twenty-one"
+    },
+    "d5_dim": {
+      "auxiliary": false,
+      "key": "d5_dim",
+      "note": "Dimension of Horn DOC witness C_{Horn,5}",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "d5_env_ratio": {
+      "auxiliary": false,
+      "key": "d5_env_ratio",
+      "note": "Ratio (G_5)_{ii}/S_i on C_{Horn,5}^2",
+      "ratio": null,
+      "raw": "1.194",
+      "tex": "1.194",
+      "word": null
+    },
+    "d5_g_adj_num": {
+      "auxiliary": false,
+      "key": "d5_g_adj_num",
+      "note": "Numerator of (G_5)_{i,i+1}",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "d5_g_diag_num": {
+      "auxiliary": false,
+      "key": "d5_g_diag_num",
+      "note": "Numerator of (G_5)_{ii}",
+      "ratio": null,
+      "raw": "43",
+      "tex": "43",
+      "word": "forty-three"
+    },
+    "d5_g_nonadj_num": {
+      "auxiliary": false,
+      "key": "d5_g_nonadj_num",
+      "note": "Numerator of (G_5)_{i,i+2}",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "d5_h_adj_num": {
+      "auxiliary": false,
+      "key": "d5_h_adj_num",
+      "note": "Numerator of (H_5)_{i,i+1}",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "d5_menv_min_eig": {
+      "auxiliary": false,
+      "key": "d5_menv_min_eig",
+      "note": "Minimum eigenvalue of M_env(C_{Horn,5}^2)",
+      "ratio": null,
+      "raw": "0.0579",
+      "tex": "0.0579",
+      "word": null
+    },
+    "d5_mg_rhs_num": {
+      "auxiliary": false,
+      "key": "d5_mg_rhs_num",
+      "note": "Numerator of Marquez Gonzalez threshold",
+      "ratio": null,
+      "raw": "100",
+      "tex": "100",
+      "word": "one hundred"
+    },
+    "d5_np_lhs_den": {
+      "auxiliary": false,
+      "key": "d5_np_lhs_den",
+      "note": "Denominator of Nechita-Park LHS",
+      "ratio": null,
+      "raw": "234256",
+      "tex": "234{,}256",
+      "word": "two hundred thirty-four thousand two hundred fifty-six"
+    },
+    "d5_np_lhs_num": {
+      "auxiliary": false,
+      "key": "d5_np_lhs_num",
+      "note": "Numerator of Nechita-Park LHS",
+      "ratio": null,
+      "raw": "3721",
+      "tex": "3721",
+      "word": "three thousand seven hundred twenty-one"
+    },
+    "d5_np_ratio": {
+      "auxiliary": false,
+      "key": "d5_np_ratio",
+      "note": "NP threshold ratio on C_{Horn,5}^2",
+      "ratio": null,
+      "raw": "0.72",
+      "tex": "0.72",
+      "word": null
+    },
+    "d5_np_rhs_den": {
+      "auxiliary": false,
+      "key": "d5_np_rhs_den",
+      "note": "Denominator of Nechita-Park RHS",
+      "ratio": null,
+      "raw": "14641",
+      "tex": "14{,}641",
+      "word": "fourteen thousand six hundred forty-one"
+    },
+    "d5_np_rhs_num": {
+      "auxiliary": false,
+      "key": "d5_np_rhs_num",
+      "note": "Numerator of Nechita-Park RHS",
+      "ratio": null,
+      "raw": "324",
+      "tex": "324",
+      "word": "three hundred twenty-four"
+    },
+    "d5_piv1_den": {
+      "auxiliary": false,
+      "key": "d5_piv1_den",
+      "note": "Denominator of A_5 LDL^T pivot 1",
+      "ratio": null,
+      "raw": "55",
+      "tex": "55",
+      "word": "fifty-five"
+    },
+    "d5_piv1_num": {
+      "auxiliary": false,
+      "key": "d5_piv1_num",
+      "note": "Numerator of A_5 LDL^T pivot 1",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "d5_piv2_den": {
+      "auxiliary": false,
+      "key": "d5_piv2_den",
+      "note": "Denominator of A_5 LDL^T pivot 2",
+      "ratio": null,
+      "raw": "176",
+      "tex": "176",
+      "word": "one hundred seventy-six"
+    },
+    "d5_piv2_num": {
+      "auxiliary": false,
+      "key": "d5_piv2_num",
+      "note": "Numerator of A_5 LDL^T pivot 2",
+      "ratio": null,
+      "raw": "35",
+      "tex": "35",
+      "word": "thirty-five"
+    },
+    "d5_piv3_den": {
+      "auxiliary": false,
+      "key": "d5_piv3_den",
+      "note": "Denominator of A_5 LDL^T pivot 3",
+      "ratio": null,
+      "raw": "385",
+      "tex": "385",
+      "word": "three hundred eighty-five"
+    },
+    "d5_piv3_num": {
+      "auxiliary": false,
+      "key": "d5_piv3_num",
+      "note": "Numerator of A_5 LDL^T pivot 3",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "d5_piv4_den": {
+      "auxiliary": false,
+      "key": "d5_piv4_den",
+      "note": "Denominator of A_5 LDL^T pivot 4",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "d5_piv4_num": {
+      "auxiliary": false,
+      "key": "d5_piv4_num",
+      "note": "Numerator of A_5 LDL^T pivot 4",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "d5_res_adj_num": {
+      "auxiliary": false,
+      "key": "d5_res_adj_num",
+      "note": "Residual slot numerator at adjacent (0,1)",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "d5_res_diag_num": {
+      "auxiliary": false,
+      "key": "d5_res_diag_num",
+      "note": "Residual slot numerator at diagonal (0,0)",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "d5_res_nonadj_num": {
+      "auxiliary": false,
+      "key": "d5_res_nonadj_num",
+      "note": "Residual slot numerator at distance-2 (0,2)",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "d5_row_l1_num": {
+      "auxiliary": false,
+      "key": "d5_row_l1_num",
+      "note": "Numerator of S_i",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "horn_class_slots": {
+      "auxiliary": false,
+      "key": "horn_class_slots",
+      "note": "Classical diagonal residual slots for C_{Horn,5}^2",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "horn_slots": {
+      "auxiliary": false,
+      "key": "horn_slots",
+      "note": "Rank-one product decomposition slot count for C_{Horn,5}^2",
+      "ratio": null,
+      "raw": "35",
+      "tex": "35",
+      "word": "thirty-five"
+    },
+    "horn_twirl_slots": {
+      "auxiliary": false,
+      "key": "horn_twirl_slots",
+      "note": "Edge-twirled rank-one product slots for C_{Horn,5}^2",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "horn_wit_abs_den": {
+      "auxiliary": false,
+      "key": "horn_wit_abs_den",
+      "note": "Denominator of |W_Horn(C_{Horn,5})|",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "horn_wit_abs_num": {
+      "auxiliary": false,
+      "key": "horn_wit_abs_num",
+      "note": "Numerator of |W_Horn(C_{Horn,5})|",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "mg_cex_den": {
+      "auxiliary": false,
+      "key": "mg_cex_den",
+      "note": "Common denominator 361 for MG Sec. V a=2",
+      "ratio": null,
+      "raw": "361",
+      "tex": "361",
+      "word": "three hundred sixty-one"
+    },
+    "mg_cex_min_num": {
+      "auxiliary": false,
+      "key": "mg_cex_min_num",
+      "note": "Minimum numerator over 361 of G for MG Sec. V a=2",
+      "ratio": null,
+      "raw": "73",
+      "tex": "73",
+      "word": "seventy-three"
+    },
+    "mg_cex_quad_num": {
+      "auxiliary": false,
+      "key": "mg_cex_quad_num",
+      "note": "Magnitude over 361 of e^T M_env e for MG Sec. V a=2",
+      "ratio": null,
+      "raw": "74",
+      "tex": "74",
+      "word": "seventy-four"
+    },
+    "mg_cex_scale_den": {
+      "auxiliary": false,
+      "key": "mg_cex_scale_den",
+      "note": "Denominator of normalized scale 1/s_2 = 4/19 of MG Sec. V a=2",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "mg_cex_scale_num": {
+      "auxiliary": false,
+      "key": "mg_cex_scale_num",
+      "note": "Numerator of normalized scale 1/s_2 = 4/19 of MG Sec. V a=2",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "mg_cex_thresh_num": {
+      "auxiliary": false,
+      "key": "mg_cex_thresh_num",
+      "note": "MG Thm. 1 threshold numerator over 361 computed from 4*A_{00}^2",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    }
+  }
+}
