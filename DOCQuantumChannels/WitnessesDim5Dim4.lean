@@ -49,7 +49,8 @@ open scoped BigOperators ComplexOrder MatrixOrder
 
 /-! ## Section 1: Theorem 6 — Explicit Rational `d = 5` Horn Witness `C_Horn5` -/
 
-/-- Diananda's exact polynomial sum-of-squares identity for the `5 × 5` Horn copositive form. -/
+/-- Diananda's polynomial identity for the `5 × 5` Horn form expresses the form times
+the sum of the variables as weighted squares plus cubic products. -/
 theorem horn_diananda_identity (x0 x1 x2 x3 x4 : ℝ) :
     (x0 + x1 + x2 + x3 + x4) *
       ((x0 ^ 2 - 2 * x0 * x1 + 2 * x0 * x2) +
@@ -93,7 +94,7 @@ theorem horn_copositive {x0 x1 x2 x3 x4 : ℝ}
       positivity
     exact nonneg_of_mul_nonneg_right hprod hpos
 
-/-- Rational unit-lower-triangular Cholesky factor `L` of `11 A_5 = circ(5, 3, 0, 0, 3)`. -/
+/-- Rational unit lower triangular factor `L` in `A_5 = L * Matrix.diagonal hornD5 * Lᴴ`. -/
 private noncomputable def hornL5 : Matrix (Fin 5) (Fin 5) ℂ :=
   Matrix.of fun i j =>
     match i.val, j.val with
@@ -139,7 +140,7 @@ private lemma A5_posSemidef : A_5.PosSemidef := by
       dsimp only [A_5, hornL5, hornD5, Matrix.of_apply] <;> norm_num
   rwa [h_eq]
 
-/-- Theorem 6(1): `C_Horn5` is a bistochastic, partial-transpose self-dual PPT DOC channel. -/
+/-- Theorem 6(1): `C_Horn5` is a bistochastic PPT DOC channel fixed by output partial transpose. -/
 theorem cHorn5_isPPTChannel :
     IsPPTChannel C_Horn5 ∧
     partialTranspose C_Horn5 = C_Horn5 ∧
@@ -238,7 +239,8 @@ private lemma hornWitness_rankOne_nonneg (u v : Fin 5 → ℂ) :
   have hcop := horn_copositive (hx 0) (hx 1) (hx 2) (hx 3) (hx 4)
   linarith
 
-/-- Theorem 6(2a): `hornWitnessFunctional` is nonnegative on every entanglement-breaking map on `M_5(ℂ)`. -/
+/-- Theorem 6(2a) proves that the real part of `hornWitnessFunctional` is nonnegative
+on every entanglement-breaking Choi matrix in dimension five. -/
 theorem hornWitnessFunctional_nonneg_of_eb {C : ChoiMatrix 5} (h : IsEntanglementBreaking C) :
     0 ≤ (hornWitnessFunctional C).re := by
   rcases h with ⟨r, P, Q, hPQ, hC⟩
@@ -625,7 +627,7 @@ private lemma B4_posSemidef : B_4.PosSemidef := by
         Matrix.of_apply, Pi.star_apply, Complex.real_smul]; norm_num)
   rwa [heq]
 
-/-- Theorem 7(1): `C_4 : ChoiMatrix 4` is a bistochastic, partial-transpose self-dual PPT DOC channel. -/
+/-- Theorem 7(1): `C_4 : ChoiMatrix 4` is a bistochastic PPT DOC channel fixed by output partial transpose. -/
 theorem c4_isPPTChannel :
     IsPPTChannel C_4 ∧
     partialTranspose C_4 = C_4 ∧

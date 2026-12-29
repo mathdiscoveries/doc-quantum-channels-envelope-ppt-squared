@@ -8,17 +8,15 @@ project:
     problem, this pure-kernel Lean 4 + Mathlib formalization proves all 42 of the companion
     paper's 42 claims (all 29 of 29 main results, including all 13 of 13 abstract-level
     claims, plus 13 supporting lemmas) across seven parts with zero external compute
-    certificates: (1) Choi channel, PPT, and two-sided entanglement-breaking composition
-    algebra; (2) exact DOC Choi embedding, partial-transpose duality, composition, and block
-    PPT characterization; (3) constructive Schur-complement scaling on PSD Z-matrices and a
-    four-way equivalence characterizing TCP_d^2 via pairwise norm bounds plus M_env(A, B, C)
-    >= 0, yielding separable Choi decompositions; (4) composed PPT DOC envelope-PSD criterion
-    (re-proving, on pairs of PPT DOC channels, Nechita-Park 2025 Proposition 6.2, stated for
-    CP pairs, and strictly subsuming it there) and l1-coherence test; (5) hybrid
-    core-plus-envelope separability; (6) rational d = 5 Horn witness C_Horn5 violating
-    Marquez Gonzalez (2026) and Nechita-Park (2025) with a 35-slot rational square
-    decomposition; and (7) rational d = 4 witness C_4 escaping TCP_4^2 with a 24-slot
-    rational square decomposition.
+    certificates.
+    For common-diagonal triples with entrywise real nonnegative A and Hermitian B,C,
+    pairwise norm bounds and envelope positive semidefiniteness together characterize
+    TCP_d^2 membership, which implies entanglement breaking. For two PPT DOC channels
+    each given by a common-diagonal triple, assume the composed pairwise bounds.
+    Either the active-edge coherence test or, for d ≥ 2, the Nechita–Park uniform split
+    suffices for membership. Both rational witness squares fail the split but admit
+    rational product decompositions with 35 slots in dimension five and 24 in dimension
+    four. Only the five-dimensional square has a composed triple in TCP_d^2.
     Companion archive: https://mathdiscoveries.org/results/doc-quantum-channels-envelope-ppt-squared
   authors:
     - "Tyler B. Hughes"
@@ -63,7 +61,7 @@ sources:
     type: paper
     location: "Math. Proc. Cambridge Philos. Soc. 58(1) (1962), 17-25"
     relationship: independently-proves
-    note: "Abstract and publisher bibliographic metadata read (full text paywalled). Source of the sum-of-squares identity for the 5x5 Horn form, re-proved from first principles by compared theorem horn_diananda_identity (C32)."
+    note: "Abstract and publisher bibliographic metadata read (full text paywalled). Source of the identity with weighted squares and cubic products for the 5x5 Horn form, re-proved from first principles by compared theorem horn_diananda_identity (C32)."
   - title: "Copositive and completely positive quadratic forms"
     authors:
       - "Marshall Hall Jr."
@@ -101,7 +99,7 @@ sources:
     type: paper
     location: "Quantum 5 (2021), 519 (arXiv:2010.07898v2)"
     relationship: independently-proves
-    note: "Full text consulted (arXiv:2010.07898v2). Lemma 2.12 (positive-semidefinite and partial-transpose characterizations of X(A,B,C)), Lemma 6.14 (DOC quantum-channel characterization), and Lemmas 9.3 and 9.7 (DOC composition law) are re-proved from first principles by compared theorems docChoi_partialTranspose (C15), docChoi_compose (C16), docChoi_isTracePreserving_iff (C17), docChoi_posSemidef_iff (C18), and docChoi_isPPTChannel_iff (C19), while tcp2_implies_docChoi_eb (C26) re-proves only the forward TCP_d^2-to-separability implication of Theorem 2.9 on the factor-width-two subcone (the reverse implication with TCP_d^2 fails, as shown by C41-C42); also introduces the DOC and TCP frameworks used throughout."
+    note: "Full text consulted (arXiv:2010.07898v2). Lemma 2.12 (positive-semidefinite and partial-transpose characterizations of X(A,B,C)), Lemma 6.14 (DOC quantum-channel characterization), and Lemmas 9.3 and 9.7 (DOC composition law) are re-proved from first principles by compared theorems docChoi_partialTranspose (C15), docChoi_compose (C16, common diagonal within each input triple), docChoi_isTracePreserving_iff (C17), docChoi_posSemidef_iff (C18, common-diagonal triple), and docChoi_isPPTChannel_iff (C19, common-diagonal triple), while tcp2_implies_docChoi_eb (C26) re-proves only the forward TCP_d^2-to-separability implication of Theorem 2.9 on the factor-width-two subcone (the reverse implication with TCP_d^2 fails, as shown by C41-C42); also introduces the DOC and TCP frameworks used throughout."
   - title: "The PPT2 conjecture holds for all Choi-type maps"
     authors:
       - "Satvik Singh"
@@ -110,7 +108,7 @@ sources:
     type: paper
     location: "Ann. Henri Poincaré 23 (2022), 3311-3329 (arXiv:2011.03809v2)"
     relationship: independently-proves
-    note: "Full text consulted (arXiv:2011.03809v2). Proposition 3.12 (TCP_d^k implies M_{k-1}(B), M_{k-1}(C) PSD) is re-proved and strengthened for k = 2 by compared theorem tcp2_implies_envelope_psd_and_props (C21); Theorems 3.9-3.10 characterize the factor-width-2 PSD and PCP cones via comparison matrices, while the TCP_d^2 four-way equivalence is established here (C25), alongside Conjecture 5.1 for composed PPT DOC maps."
+    note: "Full text consulted (arXiv:2011.03809v2). Proposition 3.12 (TCP_d^k implies M_{k-1}(B), M_{k-1}(C) PSD) is re-proved and strengthened for k = 2 by compared theorem tcp2_implies_envelope_psd_and_props (C21); Theorems 3.9-3.10 characterize the factor-width-2 PSD and PCP cones via comparison matrices, while the TCP_d^2 four-way equivalence is established here (C25; Gulati, Nechita, and Park, arXiv:2612.34631v1, Theorem 3.10, later proved the envelope criterion C24), alongside Conjecture 5.1 for composed PPT DOC maps."
   - title: "Random covariant quantum channels"
     authors:
       - "Ion Nechita"
@@ -119,7 +117,7 @@ sources:
     type: paper
     location: "Ann. Henri Poincaré 27(3) (2025), 847-907 (arXiv:2403.03667v2)"
     relationship: independently-proves
-    note: "Full text consulted (arXiv:2403.03667v2). Proposition 6.2 (for completely positive DOC pairs satisfying its conditions (19)-(20), the composed triple is TCP) is re-proved from first principles on pairs of PPT DOC channels by compared theorem nechita_park_implies_envelope_psd (C29), which places it inside TCP_d^2 there; the d = 5 Horn square in Part 6 (C37-C38) separates Proposition 6.2 from TCP_d^2 over Q (violating Proposition 6.2 while lying in TCP_5^2), whereas the d = 4 square in Part 7 (C41-C42) lies outside TCP_4^2 and separates both Proposition 6.2 and Marquez Gonzalez (2026, Corollary 2) from entanglement breaking over Q."
+    note: "Full text consulted (arXiv:2403.03667v2). Proposition 6.2 (for completely positive DOC pairs satisfying its conditions (19)-(20), the composed triple is TCP) is re-proved from first principles by compared theorem nechita_park_implies_envelope_psd (C29) for two PPT DOC channels in dimension d >= 2, each given by a common-diagonal triple. Under the composed pairwise norm bounds, C29 shows that the uniform split suffices for TCP_d^2 membership and entanglement breaking. The d = 5 Horn square in Part 6 (C37-C38) separates Proposition 6.2 from TCP_d^2 over Q (violating Proposition 6.2 while lying in TCP_5^2), whereas the d = 4 square in Part 7 (C41-C42) lies outside TCP_4^2 and separates both Proposition 6.2 and Marquez Gonzalez (2026, Corollary 2) from entanglement breaking over Q."
   - title: "Toroidal-Core Certificates for PPT-Squared Diagonal Orthogonal Covariant Channels"
     authors:
       - "Samuel Marquez Gonzalez"
@@ -127,7 +125,7 @@ sources:
     type: paper
     location: "arXiv:2609.32979v1 (2026)"
     relationship: background
-    note: "Full text consulted (arXiv:2609.32979v1). Introduces toroidal-core sufficient conditions for DOC PPT-squared (Theorem 1, Eqs. (39), (42)-(43), and Corollary 2, Eqs. (55)-(56)), separated from entanglement breaking by rational witnesses with exact normalized correlation ranks and kappa = 2 in Parts 6-7 (C34-C42); Part 5 (C31) provides a combination rule adding to any already certified entanglement-breaking DOC core a common-diagonal residual with entrywise nonnegative real classical matrix, Hermitian coherence matrices, off-diagonal pairwise norm bounds, and PSD envelope matrix (without formalizing a derivation from the cited toroidal-core hypotheses to core entanglement breaking)."
+    note: "Full text consulted (arXiv:2609.32979v1). Introduces toroidal-core sufficient conditions for DOC PPT-squared (Theorem 1, Eqs. (39), (42)-(43), and Corollary 2, Eqs. (55)-(56)), separated from entanglement breaking by rational witnesses with every q_i > 0, exact normalized correlation ranks, and kappa = 2 in Parts 6-7 (C34-C42); Part 5 (C31) provides a combination rule adding to any already certified entanglement-breaking DOC core a common-diagonal residual with entrywise nonnegative real classical matrix, Hermitian coherence matrices, off-diagonal pairwise norm bounds, and PSD envelope matrix (without formalizing a derivation from the cited toroidal-core hypotheses to core entanglement breaking)."
   - title: "The composition of any two PPT channels is key breaking"
     authors:
       - "Siddhartha Das"
@@ -257,6 +255,28 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Abstract and bibliographic metadata verified via arXiv. Recorded in the companion prior-work search log (C13); studies cyclic-sign-invariant bipartite states without characterizing TCP_d^2 or DOC PPT^2 channel compositions."
+  - title: "Factor widths and compositions of DOC maps"
+    authors:
+      - "Aabhas Gulati"
+      - "Ion Nechita"
+      - "Sang-Jun Park"
+    id: "https://arxiv.org/abs/2612.34631"
+    type: paper
+    location: "arXiv:2612.34631v1 (2026)"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Later work (21 December 2026). Sections 1, 3.2, 5.1 and 6 read; proofs not checked. C24 (tcp2_iff_envelope_psd) independently proves the criterion in Theorem 3.10. For common-diagonal triples with entrywise real nonnegative A and Hermitian B,C, the pairwise bounds and envelope PSD together characterize TCP_d^2. Proposition 5.1 gives entanglement-breaking squares outside TCP_d^2 for every d >= 3 (compare C41-C42); Corollary 4.6 shows that compositions of three PPT DOC maps are entanglement breaking. The general results of Proposition 5.1 and Corollary 4.6 are outside this formalization."
+  - title: "High Schmidt number in compositions of two PPT channels with diagonal orthogonal covariance"
+    authors:
+      - "Aabhas Gulati"
+      - "Ion Nechita"
+      - "Sang-Jun Park"
+    id: "https://hexagonmath.org/2612.04934v2"
+    type: paper
+    location: "hexagon:2612.04934v2 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Later work (20 December 2026), not formalized in Lean. Abstract, Section 1 and the statement of Theorem A read; proofs not checked. Announces two PPT DOC channels on M_22950 whose composition is not entanglement breaking."
 
 related_formalizations: []
 
@@ -271,14 +291,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) and local specification comparisons. Independent Palomar Comparator verification is pending submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None across all 42 compared claims (all 29 of 29 main results, including all 13 of 13 abstract-level claims, plus 13 supporting lemmas); zero external compute certificates and zero unformalized claims remain (BARRIERS.md)."
@@ -323,13 +343,13 @@ alignment:
     - name: "docChoi_partialTranspose"
       informal: "C15: Part 2 (DOC embedding): Output partial transposition swaps coherence matrices B and C in docChoi A B C."
     - name: "docChoi_compose"
-      informal: "C16: Part 2 (DOC embedding): Exact DOC composition formula choiCompose (docChoi A B C) (docChoi D E F) = docChoi (A * D) (docComposeH A B C D E F) (docComposeK A B C D E F) (re-proving Singh-Nechita 2021, Lemmas 9.3 and 9.7)."
+      informal: "C16: Part 2 (DOC embedding): For HasCommonDiag A B C and HasCommonDiag D E F, the DOC composition formula is choiCompose (docChoi A B C) (docChoi D E F) = docChoi (A * D) (docComposeH A B C D E F) (docComposeK A B C D E F) (re-proving Singh-Nechita 2021, Lemmas 9.3 and 9.7)."
     - name: "docChoi_isTracePreserving_iff"
       informal: "C17: Part 2 (DOC embedding): Trace-preservation characterization for docChoi A B C via unit column sums of A."
     - name: "docChoi_posSemidef_iff"
-      informal: "C18: Part 2 (DOC embedding): Exact positive-semidefiniteness characterization for docChoi A B C (re-proving Singh-Nechita 2021, Lemma 2.12(1))."
+      informal: "C18: Part 2 (DOC embedding): Exact positive-semidefiniteness characterization for docChoi A B C under HasCommonDiag A B C (re-proving Singh-Nechita 2021, Lemma 2.12(1))."
     - name: "docChoi_isPPTChannel_iff"
-      informal: "C19: Part 2 (DOC embedding): Necessary and sufficient characterization of IsPPTChannel (docChoi A B C) (re-proving Singh-Nechita 2021, Lemmas 2.12 and 6.14)."
+      informal: "C19: Part 2 (DOC embedding): Necessary and sufficient characterization of IsPPTChannel (docChoi A B C) under HasCommonDiag A B C (re-proving Singh-Nechita 2021, Lemmas 2.12 and 6.14)."
     - name: "zMatrix_psd_pos_scaling"
       informal: "C20: Part 3 (TCP_d^2 envelope equivalence): Constructive Schur-complement scaling lemma producing u > 0 with M u >= 0 for every real PSD Z-matrix M."
     - name: "tcp2_implies_envelope_psd_and_props"
@@ -345,35 +365,35 @@ alignment:
     - name: "tcp2_implies_docChoi_eb"
       informal: "C26: Part 3 (TCP_d^2 envelope equivalence): Forward TCP_d^2-to-separability implication (re-proving the sufficiency direction of Singh-Nechita 2021, Theorem 2.9, on the factor-width-two subcone; the reverse implication with TCP_d^2 fails by C41-C42): IsTCP2 A B C implies IsEntanglementBreaking (docChoi A B C)."
     - name: "doc_compose_tcp2_iff_envelope_psd"
-      informal: "C27: Part 4 (Composed PPT DOC criteria): For compositions of two PPT DOC channels, pairwise norm bounds plus envelope PSD characterize TCP_d^2 membership (equivalence) and are sufficient for entanglement-breaking composition (one-way implication; non-necessary for entanglement breaking by C41-C42)."
+      informal: "C27: Part 4 (Composed PPT DOC criteria): For compositions of two PPT DOC channels each given by a common-diagonal triple, the composed pairwise norm bounds plus envelope PSD characterize TCP_d^2 membership (equivalence) and are sufficient for entanglement-breaking composition (one-way implication; non-necessary for entanglement breaking by C41-C42)."
     - name: "doc_compose_l1_coherence_eb"
-      informal: "C28: Part 4 (Composed PPT DOC criteria): Closed-form l1-coherence row-sum test S_i S_k <= Re(G_{ii}) Re(G_{kk}) implying TCP_d^2 membership and entanglement-breaking composition."
+      informal: "C28: Part 4 (Composed PPT DOC criteria): For two PPT DOC channels each given by a common-diagonal triple, assume the composed pairwise norm bounds. With S_i the off-diagonal coherence row sum, S_i S_k <= Re(G_{ii}) Re(G_{kk}) for all i != k with max(||H_{ik}||, ||K_{ik}||) > 0 implies TCP_d^2 membership and entanglement-breaking composition."
     - name: "nechita_park_implies_envelope_psd"
-      informal: "C29: Part 4 (Composed PPT DOC criteria): On pairs of PPT DOC channels, the uniform 1/(d-1) split hypothesis of Nechita-Park (2025, Proposition 6.2, stated for CP pairs) implies TCP_d^2 membership and entanglement-breaking composition."
+      informal: "C29: Part 4 (Composed PPT DOC criteria): For d >= 2 and two PPT DOC channels each given by a common-diagonal triple, assume the composed pairwise norm bounds. Then the uniform 1/(d-1) split hypothesis of Nechita-Park (2025, Proposition 6.2, stated for CP pairs) on all off-diagonal pairs implies TCP_d^2 membership and entanglement-breaking composition."
     - name: "isEntanglementBreaking_add"
       informal: "C30: Part 5 (Hybrid core-plus-envelope): Closure of IsEntanglementBreaking under matrix addition."
     - name: "doc_core_plus_envelope_eb"
       informal: "C31: Part 5 (Hybrid core-plus-envelope): Combination rule certifying IsEntanglementBreaking (docChoi G H K) for G = G0 + G1, H = H0 + H1, K = K0 + K1 when an already certified entanglement-breaking DOC core docChoi G0 H0 K0 is added to a residual (G1, H1, K1) satisfying HasCommonDiag G1 H1 K1, entrywise nonnegative real 0 <= G1 i j, H1.IsHermitian, K1.IsHermitian, off-diagonal pairwise norm bounds max(||H1_{ik}||^2, ||K1_{ik}||^2) <= Re(G1_{ik}) Re(G1_{ki}), and (envelopeMatrix G1 H1 K1).PosSemidef."
     - name: "horn_diananda_identity"
-      informal: "C32: Part 6 (d = 5 Horn witness): Diananda's (1962) polynomial sum-of-squares identity for the 5x5 Horn copositive form."
+      informal: "C32: Part 6 (d = 5 Horn witness): Diananda's (1962) polynomial identity with weighted squares and cubic products for the 5x5 Horn copositive form."
     - name: "horn_copositive"
       informal: "C33: Part 6 (d = 5 Horn witness): Copositivity of the 5x5 Horn quadratic form (Hall-Newman 1963) on the nonnegative orthant."
     - name: "cHorn5_isPPTChannel"
-      informal: "C34: Part 6 (d = 5 Horn witness): Explicit rational d = 5 Horn channel C_Horn5 is a bistochastic self-dual PPT DOC channel."
+      informal: "C34: Part 6 (d = 5 Horn witness): Explicit rational d = 5 Horn channel C_Horn5 is a bistochastic PPT DOC channel fixed by output partial transpose."
     - name: "hornWitnessFunctional_nonneg_of_eb"
       informal: "C35: Part 6 (d = 5 Horn witness): Linear Horn witness functional has nonnegative real part on all entanglement-breaking maps on M_5(C)."
     - name: "cHorn5_not_eb"
       informal: "C36: Part 6 (d = 5 Horn witness): hornWitnessFunctional C_Horn5 = -5/11 and C_Horn5 is not entanglement-breaking."
     - name: "cHorn5_sq_fails_gonzalez_and_nechitaPark"
-      informal: "C37: Part 6 (d = 5 Horn witness): Exact normalized correlation ranks (rank R = rank S = 5, kappa = 2) and strict violations of Marquez Gonzalez (2026, Corollary 2) and Nechita-Park (2025, Proposition 6.2) on C_Horn5 o C_Horn5."
+      informal: "C37: Part 6 (d = 5 Horn witness): Every q_i > 0, exact normalized correlation ranks (rank R = rank S = 5, kappa = 2) and strict violations of Marquez Gonzalez (2026, Corollary 2) and Nechita-Park (2025, Proposition 6.2) on C_Horn5 o C_Horn5."
     - name: "cHorn5_sq_eb_35_terms"
       informal: "C38: Part 6 (d = 5 Horn witness): C_Horn5 o C_Horn5 satisfies the l1-coherence test (C28), lies in TCP_5^2, is entanglement-breaking, and admits a 35-slot rational rank-one product PSD decomposition."
     - name: "c4_isPPTChannel"
-      informal: "C39: Part 7 (d = 4 escape witness): Explicit rational d = 4 channel C_4 is a bistochastic self-dual PPT DOC channel."
+      informal: "C39: Part 7 (d = 4 escape witness): Explicit rational d = 4 channel C_4 is a bistochastic PPT DOC channel fixed by output partial transpose."
     - name: "c4_not_eb"
       informal: "C40: Part 7 (d = 4 escape witness): C_4 is not entanglement-breaking via 3-cycle Cauchy-Schwarz equality rigidity."
     - name: "c4_sq_not_tcp2_and_fails_prior"
-      informal: "C41: Part 7 (d = 4 escape witness): Composed DOC triple of C_4 o C_4 escapes TCP_4^2 (e^T M_env e = -1/3), has exact normalized correlation ranks (rank R = rank S = 2, kappa = 2), and violates Marquez Gonzalez (2026, Corollary 2) and Nechita-Park (2025, Proposition 6.2)."
+      informal: "C41: Part 7 (d = 4 escape witness): Composed DOC triple of C_4 o C_4 escapes TCP_4^2 (e^T M_env e = -1/3), has every q_i > 0 and exact normalized correlation ranks (rank R = rank S = 2, kappa = 2), and violates Marquez Gonzalez (2026, Corollary 2) and Nechita-Park (2025, Proposition 6.2)."
     - name: "c4_sq_eb_24_terms"
       informal: "C42: Part 7 (d = 4 escape witness): choiCompose C_4 C_4 is entanglement-breaking and admits a 24-slot rational rank-one product PSD decomposition."
 

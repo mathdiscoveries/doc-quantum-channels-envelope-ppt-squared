@@ -32,11 +32,12 @@ Establishes:
   equivalently positive scaling `u > 0` or weighted allocation `W`), together with constructive
   entanglement-breaking Choi decompositions.
 - **Theorem 4 (`doc_compose_tcp2_iff_envelope_psd`, `doc_compose_l1_coherence_eb`,
-  `nechita_park_implies_envelope_psd`):** For compositions of two PPT DOC channels, positive
-  semidefiniteness of `envelopeMatrix` is equivalent to membership in `TCP_d^2`, together with a
-  closed-form active-edge `ℓ_1`-coherence row-sum test inside `TCP_d^2` and strict subsumption
-  of the uniform `1/(d-1)` split of Nechita-Park (2025, Proposition 6.2) by `M_env ≥ 0` on
-  PPT DOC pairs.
+  `nechita_park_implies_envelope_psd`):** For two PPT DOC channels each given by a
+  common-diagonal triple, the composed pairwise bounds and envelope PSD together
+  characterize `TCP_d^2` membership. Under those bounds, the active-edge `ℓ_1` test
+  or, for `d ≥ 2`, the Nechita–Park uniform split (2025, Proposition 6.2) implies
+  membership and entanglement breaking. The Horn square in `WitnessesDim5Dim4`
+  fails the split (C37) but lies in `TCP_5^2` (C38), so its envelope is PSD by C21.
 - **Theorem 5 (`doc_core_plus_envelope_eb`):** Hybrid Core-Plus-Envelope Separability Theorem.
 -/
 
@@ -840,10 +841,12 @@ theorem tcp2_implies_envelope_psd_and_props {d : ℕ} {A B C : Matrix (Fin d) (F
     nlinarith
   exact ⟨hdiag, hA_nonneg, hB_herm, hC_herm, h_pair, h_env_psd⟩
 
-/-- Reverse constructive synthesis `(4) → (1)`: given a nonnegative diagonal-allocation matrix `W`
-with `W_{ii} = 0`, `∑_{j ≠ i} W_{ij} ≤ (G_{ii}).re`, `W_{ij} W_{ji} ≥ max(‖B_{ij}‖^2, ‖C_{ij}‖^2)`,
-and `(G_{ij}).re (G_{ji}).re ≥ max(‖B_{ij}‖^2, ‖C_{ij}‖^2)`, constructs an explicit `IsTCP2 G B C`
-decomposition AND an explicit `IsEntanglementBreaking (docChoi Gᵀ B C)` decomposition. -/
+/-- Reverse synthesis `(4) → (1)` for a common-diagonal triple `G, B, C` with entrywise
+real nonnegative `G` and Hermitian `B, C`. Let `W` be entrywise nonnegative with zero
+diagonal and row sums bounded by `(G_{ii}).re`. For each `i ≠ j`, assume
+`max(‖B_{ij}‖^2, ‖C_{ij}‖^2)` is bounded by both `W_{ij} W_{ji}` and
+`(G_{ij}).re (G_{ji}).re`. This yields `IsTCP2 G B C` and
+`IsEntanglementBreaking (docChoi Gᵀ B C)`. -/
 private lemma weighted_split_implies_tcp2_and_eb {d : ℕ}
     {G B C : Matrix (Fin d) (Fin d) ℂ} {W : Matrix (Fin d) (Fin d) ℝ}
     (h_diag : HasCommonDiag G B C)
@@ -1828,8 +1831,9 @@ private lemma docCompose_structural_props {d : ℕ} {A B C D E F : Matrix (Fin d
   obtain ⟨_, hG_nonneg, hH_psd, hK_psd, _⟩ := (docChoi_isPPTChannel_iff hGHK_diag).mp h_comp_ppt
   exact ⟨hGHK_diag, fun i j => hG_nonneg j i, hH_psd.isHermitian, hK_psd.isHermitian⟩
 
-/-- Theorem 4(1): Exact envelope-PSD characterization of membership in `TCP_d^2` for the
-composition of two PPT DOC channels, implying `IsEntanglementBreaking`. -/
+/-- Theorem 4(1): For two PPT DOC channels each given by a common-diagonal triple,
+the composed pairwise bounds and envelope PSD together characterize `TCP_d^2`
+membership, which implies `IsEntanglementBreaking` for the composition. -/
 theorem doc_compose_tcp2_iff_envelope_psd {d : ℕ} {A B C D E F : Matrix (Fin d) (Fin d) ℂ}
     (hABC : HasCommonDiag A B C) (hPPT1 : IsPPTChannel (docChoi A B C))
     (hDEF : HasCommonDiag D E F) (hPPT2 : IsPPTChannel (docChoi D E F)) :
@@ -1847,10 +1851,11 @@ theorem doc_compose_tcp2_iff_envelope_psd {d : ℕ} {A B C D E F : Matrix (Fin d
   rw [docChoi_compose hABC hDEF]
   exact tcp2_implies_docChoi_eb h_tcp
 
-/-- Theorem 4(2) (`ℓ_1`-coherence row-sum test): If off-diagonal coherence row sums satisfy
-`S_i S_k ≤ (G_{ii}).re (G_{kk}).re` on every active edge `max ‖H_{ik}‖ ‖K_{ik}‖ > 0` alongside
-`max(‖H_{ik}‖^2, ‖K_{ik}‖^2) ≤ (G_{ik}).re (G_{ki}).re`, then the composed DOC channel lies in
-`TCP_d^2` and is entanglement-breaking. -/
+/-- Theorem 4(2) (`ℓ_1`-coherence row-sum test): For two PPT DOC channels each
+given by a common-diagonal triple, assume the composed pairwise norm bounds for all
+`i ≠ k`. If `S_i S_k ≤ (G_{ii}).re (G_{kk}).re` whenever `i ≠ k` and
+`max ‖H_{ik}‖ ‖K_{ik}‖ > 0`, the composed triple lies in `TCP_d^2` and the composition
+is entanglement-breaking. -/
 theorem doc_compose_l1_coherence_eb {d : ℕ} {A B C D E F : Matrix (Fin d) (Fin d) ℂ}
     (hABC : HasCommonDiag A B C) (hPPT1 : IsPPTChannel (docChoi A B C))
     (hDEF : HasCommonDiag D E F) (hPPT2 : IsPPTChannel (docChoi D E F))
@@ -1960,9 +1965,11 @@ theorem doc_compose_l1_coherence_eb {d : ℕ} {A B C D E F : Matrix (Fin d) (Fin
   rw [docChoi_compose hABC hDEF]
   exact tcp2_implies_docChoi_eb h_tcp
 
-/-- Theorem 4(3): Strict dominance over Nechita-Park (2025, Proposition 6.2) — whenever `2 ≤ d`
-and the uniform `1 / (d - 1)` split inequality holds on all off-diagonal pairs, `IsTCP2` and
-`IsEntanglementBreaking` hold via Theorem 3(4). -/
+/-- Theorem 4(3) applies the weighted allocation criterion to the Nechita–Park
+uniform `1 / (d - 1)` split (2025, Proposition 6.2). For two PPT DOC channels
+each given by a common-diagonal triple in dimension `d ≥ 2`, the composed pairwise
+bounds and the split inequality on all off-diagonal pairs imply `IsTCP2` and
+`IsEntanglementBreaking`. The Horn square in C37–C38 shows the split is not necessary. -/
 theorem nechita_park_implies_envelope_psd {d : ℕ} (hd : 2 ≤ d)
     {A B C D E F : Matrix (Fin d) (Fin d) ℂ}
     (hABC : HasCommonDiag A B C) (hPPT1 : IsPPTChannel (docChoi A B C))

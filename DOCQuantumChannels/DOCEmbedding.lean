@@ -23,10 +23,12 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 
 Establishes:
 - **Theorem 2(1):** `docChoi_partialTranspose` (`partialTranspose (docChoi A B C) = docChoi A C B`).
-- **Theorem 2(2):** `docChoi_compose` (`choiCompose (docChoi A B C) (docChoi D E F) =
+- **Theorem 2(2):** `docChoi_compose` for two triples each having a common diagonal
+  (`choiCompose (docChoi A B C) (docChoi D E F) =
   docChoi (A * D) (docComposeH A B C D E F) (docComposeK A B C D E F)`).
-- **Theorem 2(3):** `docChoi_posSemidef_iff` and `docChoi_isPPTChannel_iff` via block
-  decomposition into the diagonal `d × d` submatrix `B` and `2 × 2` off-diagonal pair blocks.
+- **Theorem 2(3):** For triples with a common diagonal, `docChoi_posSemidef_iff` and
+  `docChoi_isPPTChannel_iff` use the block decomposition into the diagonal subspace
+  block `B` of size `d × d` and the `2 × 2` off-diagonal pair blocks.
 -/
 
 @[expose] public section
@@ -260,7 +262,8 @@ private lemma pair_quad_nonneg {a b : ℝ} {c x y : ℂ}
       positivity
     exact nonneg_of_mul_nonneg_right hprod hapos
 
-/-- Exact positive-semidefiniteness characterization for `docChoi A B C`. -/
+/-- Exact positive-semidefiniteness characterization for `docChoi A B C` under
+`HasCommonDiag A B C`. -/
 theorem docChoi_posSemidef_iff {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}
     (hABC : HasCommonDiag A B C) :
     (docChoi A B C).PosSemidef ↔
@@ -510,7 +513,8 @@ theorem docChoi_posSemidef_iff {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}
       linarith [h_pair i j hij]
     exact pair_quad_nonneg ha_re hb_re hc_le
 
-/-- Theorem 2(3): Complete necessary and sufficient characterization of `IsPPTChannel (docChoi A B C)`. -/
+/-- Theorem 2(3): Characterization of `IsPPTChannel (docChoi A B C)` under
+`HasCommonDiag A B C`. -/
 theorem docChoi_isPPTChannel_iff {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}
     (hABC : HasCommonDiag A B C) :
     IsPPTChannel (docChoi A B C) ↔

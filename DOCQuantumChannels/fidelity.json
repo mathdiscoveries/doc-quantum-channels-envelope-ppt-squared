@@ -1,1006 +1,920 @@
 {
   "schema_version": 2,
   "target": "DOCQuantumChannels",
-  "spec_module": "Challenge",
-  "sources_sha256": "774f0448791d2f1c4c64a969d17d16ec573fc73ae66fc9aa04543fee6222d1ce",
+  "discipline": "info-coding",
+  "sources_sha256": "313bbac81d82e39378bb4b7b51c64f72cce56c388356225be19954927b9c5d0f",
   "verdict": "PASS",
   "blocking_reds": 0,
-  "discipline": "physics",
-  "external_hypotheses": [],
-  "open_problems": [],
-  "scope": "42 compared Lean 4 theorems, C01-C42 (29 main + 13 supporting), specified in Challenge.lean (which holds the 42 intentional Palomar Comparator sorry placeholders) and proved in Solution.lean and the DOCQuantumChannels library in pure-kernel Lean 4 with zero sorry, zero native_decide, and standard axioms {propext, Classical.choice, Quot.sound} only, checked against the informal claim ledger. Verify.lean runs 69 explicit axiom queries for the core library (27 definitions and 42 core theorems), while Sanity.lean contains 88 additional public theorems with a separate verification record in receipt.json. 27 audited definitions in domain_model_checks: 24 qualified, with conventions disclosed in Challenge.lean, and 3 exact. 0 external hypotheses and 0 open-problem exemptions. The general results are structural identities and sufficient separability criteria for DOC channels. The d = 5 and d = 4 witnesses are individually certified PPT, non-entanglement-breaking channels whose squares are entanglement breaking. No statement asserts the PPT-squared conjecture.",
-  "domain_model_checks": [
-    {
-      "decl": "DOCQuantumChannels.partialTranspose",
-      "discipline": "physics",
-      "canonical_reference": "Peres 1996 (Phys. Rev. Lett. 77, 1413); Horodecki-Horodecki-Horodecki 1996 (Phys. Lett. A 223, 1-8)",
-      "restrictions": [
-        "The partial transpose acts on the second (output) tensor factor of the finite-dimensional Choi carrier. Positivity of this partial transpose is equivalent to positivity of the input-factor partial transpose, so the PPT notion is unchanged."
-      ],
-      "restriction_excerpts": [
-        "Output partial transpose",
-        "Matrix.of fun (i, j) (k, l) => C (i, l) (k, j)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean sets C^Γ((i,j),(k,l)) = C((i,l),(k,j)). C01 (involution) and C15 (B and C swap on docChoi) are consistent with the output-factor convention."
-    },
-    {
-      "decl": "DOCQuantumChannels.ChoiMatrix",
-      "discipline": "physics",
-      "canonical_reference": "Choi 1975 (Linear Algebra Appl. 10, 285-290)",
-      "restrictions": [
-        "The carrier is the finite-dimensional matrix type Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ, with input and output dimension both equal to d.",
-        "Channels are represented only by their unnormalised Choi matrices, input index first. The Choi isomorphism with linear maps M_d(ℂ) → M_d(ℂ) is not formalised, and the type carries no positivity or normalisation."
-      ],
-      "restriction_excerpts": [
-        "Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ",
-        "Choi matrix of a linear map"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "In Challenge.lean this is an abbrev with no built-in constraints. Every physical condition enters through explicit predicates (IsTracePreserving, IsChoiChannel, IsPPTChannel, IsEntanglementBreaking)."
-    },
-    {
-      "decl": "DOCQuantumChannels.choiId",
-      "discipline": "physics",
-      "canonical_reference": "Choi 1975 (unnormalised Choi matrix of the identity map, the maximally entangled projector)",
-      "restrictions": [],
-      "restriction_excerpts": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "In Challenge.lean the entry is 1 exactly when i = j and k = l, i.e. Σ|ii⟩⟨kk|, the standard unnormalised identity Choi matrix. C02-C05 confirm the channel and unit-law behaviour."
-    },
-    {
-      "decl": "DOCQuantumChannels.IsTracePreserving",
-      "discipline": "physics",
-      "canonical_reference": "Choi 1975; standard trace-preservation condition Tr_out J(Φ) = I_d",
-      "restrictions": [],
-      "restriction_excerpts": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Challenge.lean requires Σ_j C (i, j) (k, j) = δ_ik for all i, k. This is exactly Tr_B C = I_d under the input-first Choi convention."
-    },
-    {
-      "decl": "DOCQuantumChannels.IsChoiChannel",
-      "discipline": "physics",
-      "canonical_reference": "Choi 1975 (CP iff Choi matrix PSD); CPTP channel definition",
-      "restrictions": [
-        "Complete positivity is defined as positive semidefiniteness of the Choi matrix. Choi's theorem is taken as the definition and is not proved from a map-level notion of complete positivity."
-      ],
-      "restriction_excerpts": [
-        "C.PosSemidef ∧ IsTracePreserving C",
-        "Quantum channel (completely positive and trace-preserving) predicate"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "In Challenge.lean, Mathlib PosSemidef includes the Hermitian condition. The definition is the standard CPTP condition at the Choi level."
-    },
-    {
-      "decl": "DOCQuantumChannels.choiCompose",
-      "discipline": "physics",
-      "canonical_reference": "Choi 1975 (Choi-matrix calculus of composed maps); the informal claim ledger",
-      "restrictions": [
-        "Gives the Choi matrix of Ψ ∘ Φ. The first argument C_psi is the outer map and C_phi is applied first. It is defined for arbitrary matrices, not only channels."
-      ],
-      "restriction_excerpts": [
-        "C_phi (i, a) (k, b) * C_psi (a, j) (b, l)",
-        "Choi matrix of the composition `Ψ ∘ Φ`"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Auditor hand check against Challenge.lean: (Ψ∘Φ)(E_ik)_jl = Σ_{a,b} Φ(E_ik)_ab Ψ(E_ab)_jl matches the formula. The C05 unit laws and the C06-C12 closure laws confirm the orientation."
-    },
-    {
-      "decl": "DOCQuantumChannels.IsPPTChannel",
-      "discipline": "physics",
-      "canonical_reference": "Peres 1996; Christandl-Müller-Hermes-Wolf 2019 (Ann. Henri Poincaré, PPT-squared setting)",
-      "restrictions": [
-        "PPT is defined for trace-preserving channels only (Choi PSD, Tr_B C = I_d and C^Γ PSD), not for general PPT maps or unnormalised PPT cones. The partial transpose is taken on the output factor."
-      ],
-      "restriction_excerpts": [
-        "IsChoiChannel C ∧ (partialTranspose C).PosSemidef",
-        "Positive-partial-transpose (PPT) quantum channel predicate"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean matches the standard PPT-channel notion used for the PPT-squared problem. C10, C19, C27-C29, C34 and C39 all use it with trace preservation included."
-    },
-    {
-      "decl": "DOCQuantumChannels.IsEntanglementBreaking",
-      "discipline": "physics",
-      "canonical_reference": "Horodecki-Shor-Ruskai 2003 (Rev. Math. Phys. 15, 629-641)",
-      "restrictions": [
-        "Entanglement breaking is defined as separability of the unnormalised Choi matrix: the Horodecki-Shor-Ruskai characterisation is taken as the definition, and the operational definition is not formalised.",
-        "Uses a finite sum, indexed by Fin r, of PSD product operators P_t ⊗ Q_t instead of a convex-hull or integral representation. Trace preservation is not required, so the predicate is membership in the separable cone."
-      ],
-      "restriction_excerpts": [
-        "Horodecki-Shor-Ruskai characterization",
-        "∃ (r : ℕ) (P Q : Fin r → Matrix (Fin d) (Fin d) ℂ)",
-        "C (i, j) (k, l) = ∑ t : Fin r, P t i k * Q t j l"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "In Challenge.lean, finite sums lose nothing in finite dimension (Carathéodory), and cone membership is the right object for C11, C12, C30, C31 and C35. For channels it agrees with the HSR definition."
-    },
-    {
-      "decl": "DOCQuantumChannels.docChoi",
-      "discipline": "physics",
-      "canonical_reference": "Singh-Nechita 2021 (Quantum 5, 519; arXiv:2010.07898), DOC maps and LDOI matrices X(A,B,C)",
-      "restrictions": [
-        "DOC channels are represented as the image of the triple embedding (A, B, C) ↦ docChoi A B C on the Choi carrier. Diagonal-orthogonal covariance of a general map is not formalised as a predicate.",
-        "The classical part sits at ((i,j),(i,j)) as A j i, so trace preservation means the columns of A sum to 1 (C17).",
-        "C-slot convention: C i k sits at ((i,k),(k,i)), so the map acts as offdiag(C)ᵀ ⊙ Xᵀ. This coincides with the C ⊙ Xᵀ convention for real symmetric C (both explicit witnesses). For Hermitian C, the PSD, Hermitian and modulus conditions in C18-C19 are invariant under C ↦ Cᵀ.",
-        "The diagonals of B and C are never read; HasCommonDiag hypotheses supply them where needed."
-      ],
-      "restriction_excerpts": [
-        "if i = k ∧ j = l then A j i",
-        "else if i = j ∧ k = l ∧ i ≠ k then B i k",
-        "else if i = l ∧ j = k ∧ i ≠ k then C i k"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "In Challenge.lean the LDOI pattern holds: the diagonal block comes from A, |ii⟩⟨kk| from B and |ik⟩⟨ki| from C. C15 (B and C swap under partial transpose) and the C16 composition formulas are self-consistent with this convention (auditor hand check)."
-    },
-    {
-      "decl": "DOCQuantumChannels.docComposeK",
-      "discipline": "physics",
-      "canonical_reference": "Singh-Nechita 2021 Lemmas 9.3 and 9.7 (DOC composition law); the informal claim ledger",
-      "restrictions": [
-        "The off-diagonal composition formula K_ik = C_ik E_ik + B_ki F_ik is written in the docChoi C-slot convention.",
-        "The diagonal is set to (A * D) i i, so the composed triple has a common diagonal by construction (C14)."
-      ],
-      "restriction_excerpts": [
-        "if i = k then (A * D) i i else C i k * E i k + B k i * F i k"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Auditor hand check of Φ_{A,B,C} ∘ Φ_{D,E,F} on E_ik (i ≠ k): the E_ki coefficient is C_ik E_ik + B_ki F_ik, matching Challenge.lean. C16 is the kernel-checked identity."
-    },
-    {
-      "decl": "DOCQuantumChannels.docComposeH",
-      "discipline": "physics",
-      "canonical_reference": "Singh-Nechita 2021 Lemmas 9.3 and 9.7 (DOC composition law); the informal claim ledger",
-      "restrictions": [
-        "The off-diagonal composition formula H_ik = B_ik E_ik + C_ki F_ik is written in the docChoi C-slot convention.",
-        "The diagonal is set to (A * D) i i, so the composed triple has a common diagonal by construction (C14)."
-      ],
-      "restriction_excerpts": [
-        "if i = k then (A * D) i i else B i k * E i k + C k i * F i k"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Auditor hand check of Φ_{A,B,C} ∘ Φ_{D,E,F} on E_ik (i ≠ k): the E_ik coefficient is B_ik E_ik + C_ki F_ik, matching Challenge.lean. C16 is the kernel-checked identity."
-    },
-    {
-      "decl": "DOCQuantumChannels.HasCommonDiag",
-      "discipline": "physics",
-      "canonical_reference": "Singh-Nechita 2021 (DOC triples with diag A = diag B = diag C)",
-      "restrictions": [],
-      "restriction_excerpts": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Challenge.lean requires B i i = A i i and C i i = A i i for all i, which is exactly the common-diagonal condition for DOC triples."
-    },
-    {
-      "decl": "DOCQuantumChannels.envelopeMatrix",
-      "discipline": "physics",
-      "canonical_reference": "The informal claim ledger (M_env, Theorem 3); comparison-matrix technique of Singh-Nechita 2022 (arXiv:2011.03809, Theorems 3.9-3.10)",
-      "restrictions": [
-        "A real matrix using only Re(A_ii) on the diagonal and -max(‖B_ij‖, ‖C_ij‖) off the diagonal. It is symmetric only when the moduli are symmetric (for example, Hermitian B and C). Every theorem that uses it supplies this through hypotheses (C22-C25, C31), TCP2 (C21) or PPT data (C27-C29, C41)."
-      ],
-      "restriction_excerpts": [
-        "if i = j then (A i i).re else -max ‖B i j‖ ‖C i j‖",
-        "Matrix (Fin d) (Fin d) ℝ"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "The Challenge.lean docstring calls it real symmetric, which holds under the Hermitian data supplied wherever it is used. Mathlib PosSemidef on ℝ includes symmetry."
-    },
-    {
-      "decl": "DOCQuantumChannels.IsTCP2",
-      "discipline": "physics",
-      "canonical_reference": "Singh-Nechita 2021 (TCP cone, Theorem 2.9); Singh-Nechita 2022 (arXiv:2011.03809, factor-width cones TCP_d^k)",
-      "restrictions": [
-        "Factor-width-2 subcone: each Hadamard product v_t ⊙ w_t is supported on at most two coordinates. The vectors v_t and w_t themselves are unrestricted.",
-        "A finite decomposition indexed by Fin r, with explicit entry formulas for A, B and C. The C formula follows the Singh-Nechita orientation; compatibility with the docChoi C-slot convention is carried by the kernel-checked C26."
-      ],
-      "restriction_excerpts": [
-        "S.card ≤ 2 ∧ ∀ k : Fin d, v t k * w t k ≠ 0 → k ∈ S",
-        "∃ (r : ℕ) (v w : Fin r → Fin d → ℂ)",
-        "Factor-width-2 triplewise completely positive cone"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean defines TCP_d^2 as stated. Common diagonal, entrywise nonnegative A and Hermitian B, C are derived (C21), not assumed."
-    },
-    {
-      "decl": "DOCQuantumChannels.coherenceRowSum",
-      "discipline": "physics",
-      "canonical_reference": "The informal claim ledger (Theorem 4(2), active-edge ℓ1 envelope test)",
-      "restrictions": [
-        "The off-diagonal row sum of max(‖B_ik‖, ‖C_ik‖) over k ≠ i. This is a paper-specific ℓ1 envelope quantity, not a state-level ℓ1 coherence measure."
-      ],
-      "restriction_excerpts": [
-        "∑ k ∈ Finset.univ.erase i, max ‖B i k‖ ‖C i k‖"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean matches the informal claim ledger definition exactly. It is used in C28 and C38; the C38 row sums of 36/121 agree with the auditor hand check (two adjacent entries of 18/121)."
-    },
-    {
-      "decl": "DOCQuantumChannels.A_5",
-      "discipline": "physics",
-      "canonical_reference": "Hall-Newman 1963 (Horn copositive form); Diananda 1962; the informal claim ledger Theorem 6",
-      "restrictions": [
-        "A specific explicit rational matrix (1/11)·circ(5, 3, 0, 0, 3) in dimension d = 5, encoded in ℂ, with cyclic adjacency given by Fin 5 addition."
-      ],
-      "restriction_excerpts": [
-        "if i = j then (5 / 11 : ℂ)",
-        "else if j = i + 1 ∨ i = j + 1 then (3 / 11 : ℂ)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "In Challenge.lean the matrix is symmetric and doubly stochastic; C34 certifies the row and column sums. Hand check: (A_5²)_ii = 43/121 and (A_5²)_02 = 9/121, matching C37 and C38."
-    },
-    {
-      "decl": "DOCQuantumChannels.C_Horn5",
-      "discipline": "physics",
-      "canonical_reference": "The informal claim ledger Theorem 6; Hall-Newman 1963 (Horn form)",
-      "restrictions": [
-        "A single explicit witness in dimension d = 5, docChoi A_5 A_5 A_5. The docstring label bound-entangled is supported jointly by C34 (PPT) and C36 (not EB), not by the definition."
-      ],
-      "restriction_excerpts": [
-        "docChoi A_5 A_5 A_5",
-        "Explicit rational `d = 5` Horn bound-entangled DOC witness",
-        "rational d = 5 Horn witness C_Horn5"
-      ],
-      "stated_in": [
-        "definition",
-        "README.md",
-        "project.description"
-      ],
-      "fidelity": "qualified",
-      "notes": "In Challenge.lean the common-diagonal condition holds automatically and all pair bounds are tight or trivial (9/121 for adjacent indices, 0 at distance 2). It is not a PPT-squared counterexample: C38 proves its square is EB."
-    },
-    {
-      "decl": "DOCQuantumChannels.hornWitnessFunctional",
-      "discipline": "physics",
-      "canonical_reference": "Hall-Newman 1963 (Horn copositive form); Diananda 1962; the informal claim ledger Theorem 6(2)",
-      "restrictions": [
-        "A specific complex-valued linear functional on ChoiMatrix 5, built from the cyclic Horn pattern with Fin 5 modular indices. Its nonnegativity on the separable cone is a theorem (C35), not part of the definition."
-      ],
-      "restriction_excerpts": [
-        "C (i, i) (i, i) + C (i, i + 2) (i, i + 2)",
-        "C (i, i) (i + 1, i + 1) - C (i + 1, i + 1) (i, i)",
-        "cyclic modulo"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean matches the informal claim ledger formula. Evaluated on C_Horn5 it gives 5·(5/11 − 6/11) = −5/11 (auditor hand check), consistent with C36."
-    },
-    {
-      "decl": "DOCQuantumChannels.mgQ",
-      "discipline": "physics",
-      "canonical_reference": "Marquez Gonzalez 2026 (arXiv:2609.32979), Eq. (42)",
-      "restrictions": [
-        "Uses the real parts of the diagonal entries and Mathlib Real.sqrt, which returns 0 on a negative radicand. This junk branch is unused in C37 and C41, which assert 0 < mgQ for every index."
-      ],
-      "restriction_excerpts": [
-        "Real.sqrt (2 * (A i i).re * (D i i).re)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean matches the informal claim ledger definition. For PPT DOC data the diagonals are nonnegative, so the radicand is nonnegative."
-    },
-    {
-      "decl": "DOCQuantumChannels.mgKappa",
-      "discipline": "physics",
-      "canonical_reference": "Marquez Gonzalez 2026 (arXiv:2609.32979), Corollary 2, Eq. (55)",
-      "restrictions": [
-        "⌊√d⌋ is computed by Nat.sqrt, and the ranks are taken over ℂ for the identity-extended correlation matrices mgCorrR and mgCorrS."
-      ],
-      "restriction_excerpts": [
-        "min (Nat.sqrt d) (max (mgCorrR A B C D E F).rank (mgCorrS A B C D E F).rank)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "In Challenge.lean, Nat.sqrt 4 = Nat.sqrt 5 = 2, consistent with κ = 2 in C37 (rank 5) and C41 (rank 2)."
-    },
-    {
-      "decl": "DOCQuantumChannels.mgCorrS",
-      "discipline": "physics",
-      "canonical_reference": "Marquez Gonzalez 2026 (arXiv:2609.32979), Eq. (43)",
-      "restrictions": [
-        "The entry is (S_K)_ij / (q_i q_j) only where q_i and q_j are both nonzero. Elsewhere the identity pattern is used, which adds one to the rank for each zero weight; this branch is inactive in C37 and C41 because all q_i > 0 there."
-      ],
-      "restriction_excerpts": [
-        "mgSK B C E F i j / ((mgQ A D i * mgQ A D j : ℝ) : ℂ)",
-        "else if i = j then 1 else 0"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean discloses the identity extension in the docstring and the definition. Under common diagonals the diagonal of S equals 1."
-    },
-    {
-      "decl": "DOCQuantumChannels.mgSK",
-      "discipline": "physics",
-      "canonical_reference": "Marquez Gonzalez 2026 (arXiv:2609.32979), Eq. (39)",
-      "restrictions": [
-        "A full-matrix Schur sum B ⊙ F + C ⊙ Eᵀ that includes the diagonal; under common diagonals the diagonal is 2·A_ii·D_ii rather than (A * D) i i. Its off-diagonal entries coincide with docComposeK only for real symmetric data, which is the only data used (C37, C41)."
-      ],
-      "restriction_excerpts": [
-        "B i j * F i j + C i j * E j i"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean matches the informal claim ledger and docstring formula. For A_5 (all slots) and B_4 (all coherence slots) the data are real symmetric, so mgSK agrees with docComposeK off the diagonal."
-    },
-    {
-      "decl": "DOCQuantumChannels.mgCorrR",
-      "discipline": "physics",
-      "canonical_reference": "Marquez Gonzalez 2026 (arXiv:2609.32979), Eq. (43)",
-      "restrictions": [
-        "The entry is (S_H)_ij / (q_i q_j) only where q_i and q_j are both nonzero. Elsewhere the identity pattern is used, which adds one to the rank for each zero weight; this branch is inactive in C37 and C41 because all q_i > 0 there."
-      ],
-      "restriction_excerpts": [
-        "mgSH B C E F i j / ((mgQ A D i * mgQ A D j : ℝ) : ℂ)",
-        "if mgQ A D i ≠ 0 ∧ mgQ A D j ≠ 0 then"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean discloses the identity extension. Hand check: for C_4 data, S_H ∝ 4J + 5E_33 has rank 2, and for C_Horn5 data, S_H ∝ circ(25, 9, 0, 0, 9) has rank 5 (all eigenvalues positive)."
-    },
-    {
-      "decl": "DOCQuantumChannels.mgSH",
-      "discipline": "physics",
-      "canonical_reference": "Marquez Gonzalez 2026 (arXiv:2609.32979), Eq. (39)",
-      "restrictions": [
-        "A full-matrix Schur sum B ⊙ E + C ⊙ Fᵀ that includes the diagonal; under common diagonals the diagonal is 2·A_ii·D_ii rather than (A * D) i i. Its off-diagonal entries coincide with docComposeH only for real symmetric data, which is the only data used (C37, C41)."
-      ],
-      "restriction_excerpts": [
-        "B i j * E i j + C i j * F j i"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean matches the informal claim ledger and docstring formula. On the real symmetric witness data it agrees with docComposeH off the diagonal, so R = S in C37 and C41."
-    },
-    {
-      "decl": "DOCQuantumChannels.A_4",
-      "discipline": "physics",
-      "canonical_reference": "The informal claim ledger Theorem 7",
-      "restrictions": [
-        "A specific explicit rational 4 × 4 non-symmetric doubly stochastic matrix, encoded in ℂ. In units of 1/9 the rows are (2,4,1,2), (1,2,4,2), (4,1,2,2) and (2,2,2,3)."
-      ],
-      "restriction_excerpts": [
-        "if i = 3 ∧ j = 3 then (3 / 9 : ℂ)",
-        "(i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 0) then (4 / 9 : ℂ)",
-        "(i = 1 ∧ j = 0) ∨ (i = 2 ∧ j = 1) ∨ (i = 0 ∧ j = 2) then (1 / 9 : ℂ)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean matches the informal claim ledger. Hand check: all row and column sums are 9/9; A_ik·A_ki = 4/81 for every i ≠ k; (A_4²)_33 = 21/81; (A_4²)_03 = 20/81."
-    },
-    {
-      "decl": "DOCQuantumChannels.C_4",
-      "discipline": "physics",
-      "canonical_reference": "The informal claim ledger Theorem 7",
-      "restrictions": [
-        "A single explicit witness in dimension d = 4, docChoi A_4 B_4 B_4. The docstring label bound-entangled is supported jointly by C39 (PPT) and C40 (not EB), not by the definition."
-      ],
-      "restriction_excerpts": [
-        "docChoi A_4 B_4 B_4",
-        "Explicit rational `d = 4` bound-entangled DOC witness",
-        "rational d = 4 witness C_4"
-      ],
-      "stated_in": [
-        "definition",
-        "README.md",
-        "project.description"
-      ],
-      "fidelity": "qualified",
-      "notes": "In Challenge.lean, diag B_4 = diag A_4, and every pair bound holds with equality (4/81). It is not a PPT-squared counterexample: C42 proves its square is EB."
-    },
-    {
-      "decl": "DOCQuantumChannels.B_4",
-      "discipline": "physics",
-      "canonical_reference": "The informal claim ledger Theorem 7",
-      "restrictions": [
-        "A specific explicit rational 4 × 4 real symmetric PSD matrix, 9·B_4 = 2J_4 + E_33, encoded in ℂ."
-      ],
-      "restriction_excerpts": [
-        "if i = 3 ∧ j = 3 then (3 / 9 : ℂ) else (2 / 9 : ℂ)",
-        "9 B_4 = 2 J_4 + E_{33}"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean matches the informal claim ledger. B_4 shares its diagonal with A_4, and its off-diagonal modulus 2/9 gives |H4 01| = 8/81, matching C41."
-    }
-  ],
+  "scope": {
+    "axiom_reports": 69,
+    "compared_theorems": 42,
+    "supporting": 27,
+    "note": "DOCQuantumChannels/Verify.lean runs #print axioms on 69 declarations: the 42 library theorems that prove the statements compared in Challenge.lean and 27 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
   "claims": [
     {
+      "id": "C01",
       "claim_id": "C01",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For every natural number d and Choi matrix C : ChoiMatrix d, partialTranspose (partialTranspose C) = C.",
       "lean_theorem": "DOCQuantumChannels.partialTranspose_involutive",
       "lean_statement_sha256": "b4aa59f868a797c4cce86cf460a0c1dc15b0c58736162ec0d91b9c96c17f53d0",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "Exchanging the two output indices twice recovers every entry of any Choi matrix in any natural dimension.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.partialTranspose_involutive_nonvacuous"
     },
     {
+      "id": "C02",
       "claim_id": "C02",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For every natural number d, choiId d satisfies IsTracePreserving (choiId d).",
       "lean_theorem": "DOCQuantumChannels.choiId_isTracePreserving",
       "lean_statement_sha256": "27bc7a5dd411a23bf102aad1e02c1d8671eee58eda9389e0dd082771f5551842",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "Tracing the output of the two-delta matrix leaves a single unit contribution for equal input indices and zero otherwise.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiId_isTracePreserving_nonvacuous"
     },
     {
+      "id": "C03",
       "claim_id": "C03",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For every natural number d, choiId d is positive semidefinite: (choiId d).PosSemidef.",
       "lean_theorem": "DOCQuantumChannels.choiId_posSemidef",
       "lean_statement_sha256": "e88ac19a8011055bb48aa70470085dee03f2deade387373002c3f5ef779b02e4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiId_posSemidef_nonvacuous"
+      "justification": "The indicator of diagonal index pairs gives an outer product equal to choiId d, proving PSD for every d.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C04",
       "claim_id": "C04",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For every natural number d, choiId d satisfies IsChoiChannel (choiId d).",
       "lean_theorem": "DOCQuantumChannels.choiId_isChoiChannel",
       "lean_statement_sha256": "cdffb0c88e3c3cc9da9aa5b14947778474c271041e29cf1d58242d5d14604fbc",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiId_isChoiChannel_nonvacuous"
+      "justification": "The two conjuncts are precisely PSD and output trace preservation of choiId d.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C05",
       "claim_id": "C05",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For every natural number d and C : ChoiMatrix d, choiCompose (choiId d) C = C and choiCompose C (choiId d) = C.",
       "lean_theorem": "DOCQuantumChannels.choiCompose_id_left_and_right",
       "lean_statement_sha256": "6c0f2bec7e609e72d12caeb0ea731ebe873d37863a9545a782fbbc71f3f3bcd2",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "Both orders of contraction with the identity recover C, without channel assumptions on C.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_id_left_and_right_nonvacuous"
     },
     {
+      "id": "C06",
       "claim_id": "C06",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and C_psi, C_phi : ChoiMatrix d, if IsTracePreserving C_psi and IsTracePreserving C_phi hold, then IsTracePreserving (choiCompose C_psi C_phi) holds.",
       "lean_theorem": "DOCQuantumChannels.choiCompose_isTracePreserving",
       "lean_statement_sha256": "ea0fdafb96c7fd0214d6dd1fdc65b98ec2163678c3ac920f9d9f5d3dec1305ac",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "The two trace equations alone imply the same equation for the double contraction, with the right input acting first.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_isTracePreserving_nonvacuous"
     },
     {
+      "id": "C07",
       "claim_id": "C07",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and C_psi, C_phi : ChoiMatrix d, if C_psi.PosSemidef and C_phi.PosSemidef hold, then (choiCompose C_psi C_phi).PosSemidef holds.",
       "lean_theorem": "DOCQuantumChannels.choiCompose_posSemidef",
       "lean_statement_sha256": "fa1c5a69167f490f276f6454389e91f2f2d0b7200471946bc5329703afdd1bfa",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "The Gram argument takes PSD of both Choi matrices as its entire premise and proves PSD of the composite.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_posSemidef_nonvacuous"
     },
     {
+      "id": "C08",
       "claim_id": "C08",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and C_psi, C_phi : ChoiMatrix d, if IsChoiChannel C_psi and IsChoiChannel C_phi hold, then IsChoiChannel (choiCompose C_psi C_phi) holds.",
       "lean_theorem": "DOCQuantumChannels.choiCompose_isChoiChannel",
       "lean_statement_sha256": "ded263a55e91ce8700de35534caf6ea01378a5d2bb21d43848608dc99e100ec9",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "The composite satisfies both parts of IsChoiChannel under the two stated channel hypotheses.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_isChoiChannel_nonvacuous"
     },
     {
+      "id": "C09",
       "claim_id": "C09",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and C_psi, C_phi : ChoiMatrix d, partialTranspose (choiCompose C_psi C_phi) = choiCompose (partialTranspose C_psi) C_phi.",
       "lean_theorem": "DOCQuantumChannels.choiCompose_partialTranspose",
       "lean_statement_sha256": "c69504de77c34d655177b6fe7ec00bd44e4db7214a55ab98919e9ec3c24a2305",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "The output swap passes through the contraction to the left argument C_psi for arbitrary matrices.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_partialTranspose_nonvacuous"
     },
     {
+      "id": "C10",
       "claim_id": "C10",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and C_psi, C_phi : ChoiMatrix d, if IsPPTChannel C_psi and IsPPTChannel C_phi hold, then IsPPTChannel (choiCompose C_psi C_phi) holds.",
       "lean_theorem": "DOCQuantumChannels.choiCompose_isPPTChannel",
       "lean_statement_sha256": "93014801a1463510883cead706cd4a493d0b8f8539c7b15cc1d9c8d3be3daf04",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "Both PPT premises appear. Channel closure and the output transpose identity give the channel and transposed PSD requirements.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_isPPTChannel_nonvacuous"
     },
     {
+      "id": "C11",
       "claim_id": "C11",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and C_psi, C_phi : ChoiMatrix d, if IsChoiChannel C_psi and IsEntanglementBreaking C_phi hold, then IsEntanglementBreaking (choiCompose C_psi C_phi) holds.",
       "lean_theorem": "DOCQuantumChannels.choiCompose_eb_of_right",
       "lean_statement_sha256": "3f75d8091b99cbe4f0fb494380bbea10bdeddf39a4aedfe7b173f3ef4fcd53c2",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "C_phi supplies the finite product sum. Contracting each second factor against the channel C_psi preserves PSD without imposing trace preservation on C_phi.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_eb_of_right_nonvacuous"
     },
     {
+      "id": "C12",
       "claim_id": "C12",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and C_psi, C_phi : ChoiMatrix d, if IsEntanglementBreaking C_psi and IsChoiChannel C_phi hold, then IsEntanglementBreaking (choiCompose C_psi C_phi) holds.",
       "lean_theorem": "DOCQuantumChannels.choiCompose_eb_of_left",
       "lean_statement_sha256": "a8e865df6ba7ffad6aa9412dcabf32d5542cea2b011f561548fe460913304fb2",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "C_psi supplies the finite product sum. Here the channel C_phi acts on the first factors, and the composite is EB in the stated order.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.choiCompose_eb_of_left_nonvacuous"
     },
     {
+      "id": "C13",
       "claim_id": "C13",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For every natural number d and d x d complex matrices A1, B1, C1, A2, B2, C2, docChoi (A1 + A2) (B1 + B2) (C1 + C2) = docChoi A1 B1 C1 + docChoi A2 B2 C2.",
       "lean_theorem": "DOCQuantumChannels.docChoi_add",
       "lean_statement_sha256": "33f5d6788a5fed7011e470b114cf34a3b7ce3f5213684bd3099adacdc4b96f62",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_add_nonvacuous"
+      "justification": "Each entry branch of docChoi respects addition in the corresponding matrix. All six matrices are arbitrary.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C14",
       "claim_id": "C14",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For every natural number d and d x d complex matrices A, B, C, D, E, F, HasCommonDiag (A * D) (docComposeH A B C D E F) (docComposeK A B C D E F) holds.",
       "lean_theorem": "DOCQuantumChannels.docCompose_hasCommonDiag",
       "lean_statement_sha256": "b51a6f5ea04aec07148cecd0154cb530ba532631a327e9f83b82c5c49a1171c7",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.docCompose_hasCommonDiag_nonvacuous"
+      "justification": "The diagonal branches of both outputs take the diagonal of AD regardless of the input diagonals.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C15",
       "claim_id": "C15",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and d x d complex matrices A, B, C, partialTranspose (docChoi A B C) = docChoi A C B.",
       "lean_theorem": "DOCQuantumChannels.docChoi_partialTranspose",
       "lean_statement_sha256": "6ff915f28ccb89c5c10eeeef6329abdebf227d58386e0acf4177bec4909a0161",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_partialTranspose_nonvacuous"
+      "justification": "Swapping the output indices exchanges the B and C branches while retaining the reversed A indices for every triple.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C16",
       "claim_id": "C16",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and common-diagonal triples HasCommonDiag A B C and HasCommonDiag D E F in Matrix (Fin d) (Fin d) C, choiCompose (docChoi A B C) (docChoi D E F) = docChoi (A * D) (docComposeH A B C D E F) (docComposeK A B C D E F).",
       "lean_theorem": "DOCQuantumChannels.docChoi_compose",
       "lean_statement_sha256": "bffb083953d9c8daf2c41b917f643029895ba2cc82b5714ee38d2cf5d6c6c277",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "Both common-diagonal premises are present. The product is AD and the off-diagonal formulas transpose C in H and B in K at the indicated entries.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_compose_nonvacuous"
     },
     {
+      "id": "C17",
       "claim_id": "C17",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For every natural number d and d x d complex matrices A, B, C, IsTracePreserving (docChoi A B C) holds if and only if for every i : Fin d, sum_{j : Fin d} A j i = 1.",
       "lean_theorem": "DOCQuantumChannels.docChoi_isTracePreserving_iff",
       "lean_statement_sha256": "5f7ef62ee6d67ae1d72d72830157c319cac8c7a111c3112fdbd9ed308f02a2cb",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_isTracePreserving_iff_nonvacuous"
+      "justification": "The diagonal trace gives the column sum of A because the embedding reads A j i. The off-diagonal trace vanishes, giving both directions.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C18",
       "claim_id": "C18",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For every natural number d and common-diagonal triple HasCommonDiag A B C in Matrix (Fin d) (Fin d) C, (docChoi A B C).PosSemidef holds if and only if 0 <= A j i for all i, j, B.PosSemidef holds, C.IsHermitian holds, and ||C i k||^2 <= (A i k).re * (A k i).re for all i != k.",
       "lean_theorem": "DOCQuantumChannels.docChoi_posSemidef_iff",
       "lean_statement_sha256": "984bb70dcb18acf3ac8f807eedc86222ab079fa619b4748104723dc7b1717a6c",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "With the common diagonal, PSD is equivalent to real nonnegative entries of A in ComplexOrder, PSD of B, Hermiticity of C and exactly the distinct-index bounds on C.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_posSemidef_iff_nonvacuous"
     },
     {
+      "id": "C19",
       "claim_id": "C19",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and common-diagonal triple HasCommonDiag A B C in Matrix (Fin d) (Fin d) C, IsPPTChannel (docChoi A B C) holds if and only if for every i, sum_j A j i = 1, for all i, j, 0 <= A j i, B.PosSemidef and C.PosSemidef hold, and max(||B i k||^2, ||C i k||^2) <= (A i k).re * (A k i).re for all i != k.",
       "lean_theorem": "DOCQuantumChannels.docChoi_isPPTChannel_iff",
       "lean_statement_sha256": "1fb564c803e1698f5cc9fea71a42cd41fa9d993548d8307a0d2c8422cff7535e",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "The equivalence combines unit column sums, entrywise real nonnegativity, PSD of B and C, and the maximum of the two squared norms for every distinct pair.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.docChoi_isPPTChannel_iff_nonvacuous"
     },
     {
+      "id": "C20",
       "claim_id": "C20",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and real d x d matrix M, if M.PosSemidef holds and M i j <= 0 for all i != j, then there exists u : Fin d -> R such that 0 < u i and 0 <= (M *v u) i for every i : Fin d.",
       "lean_theorem": "DOCQuantumChannels.zMatrix_psd_pos_scaling",
       "lean_statement_sha256": "8b9f41153e3627124f93a162c536782957f7834926d9f912ec6e7e687d5c6f12",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "Real PSD and nonpositive off-diagonal entries suffice. The vector is strictly positive and its image weakly nonnegative, even for singular matrices.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.zMatrix_psd_pos_scaling_nonvacuous"
     },
     {
+      "id": "C21",
       "claim_id": "C21",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For every natural number d and d x d complex matrices A, B, C, if IsTCP2 A B C holds, then HasCommonDiag A B C, entrywise 0 <= A i j, B.IsHermitian, C.IsHermitian, pairwise bounds max(||B i j||^2, ||C i j||^2) <= (A i j).re * (A j i).re for i != j, and (envelopeMatrix A B C).PosSemidef all hold.",
       "lean_theorem": "DOCQuantumChannels.tcp2_implies_envelope_psd_and_props",
       "lean_statement_sha256": "64dc206495c4abec341f9a9a77eb7be8e2d9269bf5293a047c57ae7dbc8776e0",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "TCP2 alone entails the two diagonal equalities, nonnegative real A, both Hermitian conditions, the off-diagonal bounds and envelope PSD.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.tcp2_implies_envelope_psd_and_props_nonvacuous"
     },
     {
+      "id": "C22",
       "claim_id": "C22",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and d x d complex matrices A, B, C with B.IsHermitian and C.IsHermitian, (envelopeMatrix A B C).PosSemidef holds if and only if there exists u : Fin d -> R with 0 < u i and 0 <= (envelopeMatrix A B C *v u) i for all i : Fin d.",
       "lean_theorem": "DOCQuantumChannels.envelope_psd_iff_pos_scaling",
       "lean_statement_sha256": "37094aaab80d6c75fbb1c1ce86dcfd09c51f0c90e0e9eed47a057ff41b9560a9",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "For arbitrary A and Hermitian B and C, both directions retain strict positivity of u and weak nonnegativity of the envelope times u.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.envelope_psd_iff_pos_scaling_nonvacuous"
     },
     {
+      "id": "C23",
       "claim_id": "C23",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and d x d complex matrices A, B, C with B.IsHermitian and C.IsHermitian, existence of u : Fin d -> R with 0 < u i and 0 <= (envelopeMatrix A B C *v u) i is equivalent to existence of W : Matrix (Fin d) (Fin d) R with 0 <= W i j, W i i = 0, sum_{j != i} W i j <= (A i i).re, and max(||B i j||^2, ||C i j||^2) <= W i j * W j i for all i != j.",
       "lean_theorem": "DOCQuantumChannels.pos_scaling_iff_weighted_split",
       "lean_statement_sha256": "480dcbb47007784d2c4996dc0db4f8fa82ee18d6025572d4bb1b60988a374d8a",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "The same Hermitian premises give equivalence with an entrywise nonnegative W with zero diagonal, off-diagonal row budgets and directed product bounds. W need not be symmetric.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.pos_scaling_iff_weighted_split_nonvacuous"
     },
     {
+      "id": "C24",
       "claim_id": "C24",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and common-diagonal triple HasCommonDiag A B C with entrywise 0 <= A i j and Hermitian B, C, IsTCP2 A B C holds if and only if max(||B i j||^2, ||C i j||^2) <= (A i j).re * (A j i).re for all i != j and (envelopeMatrix A B C).PosSemidef holds.",
       "lean_theorem": "DOCQuantumChannels.tcp2_iff_envelope_psd",
       "lean_statement_sha256": "373bde51bc6fcf452c2e8d0dbbf35e3e69ee5f6a66d9c0a3ccbc637cce98dc38",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "Under precisely the common diagonal, entrywise nonnegativity and Hermitian hypotheses, the reverse direction constructs TCP2 from both the pair bounds and envelope PSD.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.tcp2_iff_envelope_psd_nonvacuous"
     },
     {
+      "id": "C25",
       "claim_id": "C25",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and common-diagonal triple HasCommonDiag A B C with entrywise 0 <= A i j and Hermitian B, C, assertions (1) IsTCP2 A B C, (2) off-diagonal pairwise norm bounds max(||B i j||^2, ||C i j||^2) <= (A i j).re * (A j i).re plus (envelopeMatrix A B C).PosSemidef, (3) those pairwise norm bounds plus existence of u : Fin d -> R with 0 < u i and 0 <= (envelopeMatrix A B C *v u) i for all i, and (4) those pairwise norm bounds plus existence of W : Matrix (Fin d) (Fin d) R with 0 <= W i j, W i i = 0, sum_{j != i} W i j <= (A i i).re for all i, and max(||B i j||^2, ||C i j||^2) <= W i j * W j i for all i != j are mutually equivalent.",
       "lean_theorem": "DOCQuantumChannels.tcp2_four_way_equiv",
       "lean_statement_sha256": "a5f75205dc22ab53b344a6bc5107a99f021225ef7fca566b1e525f7dc717e652",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "Three adjacent biconditionals give mutual equivalence. Each alternative to TCP2 retains the pair bounds in addition to PSD, scaling or the full allocation conditions.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.tcp2_four_way_equiv_nonvacuous"
     },
     {
+      "id": "C26",
       "claim_id": "C26",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and d x d complex matrices A, B, C, if IsTCP2 A B C holds, then IsEntanglementBreaking (docChoi A B C) holds.",
       "lean_theorem": "DOCQuantumChannels.tcp2_implies_docChoi_eb",
       "lean_statement_sha256": "356aed2b80084bbd0d1e7516e3aab78a6a8ed5cb4d20f9440b1725b3347d5c49",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "TCP2 suffices for finite PSD products. Applying the synthesis lemma to the transpose of A accounts for the index order in docChoi without requiring A to be symmetric.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.tcp2_implies_docChoi_eb_nonvacuous"
     },
     {
+      "id": "C27",
       "claim_id": "C27",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and PPT DOC triples (A, B, C) and (D, E, F) with HasCommonDiag A B C, IsPPTChannel (docChoi A B C), HasCommonDiag D E F, and IsPPTChannel (docChoi D E F), letting G = A * D, H = docComposeH A B C D E F, and K = docComposeK A B C D E F, IsTCP2 G H K holds iff pairwise norm bounds and (envelopeMatrix G H K).PosSemidef hold, and IsTCP2 G H K implies IsEntanglementBreaking (choiCompose (docChoi A B C) (docChoi D E F)).",
       "lean_theorem": "DOCQuantumChannels.doc_compose_tcp2_iff_envelope_psd",
       "lean_statement_sha256": "3345a624faa7de6ec5a18a6038971c4f5e7215c333c8b2bb8862e5b686104f2c",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "The local expressions are exactly G, H and K of the two common-diagonal PPT inputs. The equivalence includes the pair bounds and PSD, and membership implies EB of the actual composition.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.doc_compose_tcp2_iff_envelope_psd_nonvacuous"
     },
     {
+      "id": "C28",
       "claim_id": "C28",
       "is_main": true,
-      "role": "main",
       "informal_statement": "Under the PPT DOC hypotheses of C27, if max(||H i k||^2, ||K i k||^2) <= (G i k).re * (G k i).re for all i != k and coherenceRowSum H K i * coherenceRowSum H K k <= (G i i).re * (G k k).re whenever i != k and 0 < max ||H i k|| ||K i k||, then IsTCP2 G H K and IsEntanglementBreaking (choiCompose (docChoi A B C) (docChoi D E F)) hold.",
       "lean_theorem": "DOCQuantumChannels.doc_compose_l1_coherence_eb",
       "lean_statement_sha256": "2c6709c69e7d3cde1ab43a7af09e70fa645c08eb51da066972c6a89ce109e7c4",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "All distinct pairs satisfy the first hypothesis. The weak row product test applies precisely where the maximum norm is strictly positive, and Lean returns both TCP2 and EB.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.doc_compose_l1_coherence_eb_nonvacuous"
     },
     {
+      "id": "C29",
       "claim_id": "C29",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every dimension d >= 2 and PPT DOC triples (A, B, C) and (D, E, F) as in C27, if max(||H i k||^2, ||K i k||^2) <= (G i k).re * (G k i).re and max(||H i k||^2, ||K i k||^2) <= ((A i i).re * (D i i).re / (d - 1) + (A i k).re * (D k i).re) * ((A k k).re * (D k k).re / (d - 1) + (A k i).re * (D i k).re) for all i != k, then IsTCP2 G H K and IsEntanglementBreaking (choiCompose (docChoi A B C) (docChoi D E F)) hold.",
       "lean_theorem": "DOCQuantumChannels.nechita_park_implies_envelope_psd",
       "lean_statement_sha256": "739edb6babb09f24e81a528d7e8138a3e82f5b9d726d0ddde17a203515f179ce",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "For d at least two the hypotheses include the pair bounds and the product of the two directed split expressions. The proof derives envelope PSD and returns both TCP2 and EB.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.nechita_park_implies_envelope_psd_nonvacuous"
     },
     {
+      "id": "C30",
       "claim_id": "C30",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For every natural number d and C0, C1 : ChoiMatrix d, if IsEntanglementBreaking C0 and IsEntanglementBreaking C1 hold, then IsEntanglementBreaking (C0 + C1) holds.",
       "lean_theorem": "DOCQuantumChannels.isEntanglementBreaking_add",
       "lean_statement_sha256": "fd2d57844dd0a3c06580b1277c18f86d69dc7eb848daa54af761b8843ab9ed71",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "Appending the two finite families proves EB of the sum in the same dimension with no trace requirement.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.isEntanglementBreaking_add_nonvacuous"
     },
     {
+      "id": "C31",
       "claim_id": "C31",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every natural number d and decompositions G = G0 + G1, H = H0 + H1, K = K0 + K1 in Matrix (Fin d) (Fin d) C where IsEntanglementBreaking (docChoi G0 H0 K0), HasCommonDiag G1 H1 K1, entrywise nonnegative real 0 <= G1 i j, H1.IsHermitian, K1.IsHermitian, off-diagonal pairwise norm bounds max(||H1 i k||^2, ||K1 i k||^2) <= (G1 i k).re * (G1 k i).re for all i != k, and (envelopeMatrix G1 H1 K1).PosSemidef hold, IsEntanglementBreaking (docChoi G H K) holds.",
       "lean_theorem": "DOCQuantumChannels.doc_core_plus_envelope_eb",
       "lean_statement_sha256": "493c6aa8520e986a6a2e01bdcb7e24befc37e090f21bd3fca6464a474dfea05f",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "Lean takes all three sum identities and EB of the core. It imposes the diagonal, nonnegativity, Hermitian, pair and envelope conditions on the residual and proves EB of the whole embedding.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.doc_core_plus_envelope_eb_nonvacuous"
     },
     {
+      "id": "C32",
       "claim_id": "C32",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For all real numbers x0, x1, x2, x3, x4, (x0 + x1 + x2 + x3 + x4) times the cyclic 5-variable Horn quadratic form equals sum_{i=0}^4 x_i (x_i - x_{i+1} + x_{i+2} + x_{i+3} - x_{i+4})^2 + 4 (x0 x1 x3 + x1 x2 x4 + x2 x3 x0 + x3 x4 x1 + x4 x0 x2).",
       "lean_theorem": "DOCQuantumChannels.horn_diananda_identity",
       "lean_statement_sha256": "0c0c10aed2ff9bc7d53c1bb08802d820d9de3073cccbb38d86c302bc0c3e4310",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "DOCQuantumChannels.Sanity.horn_diananda_identity_nonvacuous"
+      "justification": "The five expanded cyclic terms of the form, the signed squares and the coefficient-four cubic sum agree for arbitrary reals.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C33",
       "claim_id": "C33",
       "is_main": false,
-      "role": "supporting",
       "informal_statement": "For all nonnegative real numbers x0, x1, x2, x3, x4 >= 0, the cyclic 5-variable Horn quadratic form sum_{i=0}^4 (x_i^2 - 2 x_i x_{i+1} + 2 x_i x_{i+2}) is nonnegative.",
       "lean_theorem": "DOCQuantumChannels.horn_copositive",
       "lean_statement_sha256": "5a9b6943421275fdaa6c9ef3bdd5a2dec6e5053be6e62dbd3526c40756987fcd",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "The same expanded Horn form is weakly nonnegative under five weak componentwise bounds, including the all-zero case.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.horn_copositive_nonvacuous"
     },
     {
+      "id": "C34",
       "claim_id": "C34",
       "is_main": true,
-      "role": "main",
       "informal_statement": "On ChoiMatrix 5, C_Horn5 satisfies IsPPTChannel C_Horn5, partialTranspose C_Horn5 = C_Horn5, and unit row and column sums for A_5.",
       "lean_theorem": "DOCQuantumChannels.cHorn5_isPPTChannel",
       "lean_statement_sha256": "7dd23dbd87f9fab1688866acf58a12e40946c3d0b592c9d93aefbcc5667de64d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "justification": "The fixed five-dimensional matrix satisfies PPT and equality with its output partial transpose. Both families of unit sums refer to A_5.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C35",
       "claim_id": "C35",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For every C : ChoiMatrix 5, IsEntanglementBreaking C implies 0 <= (hornWitnessFunctional C).re.",
       "lean_theorem": "DOCQuantumChannels.hornWitnessFunctional_nonneg_of_eb",
       "lean_statement_sha256": "c101b73fc322adf955d79000a0447efbbcde0070c639816f9f41b92de80abdc9",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "Every finite complex PSD product sum in dimension five gives a nonnegative real part of the specified cyclic functional, without a channel hypothesis.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "DOCQuantumChannels.Sanity.hornWitnessFunctional_nonneg_of_eb_nonvacuous"
     },
     {
+      "id": "C36",
       "claim_id": "C36",
       "is_main": true,
-      "role": "main",
       "informal_statement": "C36: Part 6 (d = 5 Horn witness): hornWitnessFunctional C_Horn5 = -5/11 and C_Horn5 is not entanglement-breaking.",
       "lean_theorem": "DOCQuantumChannels.cHorn5_not_eb",
       "lean_statement_sha256": "c62d465cae4f2f96cbf05e766074787ab93b7c3dd4becf21fe19c168076f3132",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "justification": "The equality is the complex value −5/11. Its real part contradicts the EB bound and the theorem includes the negation of EB.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C37",
       "claim_id": "C37",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For G5 = A_5 * A_5, H5 = docComposeH A_5 A_5 A_5 A_5 A_5 A_5, R5 = mgCorrR A_5 A_5 A_5 A_5 A_5 A_5, S5 = mgCorrS A_5 A_5 A_5 A_5 A_5 A_5, and kappa5 = mgKappa A_5 A_5 A_5 A_5 A_5 A_5, every i : Fin 5 satisfies 0 < mgQ A_5 A_5 i, R5 = S5, R5.rank = 5, S5.rank = 5, kappa5 = 2, (G5 0 2).re = 9 / 121 < 100 / 121 = 2 * kappa5 * (A_5 0 0).re * (A_5 2 2).re, and ((A_5 0 0).re^2 / 4 + (A_5 0 1).re * (A_5 1 0).re)^2 = 3721 / 234256 < 324 / 14641 = ||H5 0 1||^2.",
       "lean_theorem": "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark",
       "lean_statement_sha256": "ec3d19a23d446806bab1324df0b3d1f5f14f174bd84cf3bd6c88a22701c39122",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "justification": "Full support, equality of R5 and S5, both ranks five and the cap two are proved. The comparisons at (0,2) and (0,1) include each endpoint and the strict inequality. Equal directed split factors give the square.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C38",
       "claim_id": "C38",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For G5 = A_5 * A_5, H5 = docComposeH A_5 A_5 A_5 A_5 A_5 A_5, and K5 = docComposeK A_5 A_5 A_5 A_5 A_5 A_5, every row i : Fin 5 satisfies coherenceRowSum H5 K5 i = 36 / 121 and (G5 i i).re = 43 / 121, IsTCP2 G5 H5 K5 holds, IsEntanglementBreaking (choiCompose C_Horn5 C_Horn5) holds, and choiCompose C_Horn5 C_Horn5 admits an explicit 35-term nonnegative rational rank-one product decomposition over Q.",
       "lean_theorem": "DOCQuantumChannels.cHorn5_sq_eb_35_terms",
       "lean_statement_sha256": "db430fd0a51e802a017f518e069f66e843111d4d41719f6f0d7aabc7c00c7370",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "justification": "All rows have the stated values, and both TCP2 and EB are proved. The Fin 35 identity has nonnegative rational weights and rational outer products. The proof gives ten signed edge products and twenty-five basis products, each with nonzero factors. The type permits zero slots and asserts no minimal length.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C39",
       "claim_id": "C39",
       "is_main": true,
-      "role": "main",
       "informal_statement": "On ChoiMatrix 4, C_4 satisfies IsPPTChannel C_4, partialTranspose C_4 = C_4, and unit row and column sums for A_4.",
       "lean_theorem": "DOCQuantumChannels.c4_isPPTChannel",
       "lean_statement_sha256": "7d1277653fd008760b82597f92ba09a034ca580dafb0bb563889f5d73d4e356d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "justification": "The four-dimensional statement gives PPT, output transpose invariance and both unit-sum conditions for the directed matrix A_4.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C40",
       "claim_id": "C40",
       "is_main": true,
-      "role": "main",
       "informal_statement": "¬ IsEntanglementBreaking C_4.",
       "lean_theorem": "DOCQuantumChannels.c4_not_eb",
       "lean_statement_sha256": "a78d10d8c374b8a95cb650863de38068fb7981ca3e10f2e34d867bda94ce9b91",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "justification": "The negation excludes arbitrary finite sums of complex PSD products. The proof uses rigidity around the directed three-cycle without restricting the decompositions to DOC form.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C41",
       "claim_id": "C41",
       "is_main": true,
-      "role": "main",
       "informal_statement": "For G4 = A_4 * A_4, H4 = docComposeH A_4 B_4 B_4 A_4 B_4 B_4, K4 = docComposeK A_4 B_4 B_4 A_4 B_4 B_4, R4 = mgCorrR A_4 B_4 B_4 A_4 B_4 B_4, S4 = mgCorrS A_4 B_4 B_4 A_4 B_4 B_4, and kappa4 = mgKappa A_4 B_4 B_4 A_4 B_4 B_4, sum_{i, j : Fin 4} envelopeMatrix G4 H4 K4 i j = -1 / 3, ¬ (envelopeMatrix G4 H4 K4).PosSemidef, ¬ IsTCP2 G4 H4 K4, every i : Fin 4 satisfies 0 < mgQ A_4 A_4 i, R4 = S4, R4.rank = 2, S4.rank = 2, kappa4 = 2, (G4 3 3).re = 7 / 27 < 4 / 9 = 2 * kappa4 * (A_4 3 3).re^2, (G4 0 3).re = 20 / 81 < 24 / 81 = 2 * kappa4 * (A_4 0 0).re * (A_4 3 3).re, and ((A_4 0 0).re^2 / 3 + (A_4 0 1).re * (A_4 1 0).re) * ((A_4 1 1).re^2 / 3 + (A_4 1 0).re * (A_4 0 1).re) = 256 / 59049 < 64 / 6561 = ||H4 0 1||^2.",
       "lean_theorem": "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior",
       "lean_statement_sha256": "df885d81283739e159a0121d8e77cae3db69d6a98c45d03846aae896bd5e9def",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "justification": "The entry sum equals −1/3, ruling out envelope PSD and TCP2. Lean proves all q values positive, R4 equal to S4, both ranks and the cap two, and all endpoints and strict comparisons at (3,3), (0,3) and (0,1).",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C42",
       "claim_id": "C42",
       "is_main": true,
-      "role": "main",
       "informal_statement": "IsEntanglementBreaking (choiCompose C_4 C_4) holds and choiCompose C_4 C_4 admits an explicit 24-term nonnegative rational rank-one product decomposition over Q.",
       "lean_theorem": "DOCQuantumChannels.c4_sq_eb_24_terms",
       "lean_statement_sha256": "d58ccb4a64b875ab0a94c3d27f268130552339e49f7044f6429d42044cd87fe1",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": ""
+      "justification": "The theorem proves EB and the Fin 24 rational outer-product identity with nonnegative weights. Its explicit eight sign products and sixteen basis products have nonzero factors. The type allows zero slots and imposes no distinctness or minimality.",
+      "witness_coverage": "inapplicable"
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "DOCQuantumChannels.partialTranspose",
+      "discipline": "info-coding",
+      "canonical_reference": "Peres, “Separability Criterion for Density Matrices”, Physical Review Letters 77 (1996), 1413–1415. This work gives the output convention in §1 (partialTranspose).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The entry at ((i,j),(k,l)) is C((i,l),(k,j)). The operation exchanges the output indices without conjugation."
+    },
+    {
+      "decl": "DOCQuantumChannels.ChoiMatrix",
+      "discipline": "info-coding",
+      "canonical_reference": "Choi, “Completely positive linear maps on complex matrices”, Linear Algebra and its Applications 10 (1975), 285–290. This work gives the paired indexing in §1 (ChoiMatrix).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For any natural d the abbreviation gives all complex matrices with row and column indices in Fin d × Fin d, including the empty case."
+    },
+    {
+      "decl": "DOCQuantumChannels.choiId",
+      "discipline": "info-coding",
+      "canonical_reference": "Choi, “Completely positive linear maps on complex matrices”, Linear Algebra and its Applications 10 (1975), 285–290. This work gives the identity map in Choi coordinates in §1 (choiId).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The entry is one when i = j and k = l simultaneously and zero otherwise, with no dimension factor."
+    },
+    {
+      "decl": "DOCQuantumChannels.IsTracePreserving",
+      "discipline": "info-coding",
+      "canonical_reference": "Watrous, The Theory of Quantum Information, Cambridge University Press (2018), §2.2. This work gives the partial trace equation in §1 (IsTracePreserving).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For every input pair i,k the sum of C((i,j),(k,j)) over j must equal the Kronecker delta of i and k."
+    },
+    {
+      "decl": "DOCQuantumChannels.IsChoiChannel",
+      "discipline": "info-coding",
+      "canonical_reference": "Watrous, The Theory of Quantum Information, Cambridge University Press (2018), §2.2. This work gives the Choi channel criterion in §1 (IsChoiChannel).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The two requirements on C are matrix positive semidefiniteness and IsTracePreserving C."
+    },
+    {
+      "decl": "DOCQuantumChannels.choiCompose",
+      "discipline": "info-coding",
+      "canonical_reference": "Chiribella, D’Ariano and Perinotti, “Theoretical framework for quantum networks”, Physical Review A 80 (2009), 022339, link product. This work gives the ordered contraction in §1 (choiCompose).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At ((i,j),(k,l)) the double sum multiplies C_phi((i,a),(k,b)) by C_psi((a,j),(b,l)) for independent a and b."
+    },
+    {
+      "decl": "DOCQuantumChannels.IsPPTChannel",
+      "discipline": "info-coding",
+      "canonical_reference": "Peres, “Separability Criterion for Density Matrices”, Physical Review Letters 77 (1996), 1413–1415 for the partial transpose criterion and Singh and Nechita, “Diagonal unitary and orthogonal symmetries in quantum theory”, Quantum 5 (2021), 519 for PPT maps. This work gives the PPT channel condition in §1 (IsPPTChannel).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "C must satisfy IsChoiChannel and its output partial transpose must be positive semidefinite. The predicate does not require the transpose to equal C."
+    },
+    {
+      "decl": "DOCQuantumChannels.IsEntanglementBreaking",
+      "discipline": "info-coding",
+      "canonical_reference": "Horodecki, Shor and Ruskai, “General Entanglement Breaking Channels”, Reviews in Mathematical Physics 15 (2003), Theorem 4. This work gives the unnormalized separable cone in §1 (IsEntanglementBreaking).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "There must be a finite family of pairs of complex PSD matrices with C((i,j),(k,l)) equal to the sum of Pₜ(i,k)Qₜ(j,l). The length may be zero and no trace equation is imposed."
+    },
+    {
+      "decl": "DOCQuantumChannels.docChoi",
+      "discipline": "info-coding",
+      "canonical_reference": "Singh and Nechita, “Diagonal unitary and orthogonal symmetries in quantum theory”, Quantum 5 (2021), 519. This work gives the entry convention for J in §2 (docChoi).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For arbitrary A,B,C the diagonal entry at (i,j) takes A(j,i). For distinct i,k the ((i,i),(k,k)) and ((i,k),(k,i)) entries take B(i,k) and C(i,k) respectively. Other entries vanish."
+    },
+    {
+      "decl": "DOCQuantumChannels.docComposeK",
+      "discipline": "info-coding",
+      "canonical_reference": "Singh and Nechita, “Diagonal unitary and orthogonal symmetries in quantum theory”, Quantum 5 (2021), 519. This work gives the formula for K in §2 (docComposeK).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At i = k the value is (AD)(i,i). For i ≠ k the value is C(i,k)E(i,k) + B(k,i)F(i,k)."
+    },
+    {
+      "decl": "DOCQuantumChannels.docComposeH",
+      "discipline": "info-coding",
+      "canonical_reference": "Singh and Nechita, “Diagonal unitary and orthogonal symmetries in quantum theory”, Quantum 5 (2021), 519. This work gives the formula for H in §2 (docComposeH).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The diagonal comes from AD. The entry for distinct i,k is B(i,k)E(i,k) + C(k,i)F(i,k)."
+    },
+    {
+      "decl": "DOCQuantumChannels.HasCommonDiag",
+      "discipline": "info-coding",
+      "canonical_reference": "Singh and Nechita, “Diagonal unitary and orthogonal symmetries in quantum theory”, Quantum 5 (2021), 519. This work gives the diagonal equalities in §2 (HasCommonDiag).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For each i the complex entries B(i,i) and C(i,i) must both equal A(i,i)."
+    },
+    {
+      "decl": "DOCQuantumChannels.envelopeMatrix",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work. See §3, the real envelope M (envelopeMatrix).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The diagonal takes Re A(i,i). Every other real entry is the negative of the larger of the two norms of B(i,j) and C(i,j). No symmetry premise is imposed."
+    },
+    {
+      "decl": "DOCQuantumChannels.IsTCP2",
+      "discipline": "info-coding",
+      "canonical_reference": "Singh and Nechita, “Diagonal unitary and orthogonal symmetries in quantum theory”, Quantum 5 (2021), 519 for triplewise complete positivity and Gulati, Nechita and Park, “Factor widths and compositions of DOC maps”, arXiv:2612.34631 (2026) for factor width. This work gives the width-two decomposition in §3 (IsTCP2).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A finite family of complex pairs v,w gives A by sums of |vᵢ|²|wⱼ|² and B,C by sums of outer products of v⊙w and v⊙conj(w), respectively. For each pair a set of size at most two must contain the support of v⊙w."
+    },
+    {
+      "decl": "DOCQuantumChannels.coherenceRowSum",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work. See §4, the row quantity Sᵢ (coherenceRowSum).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "In row i the sum omits column i and adds max(‖B(i,k)‖, ‖C(i,k)‖) over the remaining columns. An empty sum gives zero."
+    },
+    {
+      "decl": "DOCQuantumChannels.A_5",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work. See §6, the circulant matrix A₅ (A_5).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The complex matrix on Fin 5 has diagonal 5/11 and value 3/11 for cyclic neighbors in either direction. All remaining entries are zero."
+    },
+    {
+      "decl": "DOCQuantumChannels.C_Horn5",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work. See §6, the Horn example (C_Horn5).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The Choi matrix in dimension five is docChoi with A_5 in all three positions."
+    },
+    {
+      "decl": "DOCQuantumChannels.hornWitnessFunctional",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work. See §6, the functional L (hornWitnessFunctional).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The complex sum over Fin 5 adds the diagonal entries at (i,i), (i,i+2) and (i+2,i), then subtracts both coherences between (i,i) and (i+1,i+1) in each summand. Indices wrap modulo five."
+    },
+    {
+      "decl": "DOCQuantumChannels.mgQ",
+      "discipline": "info-coding",
+      "canonical_reference": "Márquez González, “Toroidal-Core Certificates for PPT-Squared Diagonal Orthogonal Covariant Channels”, arXiv:2609.32979 (2026), Eq. (42). This work gives the diagonal weight specialized to squares in §6 (mgQ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Real.sqrt is applied to 2 Re A(i,i) Re D(i,i) with no sign assumption on the diagonal entries. A negative radicand gives zero."
+    },
+    {
+      "decl": "DOCQuantumChannels.mgKappa",
+      "discipline": "info-coding",
+      "canonical_reference": "Márquez González, “Toroidal-Core Certificates for PPT-Squared Diagonal Orthogonal Covariant Channels”, arXiv:2609.32979 (2026), Corollary 2, Eq. (55) for the support ranks. Defined by this work in §6 for the extended ranks (mgKappa).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The result is the smaller of Nat.sqrt d and the larger of the complex ranks of mgCorrR and mgCorrS. It takes both ranks on the full matrices, including any identity blocks."
+    },
+    {
+      "decl": "DOCQuantumChannels.mgCorrS",
+      "discipline": "info-coding",
+      "canonical_reference": "Márquez González, “Toroidal-Core Certificates for PPT-Squared Diagonal Orthogonal Covariant Channels”, arXiv:2609.32979 (2026), Eq. (43). This work gives the formula for S and its extension in §6 (mgCorrS).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "With two nonzero mgQ factors, the numerator is mgSK and the divisor is their product cast to ℂ. At any other pair of indices the value is the Kronecker delta."
+    },
+    {
+      "decl": "DOCQuantumChannels.mgSK",
+      "discipline": "info-coding",
+      "canonical_reference": "Márquez González, “Toroidal-Core Certificates for PPT-Squared Diagonal Orthogonal Covariant Channels”, arXiv:2609.32979 (2026), Eq. (39). This work gives the numerator of S in §6 (mgSK).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At every i,j the formula is B(i,j)F(i,j) + C(i,j)E(j,i). It transposes E in the second product."
+    },
+    {
+      "decl": "DOCQuantumChannels.mgCorrR",
+      "discipline": "info-coding",
+      "canonical_reference": "Márquez González, “Toroidal-Core Certificates for PPT-Squared Diagonal Orthogonal Covariant Channels”, arXiv:2609.32979 (2026), Eq. (43). This work gives the formula for R and its extension in §6 (mgCorrR).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Where both mgQ values are nonzero, mgSH is divided by the complex cast of their real product. If either vanishes, the entry is one for equal indices and zero otherwise."
+    },
+    {
+      "decl": "DOCQuantumChannels.mgSH",
+      "discipline": "info-coding",
+      "canonical_reference": "Márquez González, “Toroidal-Core Certificates for PPT-Squared Diagonal Orthogonal Covariant Channels”, arXiv:2609.32979 (2026), Eq. (39). This work gives the numerator of R in §6 (mgSH).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each entry is B(i,j)E(i,j) + C(i,j)F(j,i), with the reversed indices on F and no conjugation."
+    },
+    {
+      "decl": "DOCQuantumChannels.A_4",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work. See §7, the displayed matrix 9A₄ (A_4).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The entry at (3,3) is 3/9. The directed cycle 0→1→2→0 has entries 4/9 and its reverse has entries 1/9. All other entries are 2/9."
+    },
+    {
+      "decl": "DOCQuantumChannels.C_4",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work. See §7, the four-dimensional example (C_4).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The arguments of docChoi are A_4 followed by B_4 in both coherence positions."
+    },
+    {
+      "decl": "DOCQuantumChannels.B_4",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work. See §7, the formula for 9B₄ (B_4).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The complex entries on Fin 4 are 2/9 except at (3,3), where the value is 3/9."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "DOCQuantumChannels.A_4",
       "kind": "division_operator",
-      "justification": "Benign. The divisions are complex divisions of nonzero numeric literals (3/9, 4/9, 1/9, 2/9) and give the intended exact rationals. There is no variable divisor and no truncation."
+      "justification": "The entries are complex fractions with constant divisor 9. All four branches retain the rational value."
     },
     {
       "declaration": "DOCQuantumChannels.A_5",
       "kind": "division_operator",
-      "justification": "Benign. Complex literals 5/11 and 3/11 have the nonzero denominator 11 and are exact rationals in ℂ."
+      "justification": "The diagonal and cyclic neighbor values divide by 11 in ℂ, a nonzero divisor."
     },
     {
       "declaration": "DOCQuantumChannels.B_4",
       "kind": "division_operator",
-      "justification": "Benign. Complex literals 3/9 and 2/9 have the nonzero denominator 9 and are exact rationals in ℂ."
+      "justification": "Both coherence values are complex quotients by 9, including the special last diagonal."
     },
     {
       "declaration": "DOCQuantumChannels.c4_sq_not_tcp2_and_fails_prior",
       "kind": "division_operator",
-      "justification": "Benign. These are real divisions of nonzero numeric literals (−1/3, 7/27, 4/9, 20/81, 24/81, 256/59049, 64/6561), plus the divisor 3 = d − 1 in the Nechita-Park product. All are in ℝ, with no ℕ division; the auditor hand check confirms the values."
+      "justification": "The envelope sum and all test values lie in ℝ. The divisors 3, 27, 9, 81, 59049 and 6561 are positive, so the signed value and strict comparisons are ordinary field arithmetic."
     },
     {
       "declaration": "DOCQuantumChannels.cHorn5_not_eb",
       "kind": "division_operator",
-      "justification": "Benign. (-5 / 11 : ℂ) is the complex number −5/11, with a nonzero literal denominator. It matches the hand-computed witness value 5·(5/11 − 6/11)."
+      "justification": "The witness value is the signed complex fraction −5/11. Division by 11 preserves its negative real part."
     },
     {
       "declaration": "DOCQuantumChannels.cHorn5_sq_eb_35_terms",
       "kind": "division_operator",
-      "justification": "Benign. 36/121 and 43/121 are real literals with a nonzero denominator; there is no truncating division."
+      "justification": "The coherence sum and the diagonal use real division by 121. The separate product expansion casts rational summands into ℂ."
     },
     {
       "declaration": "DOCQuantumChannels.cHorn5_sq_fails_gonzalez_and_nechitaPark",
       "kind": "division_operator",
-      "justification": "Benign. These are real literals (9/121, 100/121, 3721/234256, 324/14641) plus the divisor 4 = d − 1 in the Nechita-Park product. All denominators are nonzero numerals in ℝ."
-    },
-    {
-      "declaration": "DOCQuantumChannels.envelopeMatrix",
-      "kind": "nat_truncating_sub",
-      "justification": "False positive. The minus sign is real negation of max ‖B i j‖ ‖C i j‖ in ℝ; no natural-number subtraction occurs."
+      "justification": "The test endpoints and the split use real denominators 121, 4, 234256 and 14641, all nonzero. The rank factor is cast into ℝ."
     },
     {
       "declaration": "DOCQuantumChannels.hornWitnessFunctional",
       "kind": "nat_truncating_sub",
-      "justification": "False positive. The subtraction is on complex Choi entries in ℂ. The index arithmetic i + 1 and i + 2 is Fin 5 addition modulo 5, the intended cyclic Horn pattern documented in the docstring."
+      "justification": "The two minus signs act on complex matrix entries. The index operations are additions in Fin 5, so neither minus sign denotes truncated subtraction."
     },
     {
       "declaration": "DOCQuantumChannels.mgCorrR",
       "kind": "division_operator",
-      "justification": "Benign. The division by ((mgQ A D i * mgQ A D j : ℝ) : ℂ) occurs only under the guard mgQ A D i ≠ 0 ∧ mgQ A D j ≠ 0; the other branch is the disclosed identity extension. C37 and C41 assert all q_i > 0."
+      "justification": "The guard requires both mgQ factors to be nonzero, so their product stays nonzero after casting to ℂ. The remaining branch returns a delta instead of dividing mgSH."
     },
     {
       "declaration": "DOCQuantumChannels.mgCorrS",
       "kind": "division_operator",
-      "justification": "Benign. The division by ((mgQ A D i * mgQ A D j : ℝ) : ℂ) occurs only under the guard mgQ A D i ≠ 0 ∧ mgQ A D j ≠ 0; the other branch is the disclosed identity extension. C37 and C41 assert all q_i > 0."
+      "justification": "Division of mgSK occurs under the joint nonzero test on the real factors. Casting their product preserves nonvanishing, and missing indices use the identity rule."
     },
     {
       "declaration": "DOCQuantumChannels.mgKappa",
       "kind": "junk_value_api",
-      "justification": "Benign. Nat.sqrt d is exactly ⌊√d⌋, the quantity in Marquez Gonzalez Eq. (55), and has no junk value. It gives 2 for d = 4 and d = 5, consistent with κ = 2 in C37 and C41."
+      "justification": "Nat.sqrt d implements the stated floor of the square root on every natural dimension. Both example dimensions give two, and the ranks include the specified extension."
     },
     {
       "declaration": "DOCQuantumChannels.mgQ",
       "kind": "junk_value_api",
-      "justification": "Benign. Real.sqrt returns 0 only on a negative radicand. For PPT DOC data the diagonals are nonnegative, and C37 and C41 assert 0 < mgQ at every index, so the junk branch is never used in a compared claim."
+      "justification": "Real.sqrt gives zero for negative inputs. The definition has no sign hypotheses. The facts hq5_pos and hq4_pos in the two square proofs establish strict positivity at every index there."
     },
     {
       "declaration": "DOCQuantumChannels.nechita_park_implies_envelope_psd",
       "kind": "division_operator",
-      "justification": "Benign. The divisor ((d : ℝ) - 1) is a real number at least 1 under hd : 2 ≤ d. There is no division by zero and no ℕ division."
+      "justification": "Both denominators are real d − 1. The premise 2 ≤ d yields hd_pos in the proof, so the division and cancellation use a positive denominator."
     },
     {
       "declaration": "DOCQuantumChannels.nechita_park_implies_envelope_psd",
       "kind": "nat_truncating_sub",
-      "justification": "False positive. d is cast to ℝ before 1 is subtracted, so (d : ℝ) - 1 is real subtraction, not truncated ℕ subtraction; hd : 2 ≤ d makes it at least 1."
+      "justification": "The statement casts d into ℝ before subtracting one. The separate natural subtraction for the erased set’s cardinality in the proof is converted using Nat.cast_sub under 2 ≤ d."
     }
   ],
-  "shipped_source_files": 8
+  "external_hypotheses": [],
+  "open_problems": []
 }

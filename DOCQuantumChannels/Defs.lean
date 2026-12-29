@@ -21,10 +21,12 @@ Defines the Choi-matrix quantum channel predicates (`ChoiMatrix`, `partialTransp
 `IsTracePreserving`, `IsChoiChannel`, `IsPPTChannel`, `choiCompose`, `choiId`,
 `IsEntanglementBreaking`), Diagonal-Orthogonal Covariant (DOC) channel embeddings and
 composition operators (`HasCommonDiag`, `docChoi`, `docComposeH`, `docComposeK`),
-the symmetric envelope comparison matrix and factor-width-2 triplewise completely positive
-cone (`envelopeMatrix`, `IsTCP2`, `coherenceRowSum`), the Márquez González (2026) normalized
-correlation matrices and rank-sensitive toroidalization factor (`mgSH`, `mgSK`, `mgQ`,
-`mgCorrR`, `mgCorrS`, `mgKappa`), and the explicit rational bound-entangled
+the real envelope comparison matrix (symmetric for Hermitian `B, C`) and
+factor-width-2 triplewise completely positive
+cone (`envelopeMatrix`, `IsTCP2`, `coherenceRowSum`), the normalized correlation matrices of
+Márquez González (2026) (`mgSH`, `mgSK`, `mgQ`, `mgCorrR`, `mgCorrS`), a rank-sensitive factor
+(`mgKappa`) computed after extending `R` and `S` by the identity where `q_i = 0`,
+and the explicit rational bound-entangled
 DOC witnesses in dimensions `d = 5` (`A_5`, `C_Horn5`, `hornWitnessFunctional`) and
 `d = 4` (`A_4`, `B_4`, `C_4`).
 -/
@@ -93,8 +95,8 @@ def docComposeK {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) : Matrix (F
   Matrix.of fun i k =>
     if i = k then (A * D) i i else C i k * E i k + B k i * F i k
 
-/-- Real symmetric envelope comparison matrix `M_env(A, B, C)` with diagonal `(A_{ii}).re` and
-off-diagonal entries `-max(‖B_{ij}‖, ‖C_{ij}‖)`. -/
+/-- Real envelope comparison matrix `M_env(A, B, C)` with diagonal `(A_{ii}).re` and
+off-diagonal entries `-max(‖B_{ij}‖, ‖C_{ij}‖)`. It is symmetric for Hermitian `B, C`. -/
 noncomputable def envelopeMatrix {d : ℕ} (A B C : Matrix (Fin d) (Fin d) ℂ) :
     Matrix (Fin d) (Fin d) ℝ :=
   Matrix.of fun i j => if i = j then (A i i).re else -max ‖B i j‖ ‖C i j‖
@@ -145,8 +147,10 @@ noncomputable def mgCorrS {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) :
       mgSK B C E F i j / ((mgQ A D i * mgQ A D j : ℝ) : ℂ)
     else if i = j then 1 else 0
 
-/-- Márquez González (2026, Corollary 2, Eq. (55)) rank-sensitive toroidalization factor
-`κ = min(⌊√d⌋, max(rank R, rank S))`. -/
+/-- Rank factor `κ = min(⌊√d⌋, max(rank R, rank S))`, with `R` and `S` extended by the
+identity block where `q_i = 0`. Márquez González (2026, Corollary 2, Eq. (55)) takes the
+ranks on the nonzero support of `q`. The factors agree when every `q_i ≠ 0`, as in both
+witnesses here. Otherwise this conservative variant can give a larger `κ`. -/
 noncomputable def mgKappa {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) : ℕ :=
   min (Nat.sqrt d) (max (mgCorrR A B C D E F).rank (mgCorrS A B C D E F).rank)
 

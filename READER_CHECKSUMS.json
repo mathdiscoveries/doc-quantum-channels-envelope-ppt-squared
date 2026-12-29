@@ -1,14 +1,532 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "cf1d176e69511cd3be28df6873dae99591f07fe6791f826c6c573b8cb2a6c8e2",
+      "source_lines": 486,
+      "reader_sha256": "cf1d176e69511cd3be28df6873dae99591f07fe6791f826c6c573b8cb2a6c8e2",
+      "reader_lines": 486,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "aec097611509d5da23fec102d2e1125a628811ada28e9fd31b0fc8cf6e6b7ef5",
+      "dossier_code_sha256": "538262a48738ef21176d00bf58da1d61bc22f05fb7debcc8ab125c8515d955ab",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DOCQuantumChannels/DOCEmbedding.lean",
+      "source_sha256": "10eaa77882e8edc9eb5aad88aac2e56a89d13e4a0f849b6a7b6022903d2af2ae",
+      "source_lines": 540,
+      "reader_sha256": "10eaa77882e8edc9eb5aad88aac2e56a89d13e4a0f849b6a7b6022903d2af2ae",
+      "reader_lines": 540,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "38219d73102f1ce4ce4cfc56319c16db608995a84d5f26ccd76dcdb8a5a3746b",
+      "dossier_code_sha256": "55ccfa9d602f0fcad5ddbd449e3cadbebce02631a97be243e0eadcaa2905d9db",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          470,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DOCQuantumChannels/Defs.lean",
+      "source_sha256": "bee2b7b2868d9519ca0896c5ec3b18529b9b25465864b3a77bfe4f5b3e991734",
+      "source_lines": 192,
+      "reader_sha256": "bee2b7b2868d9519ca0896c5ec3b18529b9b25465864b3a77bfe4f5b3e991734",
+      "reader_lines": 192,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6daf4ad3df10227612f0d517e90bea2ccda7962af3f4e7b89f8e2762c137042b",
+      "dossier_code_sha256": "26d66d271dc0e868fbc30657cbe350d081ce6b5ac585f8e407c566b18685c48f",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "DOCQuantumChannels/EnvelopeTCP2.lean",
+      "source_sha256": "00a3fad9285aa3988a36ce75009cfc5130c9132d5a09a5ac51ffb9dbe0f58eba",
+      "source_lines": 2088,
+      "reader_sha256": "00a3fad9285aa3988a36ce75009cfc5130c9132d5a09a5ac51ffb9dbe0f58eba",
+      "reader_lines": 2088,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c7d9d121fbe4921d2bc4c4e5b42462b77e90c8e781f293be2e7aa78685e08aec",
+      "dossier_code_sha256": "6a26260e3f770800dde19b746e86f7080a701197176c4b7bd652ace56a11054b",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "mod_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "mod_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          570,
+          false,
+          "mod_doc"
+        ],
+        [
+          570,
+          false,
+          "decl_doc"
+        ],
+        [
+          769,
+          false,
+          "decl_doc"
+        ],
+        [
+          1332,
+          false,
+          "decl_doc"
+        ],
+        [
+          1469,
+          false,
+          "decl_doc"
+        ],
+        [
+          1642,
+          false,
+          "decl_doc"
+        ],
+        [
+          1660,
+          false,
+          "decl_doc"
+        ],
+        [
+          1683,
+          false,
+          "decl_doc"
+        ],
+        [
+          1700,
+          false,
+          "mod_doc"
+        ],
+        [
+          1700,
+          false,
+          "decl_doc"
+        ],
+        [
+          1717,
+          false,
+          "decl_doc"
+        ],
+        [
+          1733,
+          false,
+          "decl_doc"
+        ],
+        [
+          1841,
+          false,
+          "decl_doc"
+        ],
+        [
+          1915,
+          false,
+          "mod_doc"
+        ],
+        [
+          1915,
+          false,
+          "decl_doc"
+        ],
+        [
+          1931,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
     {
       "path": "DOCQuantumChannels/Sanity.lean",
       "source_sha256": "aa87a2ba58a649ba50f7d8817284612a94351d87ceaddd727e2350078d346801",
       "source_lines": 593,
       "reader_sha256": "aa87a2ba58a649ba50f7d8817284612a94351d87ceaddd727e2350078d346801",
       "reader_lines": 593,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "8edd4d576d08b899b91d2c86a07485bf8665e6623f0aa1ad25abe7ea01ec1c52",
       "dossier_code_sha256": "70343ea6a718b558f3fcd11f67570faa491c02ab15442c8a0a76fddbf575fe03",
       "dossier_doc_slots": [
@@ -36,12 +554,12 @@
     },
     {
       "path": "DOCQuantumChannels/WitnessesDim5Dim4.lean",
-      "source_sha256": "cc6d789787f953ce3fdd61493d775a6056b66f8976a1a1d028d95517ec54b385",
-      "source_lines": 1132,
-      "reader_sha256": "cc6d789787f953ce3fdd61493d775a6056b66f8976a1a1d028d95517ec54b385",
-      "reader_lines": 1132,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "6b4ded025f9240574621f3bf88645c8a3ab9d93a681c91b8a92692f197498524",
+      "source_sha256": "de9f23be81a6d68e6b90b7ed1881bbb9170443deea26d03bf577c06f092c8ad5",
+      "source_lines": 1134,
+      "reader_sha256": "de9f23be81a6d68e6b90b7ed1881bbb9170443deea26d03bf577c06f092c8ad5",
+      "reader_lines": 1134,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "cc6d789787f953ce3fdd61493d775a6056b66f8976a1a1d028d95517ec54b385",
       "dossier_code_sha256": "b17cfb612aff13d57f2e50137bd8861423bff1201cf8ae95543de231ac509527",
       "dossier_doc_slots": [
         [
@@ -159,38 +677,42 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "cc6d789787f953ce3fdd61493d775a6056b66f8976a1a1d028d95517ec54b385",
+        "6b4ded025f9240574621f3bf88645c8a3ab9d93a681c91b8a92692f197498524"
       ]
     },
     {
       "path": "DOCQuantumChannels/fidelity.json",
-      "source_sha256": "3506c16487261eff3d7bf863803c028a97bbe4e9e92639beb7482ef3ddadfb09",
-      "source_lines": 1018,
-      "reader_sha256": "7083bba28fbf270f0f27b7008869799a5a628c0c805ff75fb4bd859acedc66fe",
-      "reader_lines": 1006,
-      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+      "source_sha256": "81492be5c698fed8ffea2e7a0e0ed13f58699e150ae71e0b44ce13c506ca9843",
+      "source_lines": 938,
+      "reader_sha256": "20737429e5728dab2b0da2aac380f7fe812689c70e0042187fb26f690a0138c8",
+      "reader_lines": 920,
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "DOCQuantumChannels/receipt.json",
-      "source_sha256": "8d5ad8b409a21d9ec7bcf581ec3b65a6c383bcb20ad2d6c3c718dcdc2d8884cd",
-      "source_lines": 3112,
-      "reader_sha256": "9118a521b35a549a271b48956d39d6ccca6de5d15684843a7836b617a90ea8ac",
-      "reader_lines": 2795,
+      "source_sha256": "25bb3ac9536ac369f276b2b3b491784b82ca169deb5e6f12f18107de56c50131",
+      "source_lines": 3250,
+      "reader_sha256": "e6d26bf9840276379666e1f79547778f9f6baac76164787d553b87e44981263c",
+      "reader_lines": 2883,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "5579ec14df8c05ee5a732f4e06b4933c40b9c121b3712153b5728d2319331dea",
-      "source_lines": 57,
-      "reader_sha256": "c1927c57ef97f7603a2b7115d3b577713730ed0b5ec071c0e370cfe7ae6d39b3",
-      "reader_lines": 57,
+      "source_sha256": "296299f7c110e3dc8b4c1c1159c629da2c568c1d4c0752b865020c359f6f95a3",
+      "source_lines": 59,
+      "reader_sha256": "3c80030e73ebad4f5ce91b64ba00fbd9b7c63ba92a5b5c9155c68aee23a82db2",
+      "reader_lines": 59,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "8a2a477a34da235265ce307ce9bd8dd9fa7b49c7452b2f6924d1d275a222b8af",
-      "source_lines": 380,
-      "reader_sha256": "fddca90e85bc00cee1328e967b0099bb92edc1517ed17b31d7c90255fe464d89",
-      "reader_lines": 380,
+      "source_sha256": "e2710440876780e97c9bc7bde47c878d5e4ee3cc680f49f7d633ff9aac2cdc0c",
+      "source_lines": 400,
+      "reader_sha256": "6c7ed258effa952656ebcbb8441780dd2ac6af9689a169576528ea8a171f1421",
+      "reader_lines": 400,
       "summary": "standalone reader metadata export"
     },
     {
