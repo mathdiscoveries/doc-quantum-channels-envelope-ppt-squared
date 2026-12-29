@@ -163,7 +163,12 @@ def dominant_hermitian_vec(mat: list[list[complex]], iters: int = 18) -> list[co
 
 
 def sample_ppt_boundary(d: int, rng: random.Random, sparsity: float = 0.45):
-    """Sample a saturated-PPT low-rank Wishart DOC channel triple (A, B, C)."""
+    """Sample a PPT DOC channel triple (A, B, C) with |B_ij|^2 = A_ij A_ji.
+
+    B: Gram matrix of complex Gaussian vectors, entries damped at random, scaled to
+    unit diagonal; A: its moduli with reciprocal tilts, columns normalized; C: a second
+    such matrix, clipped to the moduli of the first and shrunk until PSD.
+    """
     r = 2 if d <= 5 else 3
 
     def rand_corr_base():
