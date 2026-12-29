@@ -165,9 +165,11 @@ def dominant_hermitian_vec(mat: list[list[complex]], iters: int = 18) -> list[co
 def sample_ppt_boundary(d: int, rng: random.Random, sparsity: float = 0.45):
     """Sample a PPT DOC channel triple (A, B, C) with |B_ij|^2 = A_ij A_ji.
 
-    B: Gram matrix of complex Gaussian vectors, entries damped at random, scaled to
-    unit diagonal; A: its moduli with reciprocal tilts, columns normalized; C: a second
-    such matrix, clipped to the moduli of the first and shrunk until PSD.
+    Both B and C start from a Gram matrix of complex Gaussian vectors, entries damped
+    at random, scaled to unit diagonal. A: the moduli of the first Gram matrix with
+    reciprocal tilts, columns normalized. The off-diagonal entries of the second are
+    clipped to the moduli of the first and shrunk until PSD. At the end entry (i, j)
+    of both is multiplied by sqrt(A_ii A_jj), so B and C have the diagonal of A.
     """
     r = 2 if d <= 5 else 3
 
