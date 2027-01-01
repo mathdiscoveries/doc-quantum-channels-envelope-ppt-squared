@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI systems; no human mathematician has yet refereed the proof."
-title: "Envelope Comparison Matrices and PPT-Squared Separability Criteria for Diagonal-Orthogonal Covariant Quantum Channels"
+title: "Envelope Comparison Matrices and PPT-Squared Criteria for DOC Quantum Channels"
 abstract: "Lean 4 + Mathlib formalization of envelope comparison matrices and PPT-squared separability criteria for diagonal-orthogonal covariant quantum channels. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 authors:
   - family-names: "Hughes"

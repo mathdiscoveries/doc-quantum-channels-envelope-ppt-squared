@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Envelope Comparison Matrices and PPT-Squared Separability Criteria for Diagonal-Orthogonal Covariant Quantum Channels"
+  name: "Envelope Comparison Matrices and PPT-Squared Criteria for DOC Quantum Channels"
   description: >-
     For Diagonal-Orthogonal Covariant (DOC) quantum channels and Christandl's PPT-squared
     problem, this pure-kernel Lean 4 + Mathlib formalization proves all 42 of the companion
@@ -29,7 +29,7 @@ classification:
   msc2020: ["81P45", "81P40", "46L07", "15B48"]
 
 sources:
-  - title: "Envelope Comparison Matrices and PPT-Squared Separability Criteria for Diagonal-Orthogonal Covariant Quantum Channels"
+  - title: "Envelope Comparison Matrices and PPT-Squared Criteria for DOC Quantum Channels"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24790874"

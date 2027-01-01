@@ -1,4 +1,4 @@
-# Envelope Comparison Matrices and PPT-Squared Separability Criteria for Diagonal-Orthogonal Covariant Quantum Channels
+# Envelope Comparison Matrices and PPT-Squared Criteria for DOC Quantum Channels
 
 Pure-kernel Lean 4 + Mathlib formalization (`DOCQuantumChannels`, `42` compared theorems proved in `Solution.lean` and the audited library; `DOCQuantumChannels/Verify.lean` runs `69` explicit `#check`/`#print axioms` queries for the core library's `27` definitions and `42` core theorems, while `DOCQuantumChannels/Sanity.lean` contains `88` additional public theorems with a separate verification record in `DOCQuantumChannels/receipt.json`; `Solution.lean` and the proved library contain `0 sorry`, `0 native_decide`, and standard axioms `{propext, Classical.choice, Quot.sound}` only, whereas `Challenge.lean` holds the `42` intentional Palomar Comparator `sorry` placeholders configured for Palomar Comparator verification of `Solution.lean` against `Challenge.lean` after submission) packaged for the Palomar Registry.
 
