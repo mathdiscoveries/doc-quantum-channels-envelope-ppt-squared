@@ -4,26 +4,18 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic pure-stdlib exact rational and empirical verifier for DOC PPT-squared criteria. | Section 4 | 3 s |
+| `paper/compute.py` | Hermetic pure-stdlib exact rational and empirical verifier for DOC PPT-squared criteria. | Section 4 | 2 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
-
-## What rests on a program
-
-The paper's list of its claims ties no statement to a program.
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
-The timed runs used Python 3.11.15.
+Start Python programs with `python3` from the directory containing the program.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. The `numbers.json` that they gave is the copy here, not the original that Checksums names beside it.
+The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-## Copies with changes
-
-Programs supplied with changes:
-
-- `compute.py`: a copy; the description of the sampling names its last step, a rescaling of B and C; no line of code differs. SHA-256 of the original: `3542bf11df361ecb1301fc5b0b14863d0bfdc39e11ccb9df3621342f867f4675`; of this copy: `0b783bdd47b74d3abadcfb11474d01f78ddc14bfdb7680c8261cc4e9335d124a`.
-
-These files belong to the edition 2026-12-28-v7 of the paper.
+These files belong to the edition 2027-01-01-v8 of the paper.
+<!-- edition folder 2027-01-01-v8 -->
 
 ## Checksums
 

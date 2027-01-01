@@ -105,7 +105,7 @@ def exact_ldlt_pivots(mat: list[list[Fraction]]) -> list[Fraction]:
 
 
 def is_hermitian_psd(mat: list[list[complex]], tol: float = 1e-11) -> bool:
-    """Fast O(n^3) LDL^T check whether Hermitian matrix + tol*I is positive definite."""
+    """Fast O(n^3) LDL* check whether Hermitian matrix + tol*I is positive definite."""
     n = len(mat)
     l_mat = [[0.0j] * n for _ in range(n)]
     pivots = [0.0] * n
@@ -163,13 +163,14 @@ def dominant_hermitian_vec(mat: list[list[complex]], iters: int = 18) -> list[co
 
 
 def sample_ppt_boundary(d: int, rng: random.Random, sparsity: float = 0.45):
-    """Sample a PPT DOC channel triple (A, B, C) with |B_ij|^2 = A_ij A_ji.
+    """Sample a PPT DOC triple numerically.
 
-    Both B and C start from a Gram matrix of complex Gaussian vectors, entries damped
-    at random, scaled to unit diagonal. A: the moduli of the first Gram matrix with
-    reciprocal tilts, columns normalized. The off-diagonal entries of the second are
-    clipped to the moduli of the first and shrunk until PSD. At the end entry (i, j)
-    of both is multiplied by sqrt(A_ii A_jj), so B and C have the diagonal of A.
+    Form two unit-diagonal Gram bases from randomly damped complex Gaussian
+    vectors. Apply reciprocal tilts to the first base's moduli and normalize
+    columns to get A. Clip the second base's off-diagonal moduli to the first's
+    and shrink toward the identity if needed for the PSD test. Apply the same
+    diagonal congruence with diag(sqrt(A_ii)) to both bases to obtain B and C.
+    Then |B_ij|^2 = A_ij A_ji up to roundoff for the benchmark draws.
     """
     r = 2 if d <= 5 else 3
 
@@ -219,7 +220,7 @@ def sample_ppt_boundary(d: int, rng: random.Random, sparsity: float = 0.45):
 
 
 def eval_doc_pair(t1, t2) -> tuple[bool, bool, bool, bool, bool]:
-    """Evaluate MG, NP, L1, Envelope-PSD, and Hybrid Theorem 5 on one DOC pair."""
+    """Evaluate MG, NP, L1, Envelope-PSD, and a hybrid search over finitely many cores (Theorem 31) on one DOC pair."""
     a, b, c = t1
     d_mat, e, f = t2
     dim = len(a)
@@ -427,7 +428,7 @@ def verify_d5_horn(e: Emitter) -> None:
         and exact_det(b5_sq) > 0,
     )
 
-    # Exact eigenvalues of 5x5 circulants A_5 and M_env(C_{Horn,5}^2)
+    # Floating-point values of the eigenvalue formulas of the 5x5 circulants A_5 and M_env(C_{Horn,5}^2)
     a5_eigs = [
         (float(a5_raw[0][0]) + 2.0 * float(a5_raw[0][1]) * math.cos(2.0 * math.pi * m / 5.0))
         for m in range(5)
