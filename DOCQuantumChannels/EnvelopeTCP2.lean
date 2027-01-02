@@ -27,10 +27,10 @@ Establishes:
 - **Theorem 3 (`tcp2_iff_envelope_psd`, `envelope_psd_iff_pos_scaling`,
   `pos_scaling_iff_weighted_split`, `tcp2_four_way_equiv`, `tcp2_implies_docChoi_eb`):**
   Exact 4-way equivalence characterizing `IsTCP2 A B C` (for common-diagonal triples with `A ≥ 0`
-  entrywise and Hermitian `B, C`) via off-diagonal pairwise norm bounds together with positive
-  semidefiniteness of the symmetric envelope comparison matrix `envelopeMatrix A B C` (and
-  equivalently positive scaling `u > 0` or weighted allocation `W`), together with constructive
-  entanglement-breaking Choi decompositions.
+  entrywise and Hermitian `B, C`) via off-diagonal pairwise norm bounds together with any one of:
+  `envelopeMatrix A B C` positive semidefinite, `envelopeMatrix A B C *ᵥ u ≥ 0` for some `u > 0`,
+  or an allocation `W` meeting all four conditions in `pos_scaling_iff_weighted_split`.
+  Every `IsTCP2` triple has an entanglement-breaking `docChoi A B C`, by explicit synthesis.
 - **Theorem 4 (`doc_compose_tcp2_iff_envelope_psd`, `doc_compose_l1_coherence_eb`,
   `nechita_park_implies_envelope_psd`):** For two PPT DOC channels each given by a
   common-diagonal triple, the composed pairwise bounds and envelope PSD together
@@ -80,8 +80,8 @@ private lemma real_cauchy_schwarz_finset {ι : Type*} (s : Finset ι) (f g : ι 
     ring
   linarith
 
-/-- Every unit complex number `u` (`‖u‖ = 1`) admits an explicit algebraic unit square root `z`
-(`‖z‖ = 1` and `z ^ 2 = u`) constructed purely via `Real.sqrt`. -/
+/-- Every complex number `u` of modulus one has an explicit square root `z` of modulus one
+(`‖z‖ = 1` and `z ^ 2 = u`), given here by a formula using real square roots. -/
 private lemma exists_unit_sq_eq (u : ℂ) (hu : ‖u‖ = 1) :
     ∃ z : ℂ, ‖z‖ = 1 ∧ z ^ 2 = u := by
   have hsq : u.re ^ 2 + u.im ^ 2 = 1 := by
@@ -1419,8 +1419,8 @@ private lemma weighted_split_implies_tcp2_and_eb {d : ℕ}
             Finset.sum_const_zero, add_zero]
   exact ⟨h_tcp, h_eb⟩
 
-/-- Theorem 3 (`(2) ↔ (3)`): Positive semidefiniteness of `envelopeMatrix A B C` is equivalent to
-the existence of a strictly positive scaling vector `u > 0` with `envelopeMatrix A B C *ᵥ u ≥ 0`. -/
+/-- Theorem 3 (`(2) ↔ (3)`): For Hermitian `B, C`, `envelopeMatrix A B C` is positive semidefinite
+if and only if `envelopeMatrix A B C *ᵥ u ≥ 0` entrywise for some real `u` with every `u_i > 0`. -/
 theorem envelope_psd_iff_pos_scaling {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}
     (hB_herm : B.IsHermitian) (hC_herm : C.IsHermitian) :
     (envelopeMatrix A B C).PosSemidef ↔
@@ -1561,9 +1561,9 @@ theorem envelope_psd_iff_pos_scaling {d : ℕ} {A B C : Matrix (Fin d) (Fin d) �
       · exact Finset.sum_sub_distrib _ _
     linarith
 
-/-- Theorem 3 (`(3) ↔ (4)`): Existence of a positive scaling vector `u > 0` with
-`envelopeMatrix A B C *ᵥ u ≥ 0` is equivalent to the existence of a nonnegative diagonal-allocation
-matrix `W`. -/
+/-- Theorem 3 (`(3) ↔ (4)`): For Hermitian `B, C`, some `u > 0` has `envelopeMatrix A B C *ᵥ u ≥ 0`
+if and only if some real `W ≥ 0` entrywise has `W_{ii} = 0` and `∑_{j ≠ i} W_{ij} ≤ (A_{ii}).re`
+for all `i`, and `max(‖B_{ij}‖^2, ‖C_{ij}‖^2) ≤ W_{ij} W_{ji}` for all `i ≠ j`. -/
 theorem pos_scaling_iff_weighted_split {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}
     (hB_herm : B.IsHermitian) (hC_herm : C.IsHermitian) :
     (∃ u : Fin d → ℝ, (∀ i : Fin d, 0 < u i) ∧ (∀ i : Fin d, 0 ≤ (envelopeMatrix A B C *ᵥ u) i)) ↔
@@ -1761,9 +1761,9 @@ theorem tcp2_iff_envelope_psd {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}
       h_pair hW_nonneg hW_diag hW_row hW_pair).1
 
 /-- Theorem 3 (Full 4-Way Equivalence): Under common diagonal, entrywise nonnegative `A`, and
-Hermitian `B, C`, unifies `(1) IsTCP2`, `(2) pairwise norm bounds and envelopeMatrix PSD`,
-`(3) pairwise norm bounds and positive scaling vector u > 0`, and
-`(4) pairwise norm bounds and weighted off-diagonal allocation W`. -/
+Hermitian `B, C`, (1) `IsTCP2 A B C` is equivalent to the pairwise bounds of `tcp2_iff_envelope_psd`
+together with any one of: (2) `envelopeMatrix A B C` is PSD, (3) `envelopeMatrix A B C *ᵥ u ≥ 0` for
+some `u > 0`, (4) some `W` meets all four conditions in `pos_scaling_iff_weighted_split`. -/
 theorem tcp2_four_way_equiv {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}
     (h_diag : HasCommonDiag A B C)
     (hA_nonneg : ∀ i j : Fin d, 0 ≤ A i j)
@@ -1811,8 +1811,8 @@ theorem tcp2_implies_docChoi_eb {d : ℕ} {A B C : Matrix (Fin d) (Fin d) ℂ}
 
 /-! ## Section 5: Theorem 4 — Composed DOC Channels, `ℓ_1` Coherence, and Nechita-Park Dominance -/
 
-/-- Helper: Composed DOC triple `(A * D, docComposeH, docComposeK)` of two PPT DOC channels
-inherits common diagonal, nonnegative `A * D`, and Hermitian `H, K`. -/
+/-- Helper: For two PPT DOC channels each given by a common-diagonal triple, the composed triple
+`(A * D, docComposeH, docComposeK)` has common diagonal, nonnegative `A * D`, Hermitian `H, K`. -/
 private lemma docCompose_structural_props {d : ℕ} {A B C D E F : Matrix (Fin d) (Fin d) ℂ}
     (hABC : HasCommonDiag A B C) (hPPT1 : IsPPTChannel (docChoi A B C))
     (hDEF : HasCommonDiag D E F) (hPPT2 : IsPPTChannel (docChoi D E F)) :
@@ -2066,8 +2066,8 @@ theorem isEntanglementBreaking_add {d : ℕ} {C0 C1 : ChoiMatrix d}
     · exact Finset.sum_congr rfl fun t1 _ => by simp [Fin.append_right]
 
 /-- Theorem 5 (Hybrid Core-Plus-Envelope Separability Theorem): If `(G, H, K) = (G0, H0, K0) +
-(G1, H1, K1)` where `docChoi G0 H0 K0` is entanglement-breaking and `(G1, H1, K1)` satisfies the
-envelope-PSD criteria, then `docChoi G H K` is entanglement-breaking. -/
+(G1, H1, K1)`, `docChoi G0 H0 K0` is entanglement-breaking, and `(G1, H1, K1)` meets the hypotheses
+and both criteria of `tcp2_iff_envelope_psd`, then `docChoi G H K` is entanglement-breaking. -/
 theorem doc_core_plus_envelope_eb {d : ℕ}
     {G H K G0 H0 K0 G1 H1 K1 : Matrix (Fin d) (Fin d) ℂ}
     (hG : G = G0 + G1) (hH : H = H0 + H1) (hK : K = K0 + K1)

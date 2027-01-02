@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "DOCQuantumChannels",
   "discipline": "info-coding",
-  "sources_sha256": "313bbac81d82e39378bb4b7b51c64f72cce56c388356225be19954927b9c5d0f",
+  "sources_sha256": "6a812b9f956bb82dde6e286436ae578b5f874b2a879fd25ce9641f9fcaec234b",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
@@ -916,5 +916,6 @@
     }
   ],
   "external_hypotheses": [],
-  "open_problems": []
+  "open_problems": [],
+  "shipped_source_files": 8
 }

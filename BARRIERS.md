@@ -6,7 +6,7 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 
 All **42 of 42 cataloged claims** (all **29 of 29 main results**, including all **13 of 13 abstract-level claims**, plus **13 supporting lemmas**; 100%) of `doc-quantum-channels-envelope-ppt-squared` are proved completely in pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`; `Solution.lean` and the proved library contain zero `sorry`, zero `native_decide`, and standard axioms `{propext, Classical.choice, Quot.sound}` only, whereas `Challenge.lean` holds the `42` intentional Palomar Comparator `sorry` placeholders), exposed across **42 compared theorems** in `Challenge.lean` / `Solution.lean` / `comparator.json`, with **69 explicit axiom queries** for the core library in `DOCQuantumChannels/Verify.lean` (`27` definitions plus `42` core theorems; `DOCQuantumChannels/Sanity.lean` contains `88` additional public theorems with a separate verification record in `DOCQuantumChannels/receipt.json`; Palomar Registry submission is pending):
 
-- **Complete in pure-kernel Lean 4 with zero external compute certificates (`29 of 29` main results, `42 of 42` claims, 100%):** Parts 1–7 below.
+- **Complete in pure-kernel Lean 4 with zero external compute certificates (`29 of 29` main results, `42 of 42` cataloged claims, 100%):** Parts 1–7 below.
 - **Split (`0 of 29` main results):** None.
 - **Written-only (`0 of 29` main results):** None.
 - **Open external compute barriers (`0`):** None.
@@ -24,4 +24,4 @@ All **42 of 42 cataloged claims** (all **29 of 29 main results**, including all 
 
 ## Remaining External Compute-Scale Boundaries (`0`)
 
-None. No custom `axiom` and no external computational certificate remain anywhere in the formalization (`29 of 29` main results, `42 of 42` claims = `100%` pure-kernel Lean 4). Auxiliary numerical seesaw explorations archived at `https://mathdiscoveries.org/results/doc-quantum-channels-envelope-ppt-squared` are exploratory context only and are not part of any theorem statement.
+None. No custom `axiom` and no external computational certificate remain anywhere in the formalization (`29 of 29` main results, `42 of 42` cataloged claims = `100%` pure-kernel Lean 4). The companion paper's comparison with the Section V example of Márquez González (2026) (`a = 2`, `Z = J_4`) is an exact rational computation of the paper, outside the 42 cataloged claims. Auxiliary numerical seesaw explorations archived at `https://mathdiscoveries.org/results/doc-quantum-channels-envelope-ppt-squared` are exploratory context only and are not part of any theorem statement.

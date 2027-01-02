@@ -2,13 +2,12 @@
 version: "v0.4"
 
 project:
-  name: "Envelope Comparison Matrices and PPT-Squared Criteria for DOC Quantum Channels"
+  name: "Envelope matrices and PPT-squared criteria for DOC channels"
   description: >-
     For Diagonal-Orthogonal Covariant (DOC) quantum channels and Christandl's PPT-squared
-    problem, this pure-kernel Lean 4 + Mathlib formalization proves all 42 of the companion
-    paper's 42 claims (all 29 of 29 main results, including all 13 of 13 abstract-level
-    claims, plus 13 supporting lemmas) across seven parts with zero external compute
-    certificates.
+    problem, this pure-kernel Lean 4 + Mathlib formalization proves all 42 cataloged
+    claims (all 29 of 29 main results, including all 13 of 13 abstract-level claims, plus
+    13 supporting lemmas) across seven parts with zero external compute certificates.
     For common-diagonal triples with entrywise real nonnegative A and Hermitian B,C,
     pairwise norm bounds and envelope positive semidefiniteness together characterize
     TCP_d^2 membership, which implies entanglement breaking. For two PPT DOC channels
@@ -29,7 +28,7 @@ classification:
   msc2020: ["81P45", "81P40", "46L07", "15B48"]
 
 sources:
-  - title: "Envelope Comparison Matrices and PPT-Squared Criteria for DOC Quantum Channels"
+  - title: "Envelope matrices and PPT-squared criteria for DOC channels"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24790874"
@@ -37,7 +36,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24790874"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint (Zenodo concept DOI 10.5281/zenodo.24790874, version DOI 10.5281/zenodo.24790875; companion page https://mathdiscoveries.org/results/doc-quantum-channels-envelope-ppt-squared). The Lean package formalizes all 42 of 42 claims (all 29 of 29 main results, including all 13 of 13 abstract-level claims, plus 13 supporting lemmas, 100%) in pure-kernel Lean 4 with zero external compute certificates. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion preprint (Zenodo concept DOI 10.5281/zenodo.24790874, version DOI 10.5281/zenodo.24790875; companion page https://mathdiscoveries.org/results/doc-quantum-channels-envelope-ppt-squared). The Lean package formalizes all 42 cataloged statements (all 29 of 29 main results, including all 13 of 13 abstract-level claims, plus 13 supporting lemmas) in pure-kernel Lean 4 with zero external compute certificates. Comparisons that the paper makes beyond these 42 statements have no Lean theorem. The example from Section V of Marquez Gonzalez (2026) at a = 2, Z = J_4, which passes that work's Theorem 1 and has a non-PSD envelope, is an exact rational computation of the paper. The incomparability of that test with TCP_d^2 for every d >= 3, and the membership of every composed PPT DOC pair in TCP_2^2 at d = 2, are argued only in the paper's text. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Completely positive linear maps on complex matrices"
     authors:
       - "Man-Duen Choi"
@@ -107,8 +106,8 @@ sources:
     id: "https://doi.org/10.1007/s00023-022-01166-0"
     type: paper
     location: "Ann. Henri Poincaré 23 (2022), 3311-3329 (arXiv:2011.03809v2)"
-    relationship: independently-proves
-    note: "Full text consulted (arXiv:2011.03809v2). Proposition 3.12 (TCP_d^k implies M_{k-1}(B), M_{k-1}(C) PSD) is re-proved and strengthened for k = 2 by compared theorem tcp2_implies_envelope_psd_and_props (C21); Theorems 3.9-3.10 characterize the factor-width-2 PSD and PCP cones via comparison matrices, while the TCP_d^2 four-way equivalence is established here (C25; Gulati, Nechita, and Park, arXiv:2612.34631v1, Theorem 3.10, later proved the envelope criterion C24), alongside Conjecture 5.1 for composed PPT DOC maps."
+    relationship: adapts
+    note: "Full text consulted (arXiv:2011.03809v2). C21 (tcp2_implies_envelope_psd_and_props) adapts Proposition 3.12, which says that (A, B, C) in TCP_d^k implies that the comparison matrices M_{k-1}(B) and M_{k-1}(C) are PSD. For k = 2, C21 strengthens these two separate conclusions to PSD of the common envelope, whose off-diagonal entries are -max(|B_ij|, |C_ij|). Lean gives its own width-two argument, without the Perron eigenvector of the published proof. Theorems 3.9-3.10 characterize the factor-width-2 PSD and PCP cones via comparison matrices, while the TCP_d^2 four-way equivalence is established here (C25; Gulati, Nechita, and Park, arXiv:2612.34631v1, Theorem 3.10, later proved the envelope criterion C24). Conjecture 5.1 poses the question whether compositions of PPT DOC maps are entanglement breaking."
   - title: "Random covariant quantum channels"
     authors:
       - "Ion Nechita"
@@ -116,16 +115,16 @@ sources:
     id: "https://doi.org/10.1007/s00023-025-01558-y"
     type: paper
     location: "Ann. Henri Poincaré 27(3) (2025), 847-907 (arXiv:2403.03667v2)"
-    relationship: independently-proves
-    note: "Full text consulted (arXiv:2403.03667v2). Proposition 6.2 (for completely positive DOC pairs satisfying its conditions (19)-(20), the composed triple is TCP) is re-proved from first principles by compared theorem nechita_park_implies_envelope_psd (C29) for two PPT DOC channels in dimension d >= 2, each given by a common-diagonal triple. Under the composed pairwise norm bounds, C29 shows that the uniform split suffices for TCP_d^2 membership and entanglement breaking. The d = 5 Horn square in Part 6 (C37-C38) separates Proposition 6.2 from TCP_d^2 over Q (violating Proposition 6.2 while lying in TCP_5^2), whereas the d = 4 square in Part 7 (C41-C42) lies outside TCP_4^2 and separates both Proposition 6.2 and Marquez Gonzalez (2026, Corollary 2) from entanglement breaking over Q."
+    relationship: adapts
+    note: "Full text consulted (arXiv:2403.03667v2). Proposition 6.2 shows that the composed triple of two completely positive DOC maps satisfying its conditions (19)-(20) is TCP, and the authors remark that it even has factor width two. C29 (nechita_park_implies_envelope_psd) adapts this result: it takes the published uniform 1/(d-1) allocation as its weight matrix and gives its own Lean proof through the weighted-allocation and envelope criteria. For two PPT DOC channels in dimension d >= 2, each given by a common-diagonal triple, the composed pairwise norm bounds and the uniform split imply TCP_d^2 membership and entanglement breaking. The d = 5 Horn square fails the split (C37), but its composed triple lies in TCP_5^2 (C38); that membership is a statement about complex vectors. C38 separately gives a 35-slot decomposition of the square with nonnegative rational weights and rational vectors, constructed in its proof from edge and basis vectors. The composed triple of the d = 4 square lies outside TCP_4^2 and fails both the split and the bound of Marquez Gonzalez (2026, Corollary 2) (C41), yet the square is entanglement breaking, with a 24-slot rational decomposition (C42)."
   - title: "Toroidal-Core Certificates for PPT-Squared Diagonal Orthogonal Covariant Channels"
     authors:
       - "Samuel Marquez Gonzalez"
     id: "https://arxiv.org/abs/2609.32979"
     type: paper
     location: "arXiv:2609.32979v1 (2026)"
-    relationship: background
-    note: "Full text consulted (arXiv:2609.32979v1). Introduces toroidal-core sufficient conditions for DOC PPT-squared (Theorem 1, Eqs. (39), (42)-(43), and Corollary 2, Eqs. (55)-(56)), separated from entanglement breaking by rational witnesses with every q_i > 0, exact normalized correlation ranks, and kappa = 2 in Parts 6-7 (C34-C42); Part 5 (C31) provides a combination rule adding to any already certified entanglement-breaking DOC core a common-diagonal residual with entrywise nonnegative real classical matrix, Hermitian coherence matrices, off-diagonal pairwise norm bounds, and PSD envelope matrix (without formalizing a derivation from the cited toroidal-core hypotheses to core entanglement breaking)."
+    relationship: adapts
+    note: "Full text consulted (arXiv:2609.32979v1). Introduces toroidal-core sufficient conditions for DOC PPT-squared (Theorem 1, Eqs. (39), (42)-(43), and Corollary 2, Eqs. (55)-(56)), separated from entanglement breaking by rational witnesses with every q_i > 0, exact normalized correlation ranks, and kappa = 2 in Parts 6-7 (C34-C42); Part 5 (C31) provides a combination rule adding to any already certified entanglement-breaking DOC core a common-diagonal residual with entrywise nonnegative real classical matrix, Hermitian coherence matrices, off-diagonal pairwise norm bounds, and PSD envelope matrix (without formalizing a derivation from the cited toroidal-core hypotheses to core entanglement breaking). The companion paper specializes the Section V construction at a = 2, Z = J_4. The companion paper's program checks that this example satisfies Theorem 1 and has e^T M_env e = -74/361; this comparison is not among the 42 compared theorems. This use of Theorem 1 is separate from the failures of Corollary 2 in the compared theorems C37 and C41."
   - title: "The composition of any two PPT channels is key breaking"
     authors:
       - "Siddhartha Das"
@@ -281,7 +280,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization comparing 42 theorems in Solution.lean against Challenge.lean (DOCQuantumChannels/Verify.lean runs 69 explicit axiom queries for the core library's 27 definitions and 42 core theorems across 5 core library .lean files, while DOCQuantumChannels/Sanity.lean contains 88 additional public theorems with a separate verification record in DOCQuantumChannels/receipt.json; Solution.lean and the proved implementation contain zero sorry, zero native_decide, and standard axioms only, whereas Challenge.lean holds the 42 intentional Palomar Comparator sorry placeholders configured for Palomar Comparator verification of Solution.lean against Challenge.lean after submission; Palomar submission is pending). Proves all 42 of the companion paper's 42 claims (all 29 of 29 main results, including all 13 of 13 abstract-level claims, plus 13 supporting lemmas, 100%) in pure-kernel Lean 4 with zero external compute certificates."
+  scope: "Lean 4 + Mathlib formalization comparing 42 theorems in Solution.lean against Challenge.lean (DOCQuantumChannels/Verify.lean runs 69 explicit axiom queries for the core library's 27 definitions and 42 core theorems across 5 core library .lean files, while DOCQuantumChannels/Sanity.lean contains 88 additional public theorems with a separate verification record in DOCQuantumChannels/receipt.json; Solution.lean and the proved implementation contain zero sorry, zero native_decide, and standard axioms only, whereas Challenge.lean holds the 42 intentional Palomar Comparator sorry placeholders configured for Palomar Comparator verification of Solution.lean against Challenge.lean after submission; Palomar submission is pending). Proves all 42 cataloged claims (all 29 of 29 main results, including all 13 of 13 abstract-level claims, plus 13 supporting lemmas) in pure-kernel Lean 4 with zero external compute certificates. The companion paper's comparison with the example from Section V of Marquez Gonzalez (2026) is a computation of the paper and is not one of these claims."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

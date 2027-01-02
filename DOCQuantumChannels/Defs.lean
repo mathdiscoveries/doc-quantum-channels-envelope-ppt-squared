@@ -149,8 +149,10 @@ noncomputable def mgCorrS {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) :
 
 /-- Rank factor `κ = min(⌊√d⌋, max(rank R, rank S))`, with `R` and `S` extended by the
 identity block where `q_i = 0`. Márquez González (2026, Corollary 2, Eq. (55)) takes the
-ranks on the nonzero support of `q`. The factors agree when every `q_i ≠ 0`, as in both
-witnesses here. Otherwise this conservative variant can give a larger `κ`. -/
+ranks on the nonzero support of `q`. For fixed Eq. (39) inputs, the two rank conventions agree
+when every `q_i ≠ 0`. To apply Eq. (39) to `docChoi` coordinates, transpose `C` and `F` first.
+These transposes are immaterial in both witnesses here, where every `q_i ≠ 0`. When some
+`q_i = 0`, this conservative variant can give a larger `κ`. -/
 noncomputable def mgKappa {d : ℕ} (A B C D E F : Matrix (Fin d) (Fin d) ℂ) : ℕ :=
   min (Nat.sqrt d) (max (mgCorrR A B C D E F).rank (mgCorrS A B C D E F).rank)
 
