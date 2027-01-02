@@ -402,7 +402,7 @@
     "bench_hyb": {
       "auxiliary": false,
       "key": "bench_hyb",
-      "note": "Total Theorem 5 hybrid passes across 1500 pairs",
+      "note": "Total passes across 1500 pairs in the hybrid search over finitely many cores (Lean Part 5, paper Theorem 31)",
       "ratio": null,
       "raw": "1500",
       "tex": "1500",
@@ -411,7 +411,7 @@
     "bench_hyb_pct": {
       "auxiliary": false,
       "key": "bench_hyb_pct",
-      "note": "Hybrid Thm 5 detection rate %",
+      "note": "Detection rate (%) for the hybrid search over finitely many cores (Lean Part 5, paper Theorem 31)",
       "ratio": null,
       "raw": "100.0",
       "tex": "100.0",

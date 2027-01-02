@@ -220,7 +220,7 @@ def sample_ppt_boundary(d: int, rng: random.Random, sparsity: float = 0.45):
 
 
 def eval_doc_pair(t1, t2) -> tuple[bool, bool, bool, bool, bool]:
-    """Evaluate MG, NP, L1, Envelope-PSD, and a hybrid search over finitely many cores (Theorem 31) on one DOC pair."""
+    """Evaluate MG, NP, L1, Envelope-PSD, and a hybrid search over a finite family of cores (Lean Part 5, paper Theorem 31) on one DOC pair."""
     a, b, c = t1
     d_mat, e, f = t2
     dim = len(a)
@@ -638,11 +638,11 @@ def run_benchmark(e: Emitter) -> None:
     e.emit("bench_np", tot_np, note="Total Nechita-Park Prop 6.2 passes across 1500 pairs")
     e.emit("bench_l1", tot_l1, note="Total Theorem 4(2) l1 passes across 1500 pairs")
     e.emit("bench_env", tot_env, note="Total Theorem 4(1) M_env passes across 1500 pairs")
-    e.emit("bench_hyb", tot_hyb, note="Total Theorem 5 hybrid passes across 1500 pairs")
+    e.emit("bench_hyb", tot_hyb, note="Total passes across 1500 pairs in the hybrid search over finitely many cores (Lean Part 5, paper Theorem 31)")
     e.emit("bench_np_pct", round(100.0 * tot_np / bench_total, 1), fmt=".1f", note="NP detection rate %")
     e.emit("bench_l1_pct", round(100.0 * tot_l1 / bench_total, 1), fmt=".1f", note="l1 detection rate %")
     e.emit("bench_env_pct", round(100.0 * tot_env / bench_total, 1), fmt=".1f", note="M_env detection rate %")
-    e.emit("bench_hyb_pct", round(100.0 * tot_hyb / bench_total, 1), fmt=".1f", note="Hybrid Thm 5 detection rate %")
+    e.emit("bench_hyb_pct", round(100.0 * tot_hyb / bench_total, 1), fmt=".1f", note="Detection rate (%) for the hybrid search over finitely many cores (Lean Part 5, paper Theorem 31)")
 
 
 def verify_mg_incomparable(e: Emitter) -> None:

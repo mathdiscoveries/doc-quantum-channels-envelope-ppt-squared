@@ -14,12 +14,12 @@ The timed programs ran in a fresh copy without their recorded output. They ended
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2027-01-01-v8 of the paper.
-<!-- edition folder 2027-01-01-v8 -->
+These files belong to the edition 2027-01-01-v9 of the paper.
+<!-- edition folder 2027-01-01-v9 -->
 
 ## Checksums
 
-`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+`SHA256SUMS` covers the files that were laid into this folder and its subfolders for the paper, except this `README.md` and `SHA256SUMS` itself. A file here that it does not list comes with the Lean package. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
-- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `3ffbacd29c17ed6f1cf7bff7df39ebb9edce31532acdc43f40df9539e88e36fb`; of this copy: `03fe9d64f4d749ab074e5db23bfee33c676084d1825ae973ad85b8f2369c4dc5`.
-- `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. Also, the description explains local file access. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `e46084afd6a7709245362cf87a8d4a1d521dc233348d2c63a7a5fe151cdf1d5c`.
+- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `c2cb16f95141a411a26ac213b7221ef8d12fed76245b77f068089ed87b6733b9`; of this copy: `b7d116f02d1a61aa23408a9097b0ba890f6108d8b26e545247c70eb395bc21f1`.
+- `ouropen_emit.py`: internal names in comments and messages are neutral, and where no path is given the output goes beside the script. Also, the description explains local file access. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `e46084afd6a7709245362cf87a8d4a1d521dc233348d2c63a7a5fe151cdf1d5c`.
